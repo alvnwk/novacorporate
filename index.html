@@ -5,20 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nova Corporate — Shaping tomorrow's legacy.</title>
   <meta name="description" content="Nova Corporate is the holding company behind Auralys, the European Student Council for Law and Diplomacy and the video game The Final Shard, with more ventures to come.">
-  <meta name="theme-color" content="#0e0e0e">
+  <!-- seo -->
+  <link rel="canonical" href="https://novacorporate.eu/">
+  <link rel="alternate" hreflang="en" href="https://novacorporate.eu/">
+  <link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nova Corporate">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:url" content="https://novacorporate.eu/">
   <meta property="og:title" content="Nova Corporate">
   <meta property="og:description" content="We see the future. Then we build it.">
-  <meta property="og:image" content="img/nova-logo.png">
+  <meta property="og:image" content="https://novacorporate.eu/img/og/nova-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nova Corporate">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nova Corporate">
+  <meta name="twitter:description" content="We see the future. Then we build it.">
+  <meta name="twitter:image" content="https://novacorporate.eu/img/og/nova-og.jpg">
+  <!-- /seo -->
+  <meta name="theme-color" content="#0e0e0e">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/nova-logo.png">
+  <script src="js/lang.js"></script>
   <link rel="stylesheet" href="css/nova.css">
   <script>
-    // Intro runs on arrival; a deep link (#approach, ?skip) goes straight to the site.
+    // The intro plays on the first visit only. A deep link (#approach, ?skip) goes
+    // straight to the site; ?intro (the "Replay intro" link) always plays it.
     (function () {
-      var r = document.documentElement;
+      var r = document.documentElement, q = location.search, seen = false;
       r.classList.add('js');
-      if (location.hash.length > 1 || /[?&]skip\b/.test(location.search)) r.classList.add('is-site', 'no-intro');
+      try { seen = localStorage.getItem('nova-intro-seen') === '1'; } catch (e) {}
+      var force = /[?&]intro\b/.test(q);
+      if (force && history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
+      if (!force && (location.hash.length > 1 || /[?&]skip\b/.test(q) || seen)) r.classList.add('is-site', 'no-intro');
     })();
   </script>
 </head>
@@ -49,6 +71,7 @@
         <a href="ventures.html">Ventures</a>
         <a href="#approach">Approach</a>
         <a href="#contact">Contact</a>
+        <a class="hd-lang" href="fr/" hreflang="fr" lang="fr" data-lang="fr" aria-label="Version française">FR</a>
       </nav>
     </header>
 
@@ -65,6 +88,10 @@
           </p>
         </div>
         <p class="hero-sub">A holding company for independent ventures, built to see what comes next and to build it.</p>
+        <div class="hero-cta">
+          <a class="btn btn--solid" href="#ventures"><span>Explore the ventures</span><b aria-hidden="true">→</b></a>
+          <a class="btn" href="#contact"><span>Get in touch</span></a>
+        </div>
         <div class="hero-foot">
           <a class="scroll-cue eyebrow" href="#numbers"><i aria-hidden="true"></i>Scroll</a>
           <p class="eyebrow">Music — Law — Diplomacy — Games</p>
@@ -78,53 +105,75 @@
         <div class="stat rv"><p class="stat-n" data-count="01">01</p><p>Holding</p></div>
       </section>
 
-      <!-- VISION -->
-      <section class="section" id="vision">
-        <div class="split">
-          <p class="eyebrow rv"><b>01</b>Vision</p>
-          <p class="vision-text" data-words>We see the future. Then we build it, one venture at a time. Each with its own voice. All held by the same vision.</p>
-        </div>
-      </section>
+      <!-- LIGHT BAND: vision + ventures -->
+      <div class="panel panel--light">
+        <!-- VISION -->
+        <section class="section" id="vision">
+          <div class="split">
+            <p class="eyebrow rv"><b>01</b>Vision</p>
+            <p class="vision-text" data-words>We see the future. Then we build it, one venture at a time. Each with its own voice. All held by the same vision.</p>
+          </div>
+        </section>
 
-      <!-- VENTURES -->
-      <section id="ventures" aria-label="Ventures">
-        <header class="works-head">
-          <p class="eyebrow rv"><b>02</b>Ventures</p>
-          <h2 class="rv">Selected ventures</h2>
-        </header>
+        <!-- VENTURES: a horizontal carousel (drag, swipe, arrows, keys) -->
+        <section id="ventures" class="ventures" aria-labelledby="ventures-title">
+          <header class="works-head">
+            <div>
+              <p class="eyebrow rv"><b>02</b>Ventures</p>
+              <h2 class="rv" id="ventures-title">Selected ventures</h2>
+            </div>
+            <p class="works-hint eyebrow rv" aria-hidden="true"><span class="hint-fine">Drag</span><span class="hint-touch">Swipe</span> or use ← →</p>
+          </header>
 
-        <div class="stack">
-          <a class="slide v-auralys" href="auralys.html" style="--i:0">
-            <span class="slide-meta l">01 — Music / Social</span>
-            <span class="slide-pill">Auralys <b>Discover</b></span>
-            <span class="slide-meta r">Open beta</span>
-            <span class="slide-shot"><img src="img/ventures/auralys-01.jpg" alt="Auralys website" loading="lazy"></span>
-            <span class="slide-name">Auralys</span>
-            <span class="slide-go">THE music social network →</span>
-          </a>
-          <a class="slide v-escld" href="escld.html" style="--i:1">
-            <span class="slide-meta l">02 — Law / Diplomacy / Europe</span>
-            <span class="slide-pill">ESCLD <b>Discover</b></span>
-            <span class="slide-meta r accent">Live</span>
-            <span class="slide-shot"><img src="img/ventures/escld-01.jpg" alt="ESCLD website" loading="lazy"></span>
-            <span class="slide-name">ESCLD</span>
-            <span class="slide-go accent">European Student Council for Law and Diplomacy →</span>
-          </a>
-          <a class="slide v-tfs" href="thefinalshard/" style="--i:2">
-            <span class="slide-meta l">03 — Video game / Adventure</span>
-            <span class="slide-pill">The Final Shard <b>Discover</b></span>
-            <span class="slide-meta r accent">Play now</span>
-            <span class="slide-shot"><img src="img/ventures/tfs-01.jpg" alt="The Final Shard, key art" loading="lazy"></span>
-            <span class="slide-name">The Final Shard</span>
-            <span class="slide-go accent">Two worlds. Eight chapters. One shard. →</span>
-          </a>
-        </div>
+          <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Nova ventures">
+            <div class="car-track" tabindex="0" aria-label="Ventures, use the left and right arrow keys to browse">
+              <a class="slide v-auralys" href="auralys.html" role="group" aria-roledescription="slide" aria-label="1 of 4: Auralys" data-goatcounter-click="venture-auralys">
+                <span class="slide-meta l">01 — Music / Social</span>
+                <span class="slide-pill">Auralys <b>Discover</b></span>
+                <span class="slide-meta r">Open beta</span>
+                <span class="slide-shot"><img src="img/ventures/auralys-01.webp" alt="Auralys website" loading="lazy" draggable="false"></span>
+                <span class="slide-name">Auralys</span>
+                <span class="slide-go">THE music social network →</span>
+              </a>
+              <a class="slide v-escld" href="escld.html" role="group" aria-roledescription="slide" aria-label="2 of 4: ESCLD" data-goatcounter-click="venture-escld">
+                <span class="slide-meta l">02 — Law / Diplomacy / Europe</span>
+                <span class="slide-pill">ESCLD <b>Discover</b></span>
+                <span class="slide-meta r accent">Live</span>
+                <span class="slide-shot"><img src="img/ventures/escld-01.webp" alt="ESCLD website" loading="lazy" draggable="false"></span>
+                <span class="slide-name">ESCLD</span>
+                <span class="slide-go accent">European Student Council for Law and Diplomacy →</span>
+              </a>
+              <a class="slide v-tfs" href="thefinalshard/" role="group" aria-roledescription="slide" aria-label="3 of 4: The Final Shard" data-goatcounter-click="venture-the-final-shard">
+                <span class="slide-meta l">03 — Video game / Adventure</span>
+                <span class="slide-pill">The Final Shard <b>Discover</b></span>
+                <span class="slide-meta r accent">Play now</span>
+                <span class="slide-shot"><img src="img/ventures/tfs-01.webp" alt="The Final Shard, key art" loading="lazy" draggable="false"><video class="slide-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-mp4="video/tfs-preview.mp4"></video></span>
+                <span class="slide-name">The Final Shard</span>
+                <span class="slide-go accent">Two worlds. Eight chapters. One shard. →</span>
+              </a>
+              <a class="slide v-open" href="#contact" role="group" aria-roledescription="slide" aria-label="4 of 4: your venture">
+                <span class="slide-meta l">04 — Open slot</span>
+                <span class="slide-plus" aria-hidden="true">+</span>
+                <span class="slide-name">Yours?</span>
+                <span class="slide-go">Your venture could be next →</span>
+              </a>
+            </div>
 
-        <div class="works-more">
-          <a class="btn" href="ventures.html"><span>All ventures</span><b aria-hidden="true">→</b></a>
-          <a class="btn" href="#contact"><span>Your venture could be next</span><b aria-hidden="true">→</b></a>
-        </div>
-      </section>
+            <div class="car-bar">
+              <div class="car-dots" role="group" aria-label="Choose a venture"></div>
+              <p class="car-count" aria-live="polite"><b>01</b> / <span>04</span></p>
+              <div class="car-arrows">
+                <button class="car-btn" type="button" data-prev aria-label="Previous venture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+                <button class="car-btn" type="button" data-next aria-label="Next venture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="works-more">
+            <a class="btn" href="ventures.html"><span>All ventures</span><b aria-hidden="true">→</b></a>
+          </div>
+        </section>
+      </div>
 
       <!-- APPROACH -->
       <section class="section" id="approach">
@@ -137,11 +186,11 @@
       </section>
 
       <!-- CONTACT -->
-      <section class="contact" id="contact">
+      <section class="contact panel panel--light" id="contact">
         <p class="eyebrow rv"><b>04</b>What's next</p>
         <h2 class="rv">The door<br>is open.</h2>
         <p class="rv">Nova is built to expand. New ventures, new fields, new partners. Nothing is ruled out.</p>
-        <a class="mail rv" href="mailto:contact@novacorporate.eu">contact@novacorporate.eu</a>
+        <a class="mail rv" href="mailto:contact@novacorporate.eu" data-goatcounter-click="contact-email">contact@novacorporate.eu</a>
       </section>
     </main>
 
@@ -169,7 +218,7 @@
           <a href="mailto:contact@novacorporate.eu">contact@novacorporate.eu</a>
         </div>
       </div>
-      <p class="ft-word" aria-hidden="true">NOVA</p>
+      <div class="ft-lens" aria-hidden="true"><p class="ft-word">NOVA</p><p class="ft-word ft-word-lit">NOVA</p></div>
       <div class="ft-bottom">
         <span>© <span class="year">2026</span> Nova Corporate</span>
         <a href="index.html" class="replay">Replay intro</a>
@@ -180,5 +229,6 @@
 
   <script src="js/site.js"></script>
   <script src="js/eye.js"></script>
+  <script src="js/stats.js" defer></script>
 </body>
 </html>

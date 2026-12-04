@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nova Corporate — Façonner l'héritage de demain.</title>
+  <meta name="description" content="Nova Corporate est la holding derrière Auralys, le European Student Council for Law and Diplomacy et le jeu vidéo The Final Shard, avec d'autres projets à venir.">
+  <!-- seo -->
+  <link rel="canonical" href="https://novacorporate.eu/fr/">
+  <link rel="alternate" hreflang="en" href="https://novacorporate.eu/">
+  <link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nova Corporate">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:url" content="https://novacorporate.eu/fr/">
+  <meta property="og:title" content="Nova Corporate">
+  <meta property="og:description" content="Nous voyons l'avenir. Puis nous le construisons.">
+  <meta property="og:image" content="https://novacorporate.eu/img/og/nova-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nova Corporate">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nova Corporate">
+  <meta name="twitter:description" content="Nous voyons l'avenir. Puis nous le construisons.">
+  <meta name="twitter:image" content="https://novacorporate.eu/img/og/nova-og.jpg">
+  <!-- /seo -->
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/nova-logo.png">
+  <script src="../js/lang.js"></script>
+  <link rel="stylesheet" href="../css/nova.css">
+  <script>
+    // The intro plays on the first visit only. A deep link (#approach, ?skip) goes
+    // straight to the site; ?intro (the "Replay intro" link) always plays it.
+    (function () {
+      var r = document.documentElement, q = location.search, seen = false;
+      r.classList.add('js');
+      try { seen = localStorage.getItem('nova-intro-seen') === '1'; } catch (e) {}
+      var force = /[?&]intro\b/.test(q);
+      if (force && history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
+      if (!force && (location.hash.length > 1 || /[?&]skip\b/.test(q) || seen)) r.classList.add('is-site', 'no-intro');
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ================================================================ INTRO -->
+  <section id="intro" class="intro" aria-label="Nova — introduction">
+    <canvas id="eye" class="intro-eye" aria-hidden="true"></canvas>
+    <div class="intro-fx" aria-hidden="true"></div>
+    <p id="subtitle" class="subtitle" aria-live="polite"></p>
+    <button id="enter-btn" class="sr-only" type="button">Begin</button>
+    <audio id="voice-intro" src="../audio/intro.mp3" preload="auto"></audio>
+    <audio id="voice-enter" src="../audio/enter.mp3" preload="auto"></audio>
+  </section>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+  <!-- ================================================================= SITE -->
+  <div id="site" class="site">
+    <a class="sr-only sr-focusable" href="#vision">Aller au contenu</a>
+
+    <header class="hd">
+      <a class="hd-brand" href="#top" aria-label="Nova Corporate — accueil">
+        <svg viewBox="-196 0 392 281" aria-hidden="true"><path d="M0 0 196 196 111 281 0 170-111 281-196 196Z"/></svg>
+        <span>Nova Corporate</span>
+      </a>
+      <nav class="hd-nav" aria-label="Menu principal">
+        <a href="ventures.html">Projets</a>
+        <a href="#approach">Approche</a>
+        <a href="#contact">Contact</a>
+        <a class="hd-lang" href="../" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO: a lens follows the cursor and reads what Nova sees -->
+      <section class="hero" id="top">
+        <p class="eyebrow">Nova Corporate</p>
+        <div class="lens-stage" id="lens">
+          <h1 class="lens-text lens-base">
+            <span>Façonner</span><span>l'héritage</span><span>de demain.</span>
+          </h1>
+          <p class="lens-text lens-reveal" aria-hidden="true">
+            <span>Je vois</span><span>le</span><span>futur.</span>
+          </p>
+        </div>
+        <p class="hero-sub">Une holding pour des projets indépendants, faite pour voir ce qui vient et pour le construire.</p>
+        <div class="hero-cta">
+          <a class="btn btn--solid" href="#ventures"><span>Découvrir les projets</span><b aria-hidden="true">→</b></a>
+          <a class="btn" href="#contact"><span>Nous contacter</span></a>
+        </div>
+        <div class="hero-foot">
+          <a class="scroll-cue eyebrow" href="#numbers"><i aria-hidden="true"></i>Défiler</a>
+          <p class="eyebrow">Musique — Droit — Diplomatie — Jeux</p>
+        </div>
+      </section>
+
+      <!-- NUMBERS -->
+      <section class="stats" id="numbers" aria-label="Nova en chiffres">
+        <div class="stat rv"><p class="stat-n" data-count="03">03</p><p>Projets lancés</p></div>
+        <div class="stat rv"><p class="stat-n" data-count="01">01</p><p>Jeu sorti</p></div>
+        <div class="stat rv"><p class="stat-n" data-count="01">01</p><p>Holding</p></div>
+      </section>
+
+      <!-- LIGHT BAND: vision + ventures -->
+      <div class="panel panel--light">
+        <!-- VISION -->
+        <section class="section" id="vision">
+          <div class="split">
+            <p class="eyebrow rv"><b>01</b>Vision</p>
+            <p class="vision-text" data-words>Nous voyons l'avenir. Puis nous le construisons, un projet à la fois. Chacun avec sa propre voix. Tous portés par la même vision.</p>
+          </div>
+        </section>
+
+        <!-- VENTURES: a horizontal carousel (drag, swipe, arrows, keys) -->
+        <section id="ventures" class="ventures" aria-labelledby="ventures-title">
+          <header class="works-head">
+            <div>
+              <p class="eyebrow rv"><b>02</b>Projets</p>
+              <h2 class="rv" id="ventures-title">Nos projets</h2>
+            </div>
+            <p class="works-hint eyebrow rv" aria-hidden="true"><span class="hint-fine">Faites glisser</span><span class="hint-touch">Balayez</span> ou utilisez ← →</p>
+          </header>
+
+          <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Les projets de Nova">
+            <div class="car-track" tabindex="0" aria-label="Projets : utilisez les flèches gauche et droite pour les parcourir">
+              <a class="slide v-auralys" href="auralys.html" role="group" aria-roledescription="slide" aria-label="1 sur 4 : Auralys" data-goatcounter-click="venture-auralys">
+                <span class="slide-meta l">01 — Musique / Social</span>
+                <span class="slide-pill">Auralys <b>Découvrir</b></span>
+                <span class="slide-meta r">Bêta ouverte</span>
+                <span class="slide-shot"><img src="../img/ventures/auralys-01.webp" alt="Le site d'Auralys" loading="lazy" draggable="false"></span>
+                <span class="slide-name">Auralys</span>
+                <span class="slide-go">LE réseau social de la musique →</span>
+              </a>
+              <a class="slide v-escld" href="escld.html" role="group" aria-roledescription="slide" aria-label="2 sur 4 : ESCLD" data-goatcounter-click="venture-escld">
+                <span class="slide-meta l">02 — Droit / Diplomatie / Europe</span>
+                <span class="slide-pill">ESCLD <b>Découvrir</b></span>
+                <span class="slide-meta r accent">En ligne</span>
+                <span class="slide-shot"><img src="../img/ventures/escld-01.webp" alt="Le site de l'ESCLD" loading="lazy" draggable="false"></span>
+                <span class="slide-name">ESCLD</span>
+                <span class="slide-go accent">European Student Council for Law and Diplomacy →</span>
+              </a>
+              <a class="slide v-tfs" href="thefinalshard/" role="group" aria-roledescription="slide" aria-label="3 sur 4 : The Final Shard" data-goatcounter-click="venture-the-final-shard">
+                <span class="slide-meta l">03 — Jeu vidéo / Aventure</span>
+                <span class="slide-pill">The Final Shard <b>Découvrir</b></span>
+                <span class="slide-meta r accent">Jouable</span>
+                <span class="slide-shot"><img src="../img/ventures/tfs-01.webp" alt="The Final Shard, illustration principale" loading="lazy" draggable="false"><video class="slide-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-mp4="../video/tfs-preview.mp4"></video></span>
+                <span class="slide-name">The Final Shard</span>
+                <span class="slide-go accent">Deux mondes. Huit chapitres. Un fragment. →</span>
+              </a>
+              <a class="slide v-open" href="#contact" role="group" aria-roledescription="slide" aria-label="4 sur 4 : votre projet">
+                <span class="slide-meta l">04 — Place libre</span>
+                <span class="slide-plus" aria-hidden="true">+</span>
+                <span class="slide-name">Le vôtre ?</span>
+                <span class="slide-go">Votre projet pourrait être le prochain →</span>
+              </a>
+            </div>
+
+            <div class="car-bar">
+              <div class="car-dots" role="group" aria-label="Choisir un projet"></div>
+              <p class="car-count" aria-live="polite"><b>01</b> / <span>04</span></p>
+              <div class="car-arrows">
+                <button class="car-btn" type="button" data-prev aria-label="Projet précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+                <button class="car-btn" type="button" data-next aria-label="Projet suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="works-more">
+            <a class="btn" href="ventures.html"><span>Tous les projets</span><b aria-hidden="true">→</b></a>
+          </div>
+        </section>
+      </div>
+
+      <!-- APPROACH -->
+      <section class="section" id="approach">
+        <p class="eyebrow rv"><b>03</b>Approche</p>
+        <div class="list">
+          <div class="row"><span class="row-n">01</span><span class="row-word">Voir</span><p class="row-text">Nous repérons les signaux avant qu'ils ne deviennent des tendances : dans la culture, la technologie, les institutions.</p></div>
+          <div class="row"><span class="row-n">02</span><span class="row-word">Bâtir</span><p class="row-text">Chaque projet démarre avec sa propre identité, sa propre communauté et la liberté de grandir à son rythme.</p></div>
+          <div class="row"><span class="row-n">03</span><span class="row-word">Tenir</span><p class="row-text">Nova apporte le cadre de long terme : stratégie, design, technologie et gouvernance, partagés par tous les projets.</p></div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="contact panel panel--light" id="contact">
+        <p class="eyebrow rv"><b>04</b>La suite</p>
+        <h2 class="rv">La porte<br>est ouverte.</h2>
+        <p class="rv">Nova est faite pour grandir. Nouveaux projets, nouveaux domaines, nouveaux partenaires. Rien n'est exclu.</p>
+        <a class="mail rv" href="mailto:contact@novacorporate.eu" data-goatcounter-click="contact-email">contact@novacorporate.eu</a>
+      </section>
+    </main>
+
+    <footer class="ft">
+      <div class="ft-top">
+        <div class="ft-brand">
+          <svg viewBox="-196 0 392 281" aria-hidden="true"><path d="M0 0 196 196 111 281 0 170-111 281-196 196Z"/></svg>
+          <p>Nova Corporate. Une holding pour des projets indépendants.</p>
+        </div>
+        <div class="ft-col">
+          <p class="eyebrow">Projets</p>
+          <a href="auralys.html">Auralys</a>
+          <a href="escld.html">ESCLD</a>
+          <a href="thefinalshard/">The Final Shard</a>
+          <a href="ventures.html">Tous les projets</a>
+        </div>
+        <div class="ft-col">
+          <p class="eyebrow">Société</p>
+          <a href="#vision">Vision</a>
+          <a href="#approach">Approche</a>
+          <a href="mentions-legales.html">Mentions légales</a>
+        </div>
+        <div class="ft-col">
+          <p class="eyebrow">Contact</p>
+          <a href="mailto:contact@novacorporate.eu">contact@novacorporate.eu</a>
+        </div>
+      </div>
+      <div class="ft-lens" aria-hidden="true"><p class="ft-word">NOVA</p><p class="ft-word ft-word-lit">NOVA</p></div>
+      <div class="ft-bottom">
+        <span>© <span class="year">2026</span> Nova Corporate</span>
+        <a href="index.html" class="replay">Revoir l'intro</a>
+        <a href="#top">Haut de page</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js"></script>
+  <script src="../js/eye.js"></script>
+  <script src="../js/stats.js" defer></script>
+</body>
+</html>
