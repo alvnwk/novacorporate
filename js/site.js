@@ -340,11 +340,54 @@
       });
       v.load();
     }
-    var playing = false;
-    // the film fades in only once a frame is ready, so a slow first load never shows a black box
-    v.addEventListener('playing', function () { if (playing) slide.classList.add('is-playing'); });
-    function play() { if (playing) return; playing = true; load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    function stop() { if (!playing) return; playing = false; slide.classList.remove('is-playing'); v.pause(); }
+    var playing = false, blocked = false;
+    // the film shows only once a frame is ready, so a slow first load never shows a black box
+    v.addEventListener('playing', function () { if (playing && !blocked) slide.classList.add('is-playing'); });
+
+    // Safari set to "Never Auto-Play" refuses even a muted film without a click.
+    // Then a flip book of the same clip (one image of 82 frames, 10 per second)
+    // plays instead, and the first click or key anywhere unlocks the real film.
+    var sheet = v.getAttribute('data-frames'), flip = null, flipReady = false, flipTimer = 0, frame = 0;
+    var COLS = 6, ROWS = 14, FRAMES = 82;
+    function startFlip() {
+      if (!sheet) return;
+      if (!flip) {
+        flip = document.createElement('span');
+        flip.className = 'slide-flip'; flip.setAttribute('aria-hidden', 'true');
+        v.parentNode.appendChild(flip);
+        var im = new Image();
+        im.onload = function () { flipReady = true; flip.style.backgroundImage = 'url("' + im.src + '")'; if (playing) startFlip(); };
+        im.src = new URL(sheet, document.baseURI).href;
+      }
+      if (!flipReady || flipTimer) return;
+      slide.classList.add('is-playing', 'is-flip');
+      flipTimer = setInterval(function () {
+        frame = (frame + 1) % FRAMES;
+        flip.style.backgroundPosition = (frame % COLS) * 100 / (COLS - 1) + '% ' + Math.floor(frame / COLS) * 100 / (ROWS - 1) + '%';
+      }, 100);
+    }
+    function stopFlip() { clearInterval(flipTimer); flipTimer = 0; slide.classList.remove('is-flip'); }
+    function unlock() {
+      ['pointerdown', 'keydown', 'touchend'].forEach(function (e) { document.removeEventListener(e, unlock, true); });
+      var p = v.play();
+      if (p && p.then) p.then(function () {
+        blocked = false;
+        if (playing) { stopFlip(); slide.classList.add('is-playing'); } else v.pause();
+      }, function () {});
+    }
+    function play() {
+      if (playing) return; playing = true;
+      if (blocked) { startFlip(); return; }
+      load();
+      var p = v.play();
+      if (p && p.catch) p.catch(function (e) {
+        if (!e || e.name !== 'NotAllowedError' || blocked) return;
+        blocked = true;
+        ['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { document.addEventListener(ev, unlock, true); });
+        if (playing) startFlip();
+      });
+    }
+    function stop() { if (!playing) return; playing = false; slide.classList.remove('is-playing'); v.pause(); stopFlip(); }
     if (fine) {
       slide.addEventListener('mouseenter', play);
       slide.addEventListener('mouseleave', stop);
