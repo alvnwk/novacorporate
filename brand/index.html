@@ -233,7 +233,8 @@ const T=[...document.querySelectorAll("[data-fr]")];T.forEach(e=>e.dataset.en=e.
 const setLang=fr=>{FR=fr;document.documentElement.lang=fr?"fr":"en";T.forEach(e=>e.innerHTML=fr?e.dataset.fr:e.dataset.en);const b=$("#lang");b.textContent=fr?"EN":"FR";b.setAttribute("aria-label",fr?"Read in English":"Lire en français");document.title=fr?"Charte Nova":"Nova Brand Book";fill();try{localStorage.setItem("nova-lang",fr?"fr":"en")}catch(e){}};
 $("#lang").onclick=()=>setLang(!FR);
 let saved=null;try{saved=localStorage.getItem("nova-lang")}catch(e){}
-setLang(saved?saved==="fr":/^fr/i.test(navigator.language||""));
+const h=location.hash;setLang(h==="#fr"?true:h==="#en"?false:saved?saved==="fr":/^fr/i.test(navigator.language||""));
+if(h==="#fr"||h==="#en")try{history.replaceState(null,"",location.pathname)}catch(e){}
 
 /* construction drawing */
 const cs=$("#cons svg");
