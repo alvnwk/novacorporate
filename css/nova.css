@@ -267,6 +267,7 @@ a.slide:hover .slide-pill b { background: #fff; }
 .v-escld .slide-name, .v-escld .slide-meta.l { color: #f3efe6; }
 .v-escld .accent { color: #c8a96b; }
 .v-escld .slide-pill b { background: #c8a96b; color: #141d30; }
+.v-arche { background: radial-gradient(100% 90% at 80% 15%, #22385c 0%, #101e35 55%, #0b1526 100%); color: #f3efe6; }
 .v-tfs { background: radial-gradient(110% 90% at 80% 10%, #3a2f6e 0%, #1a1533 52%, #0b0916 100%); color: #e8e3f3; }
 .v-tfs .slide-name, .v-tfs .slide-meta.l { color: #e8e3f3; }
 .v-tfs .accent { color: #ff9be0; }

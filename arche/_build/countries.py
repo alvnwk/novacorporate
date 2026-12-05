@@ -1,0 +1,148 @@
+"""Archè : contenu commun (pays publiés, comparaison, accueil). Vérifié le 5 décembre 2026."""
+from c_de import DE
+from c_uk import UK
+from c_es import ES
+from c_it import IT
+from c_eu import EU
+from c_fr import FRANCE_EN
+
+DATE = ("5 décembre 2026", "5 December 2026")
+
+SLUGS = {
+    "germany": ("allemagne", "germany"),
+    "uk": ("royaume-uni", "united-kingdom"),
+    "spain": ("espagne", "spain"),
+    "italy": ("italie", "italy"),
+    "eu": ("union-europeenne", "european-union"),
+    "compare": ("comparer", "compare"),
+}
+
+COUNTRIES = {"germany": DE, "uk": UK, "spain": ES, "italy": IT, "eu": EU}
+ORDER = ["france", "germany", "uk", "spain", "italy", "eu"]
+
+CMP_ROWS = [
+    ("regime", ("Régime", "System")),
+    ("state", ("Chef de l'État", "Head of state")),
+    ("gov", ("Chef du gouvernement", "Head of government")),
+    ("coalition", ("Qui gouverne", "Governing parties")),
+    ("lower", ("Chambre élue", "Elected chamber")),
+    ("upper", ("Seconde chambre", "Second chamber")),
+    ("system", ("Mode de scrutin", "Voting system")),
+    ("fall", ("Renverser le gouvernement", "Toppling the government")),
+    ("last", ("Dernière élection nationale", "Last national election")),
+    ("next", ("Prochaine échéance nationale", "Next national milestone")),
+]
+
+CMP = {
+    "france": {
+        "name": ("France", "France"),
+        "regime": [("République semi-présidentielle", "Semi-presidential republic"), ("Ve République, 1958", "Fifth Republic, 1958")],
+        "state": [("Emmanuel Macron", "Emmanuel Macron"), ("Président élu au suffrage direct, jusqu'en mai 2027", "Directly elected president, until May 2027")],
+        "gov": [("Sébastien Lecornu", "Sébastien Lecornu"), ("Premier ministre depuis septembre 2025", "Prime Minister since September 2025")],
+        "coalition": [("Bloc central et LR, minoritaires", "Central bloc and LR, in minority"), ("Soutien texte par texte", "Support text by text")],
+        "lower": [("Assemblée nationale, 577 sièges", "National Assembly, 577 seats"), ("Majorité : 289", "Majority: 289")],
+        "upper": [("Sénat, 348 sièges", "Senate, 348 seats"), ("Élu au suffrage indirect", "Indirectly elected")],
+        "system": [("Majoritaire à deux tours", "Two-round majority vote"), ("Une circonscription, un député", "One deputy per constituency")],
+        "fall": [("Motion de censure", "Censure motion"), ("289 voix ; dernière réussie en 2024", "289 votes; last success in 2024")],
+        "last": [("Législatives, juillet 2024", "Legislative, July 2024"), ("Sénatoriales en septembre 2026", "Senate elections in September 2026")],
+        "next": [("Présidentielle, 18 avril et 2 mai 2027", "Presidential, 18 April and 2 May 2027"), ("", "")],
+        "stack": {"h": ("Assemblée nationale", "National Assembly"), "items": [(("Gauche", "Left"), 193, "#d6453d"), ("LIOT", 24, "#c9a96e"), (("Bloc central", "Central bloc"), 162, "#f0b429"), (("Droite républicaine", "Republican Right"), 46, "#3d6db5"), (("RN et UDR", "RN and UDR"), 137, "#1c2a5a"), (("Non-inscrits et vacants", "Non-attached and vacant"), 15, "#a7adb8")]},
+    },
+    "germany": {
+        "name": ("Allemagne", "Germany"),
+        "regime": [("République fédérale parlementaire", "Federal parliamentary republic"), ("Loi fondamentale, 1949", "Basic Law, 1949")],
+        "state": [("Frank-Walter Steinmeier", "Frank-Walter Steinmeier"), ("Président fédéral, jusqu'en mars 2027", "Federal President, until March 2027")],
+        "gov": [("Friedrich Merz", "Friedrich Merz"), ("Chancelier depuis mai 2025", "Chancellor since May 2025")],
+        "coalition": [("CDU/CSU et SPD", "CDU/CSU and SPD"), ("Majoritaire, 328 sièges sur 630", "Majority, 328 of 630 seats")],
+        "lower": [("Bundestag, 630 sièges", "Bundestag, 630 seats"), ("Majorité : 316", "Majority: 316")],
+        "upper": [("Bundesrat, 69 voix", "Bundesrat, 69 votes"), ("Gouvernements des Länder", "State governments")],
+        "system": [("Proportionnelle personnalisée", "Mixed-member proportional"), ("Seuil de 5 %", "5% threshold")],
+        "fall": [("Défiance constructive", "Constructive no-confidence"), ("Élire un successeur ; une seule fois, en 1982", "Elect a successor; once, in 1982")],
+        "last": [("Fédérales, 23 février 2025", "Federal, 23 February 2025"), ("", "")],
+        "next": [("Président fédéral, 30 janvier 2027", "Federal President, 30 January 2027"), ("Fédérales au plus tard en mars 2029", "Federal election by March 2029")],
+        "stack": {"h": ("Bundestag", "Bundestag"), "items": [("Linke", 64, "#b5179e"), ("SPD", 120, "#e3000f"), (("Verts", "Greens"), 85, "#46962b"), ("CDU/CSU", 208, "#1d1d1b"), ("AfD", 150, "#0489db"), (("Non-inscrits", "Non-attached"), 3, "#a7adb8")]},
+    },
+    "uk": {
+        "name": ("Royaume-Uni", "United Kingdom"),
+        "regime": [("Monarchie parlementaire", "Parliamentary monarchy"), ("Constitution non codifiée", "Uncodified constitution")],
+        "state": [("Charles III", "Charles III"), ("Roi depuis 2022", "King since 2022")],
+        "gov": [("Andy Burnham", "Andy Burnham"), ("Premier ministre depuis juillet 2026", "Prime Minister since July 2026")],
+        "coalition": [("Parti travailliste seul", "Labour alone"), ("Majoritaire, 404 sièges sur 650", "Majority, 404 of 650 seats")],
+        "lower": [("Chambre des communes, 650 sièges", "House of Commons, 650 seats"), ("Majorité : 326", "Majority: 326")],
+        "upper": [("Chambre des lords", "House of Lords"), ("Environ 800 membres nommés", "About 800 appointed members")],
+        "system": [("Uninominal à un tour", "First past the post"), ("Une circonscription, un député", "One MP per constituency")],
+        "fall": [("Vote de défiance aux Communes", "Commons no-confidence vote"), ("Ou changement de chef du parti majoritaire", "Or a change of majority party leader")],
+        "last": [("Générales, 4 juillet 2024", "General, 4 July 2024"), ("Écosse et pays de Galles en mai 2026", "Scotland and Wales in May 2026")],
+        "next": [("Générales au plus tard le 15 août 2029", "General election by 15 August 2029"), ("", "")],
+        "stack": {"h": ("Chambre des communes", "House of Commons"), "items": [(("Gauche et nationalistes", "Left and nationalists"), 29, "#326760"), ("Labour", 404, "#e4003b"), (("Lib-dém.", "Lib Dems"), 71, "#faa61a"), (("Indép. et autres", "Independents and others"), 13, "#a7adb8"), (("Conservateurs", "Conservatives"), 118, "#0087dc"), (("Unionistes", "Unionists"), 6, "#d46a4c"), (("Reform UK et Restore Britain", "Reform UK and Restore Britain"), 9, "#12b6cf")]},
+    },
+    "spain": {
+        "name": ("Espagne", "Spain"),
+        "regime": [("Monarchie parlementaire", "Parliamentary monarchy"), ("Constitution de 1978", "1978 Constitution")],
+        "state": [("Felipe VI", "Felipe VI"), ("Roi depuis 2014", "King since 2014")],
+        "gov": [("Pedro Sánchez (en fonctions)", "Pedro Sánchez (caretaker)"), ("Investiture du successeur à venir", "Successor's investiture pending")],
+        "coalition": [("Gouvernement en fonctions", "Caretaker government"), ("PSOE et Sumar jusqu'aux élections", "PSOE and Sumar until the election")],
+        "lower": [("Congrès des députés, 350 sièges", "Congress of Deputies, 350 seats"), ("Majorité : 176", "Majority: 176")],
+        "upper": [("Sénat, 267 sièges", "Senate, 267 seats"), ("Majorité absolue du PP", "PP absolute majority")],
+        "system": [("Proportionnelle par province", "Proportional by province"), ("Méthode d'Hondt", "D'Hondt method")],
+        "fall": [("Motion de censure constructive", "Constructive censure motion"), ("Réussie une fois, en 2018", "Succeeded once, in 2018")],
+        "last": [("Générales, 29 novembre 2026", "General, 29 November 2026"), ("", "")],
+        "next": [("Nouvelles Cortes le 23 décembre 2026", "New Cortes on 23 December 2026"), ("Puis vote d'investiture", "Then the investiture vote")],
+        "stack": {"h": ("Congrès des députés", "Congress of Deputies"), "items": [(("Gauche alternative", "Alternative left"), 13, "#e51c55"), (("Régionalistes", "Regionalists"), 34, "#ffb232"), ("PSOE", 117, "#e30613"), ("PP", 132, "#1d84ce"), ("UPN", 2, "#2a52be"), ("Vox", 52, "#63be21")]},
+    },
+    "italy": {
+        "name": ("Italie", "Italy"),
+        "regime": [("République parlementaire", "Parliamentary republic"), ("Constitution de 1948", "1948 Constitution")],
+        "state": [("Sergio Mattarella", "Sergio Mattarella"), ("Président élu par le Parlement, jusqu'en 2029", "Elected by Parliament, until 2029")],
+        "gov": [("Giorgia Meloni", "Giorgia Meloni"), ("Présidente du Conseil depuis octobre 2022", "Prime Minister since October 2022")],
+        "coalition": [("FdI, Lega, Forza Italia", "FdI, Lega, Forza Italia"), ("Majoritaire dans les deux chambres", "Majority in both chambers")],
+        "lower": [("Chambre des députés, 400 sièges", "Chamber of Deputies, 400 seats"), ("Majorité : 201", "Majority: 201")],
+        "upper": [("Sénat, 205 sièges", "Senate, 205 seats"), ("Mêmes pouvoirs que la Chambre", "Same powers as the Chamber")],
+        "system": [("Proportionnelle avec prime", "PR with majority bonus"), ("Loi de 2026 : +105 sièges au-delà de 42 %", "2026 law: +105 seats above 42%")],
+        "fall": [("Retrait de la confiance", "Withdrawal of confidence"), ("Dans l'une ou l'autre chambre", "In either chamber")],
+        "last": [("Générales, 25 septembre 2022", "General, 25 September 2022"), ("Référendum en mars 2026", "Referendum in March 2026")],
+        "next": [("Générales en 2027", "General election in 2027"), ("Au plus tard fin 2027", "By late 2027")],
+        "stack": {"h": ("Chambre des députés", "Chamber of Deputies"), "items": [(("Gauche et M5S", "Left and M5S"), 125, "#e2001a"), (("Centre", "Centre"), 17, "#d6418c"), (("Mixte", "Mixed"), 28, "#a7adb8"), (("Centre droit", "Centre-right"), 229, "#03386a"), (("Vacant", "Vacant"), 1, "#e4e2dc")]},
+    },
+    "eu": {
+        "name": ("Union européenne", "European Union"),
+        "regime": [("Union de 27 États", "Union of 27 states"), ("Traité de Lisbonne, 2009", "Treaty of Lisbon, 2009")],
+        "state": [("António Costa", "António Costa"), ("Président du Conseil européen", "President of the European Council")],
+        "gov": [("Ursula von der Leyen", "Ursula von der Leyen"), ("Présidente de la Commission", "President of the Commission")],
+        "coalition": [("PPE, S&D, Renew", "EPP, S&D, Renew"), ("Majorités variables au Parlement", "Shifting majorities in Parliament")],
+        "lower": [("Parlement européen, 720 sièges", "European Parliament, 720 seats"), ("Majorité : 361", "Majority: 361")],
+        "upper": [("Conseil de l'UE", "Council of the EU"), ("Les ministres des 27", "Ministers of the 27")],
+        "system": [("Proportionnelle dans chaque pays", "PR in each country"), ("Élections tous les 5 ans", "Elections every 5 years")],
+        "fall": [("Motion de censure contre la Commission", "Censure motion against the Commission"), ("Deux tiers des voix ; jamais adoptée", "Two thirds of votes; never passed")],
+        "last": [("Européennes, juin 2024", "European, June 2024"), ("", "")],
+        "next": [("Présidence du Parlement, janvier 2027", "Parliament presidency, January 2027"), ("Européennes en 2029", "European elections in 2029")],
+        "stack": {"h": ("Parlement européen", "European Parliament"), "items": [(("Gauche", "Left"), 44, "#8b1a1a"), ("S&D", 135, "#e02020"), (("Verts", "Greens"), 53, "#3fa66b"), ("Renew", 78, "#f0b429"), (("PPE", "EPP"), 185, "#3d6db5"), ("ECR", 84, "#1e5fa8"), ("PfE", 87, "#2a2f6b"), ("ESN", 27, "#0b2a4a"), ("NI", 27, "#a7adb8")]},
+    },
+}
+
+HOME = {
+    "notice": ("<b>La vie politique change vite.</b> Chaque fiche indique la date de sa dernière vérification et ses sources. Un doute ? Vérifiez la source avant de vous y fier.",
+               "<b>Politics moves fast.</b> Each profile states when it was last checked and its sources. In doubt? Check the source before relying on it."),
+    "lead": ("Pour chaque pays : le régime en clair, les personnes au pouvoir, la composition du parlement, les partis, les élections et les enjeux du moment. Neutre, daté et sourcé.",
+             "For each country: the system in plain words, the people in power, the make-up of parliament, the parties, elections and current issues. Neutral, dated and sourced."),
+    "facts": [
+        (("Le nom", "The name"), ("ἀρχή, arkhè", "ἀρχή, arkhè"), ("En grec : le commencement, et le pouvoir", "Greek for the beginning, and power")),
+        (("Fiches disponibles", "Profiles available"), ("5 pays et l'Union européenne", "5 countries and the European Union"), ("Vérifiées le 5 décembre 2026", "Checked on 5 December 2026")),
+        (("Principe", "Principle"), ("Aucune prise de position", "No side-taking"), ("Des faits, des dates et des sources", "Facts, dates and sources")),
+    ],
+    "countries_i": ("On commence par l'Europe. Les autres fiches arrivent une par une, chacune vérifiée avant d'être publiée.", "We start with Europe. More profiles will follow one by one, each checked before publication."),
+    "soon": [("Belgique", "Belgium"), ("Pays-Bas", "Netherlands"), ("Pologne", "Poland"), ("Portugal", "Portugal"), ("Suisse", "Switzerland"), ("Suède", "Sweden")],
+    "features": [
+        {"k": ("1", "1"), "h": ("Les prochaines dates", "Upcoming dates"), "p": ("Élections, votes décisifs et échéances, avec l'actualité des derniers mois.", "Elections, decisive votes and deadlines, with the news of recent months.")},
+        {"k": ("2", "2"), "h": ("Le régime en clair", "The system, plainly"), "p": ("Qui fait quoi, comment naît une loi, comment on renverse un gouvernement.", "Who does what, how a law is made, how a government can fall.")},
+        {"k": ("3", "3"), "h": ("Qui gouverne", "Who governs"), "p": ("Les plus hautes fonctions, avec photo, et la liste des ministres.", "The highest offices, with photos, and the list of ministers.")},
+        {"k": ("4", "4"), "h": ("Le parlement, siège par siège", "Parliament, seat by seat"), "p": ("Un hémicycle interactif. En France : chaque élu, sa fiche officielle, ses votes et la recherche de vos élus.", "An interactive hemicycle. In France: every member, their official page, their votes and a search for your representatives.")},
+        {"k": ("5", "5"), "h": ("Les partis et les élections", "Parties and elections"), "p": ("Les forces en présence et les derniers résultats, chiffres officiels à l'appui.", "The forces at play and the latest results, with official figures.")},
+        {"k": ("6", "6"), "h": ("Les enjeux et l'histoire", "Issues and history"), "p": ("Ce qui fait débat aujourd'hui, et les dates qui l'expliquent.", "What is being debated today, and the dates that explain it.")},
+    ],
+    "method": [
+        {"k": ("Neutralité", "Neutrality"), "h": ("Des faits, pas d'opinion", "Facts, not opinions"), "p": ("Archè ne soutient aucun parti et ne publie pas de sondages d'intentions de vote.", "Archè supports no party and publishes no voting-intention polls.")},
+        {"k": ("Sources", "Sources"), "h": ("Officielles d'abord", "Official first"), "p": ("Parlements, gouvernements, résultats électoraux officiels, puis presse et encyclopédies, toujours citées.", "Parliaments, governments, official election results, then press and encyclopaedias, always cited.")},
+        {"k": ("Fraîcheur", "Freshness"), "h": ("Daté et mis à jour", "Dated and updated"), "p": ("Chaque fiche porte sa date de vérification ; la liste des élus français se met à jour chaque semaine.", "Each profile carries its check date; the list of French members updates every week.")},
+    ],
+}
