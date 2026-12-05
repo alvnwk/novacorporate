@@ -170,6 +170,6 @@ FRANCE_EN = {
         ("French towns API (geo.api.gouv.fr)", "https://geo.api.gouv.fr/"),
         ("Élysée", "https://www.elysee.fr/en/"),
         ("Ministry of the Interior, election results", "https://www.resultats-elections.interieur.gouv.fr/"),
-        ("Full French version of this page", "https://novacorporate.eu/arche/france/"),
+        ("Full French version of this page", "https://novacorporate.eu/arche/fr/france/"),
     ],
 }

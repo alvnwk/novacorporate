@@ -36,9 +36,9 @@ class R:
 
     def url(self, slug):
         if slug == "france":
-            return "/arche/france/" if self.lang == "fr" else "/arche/en/france/"
+            return "/arche/fr/france/" if self.lang == "fr" else "/arche/france/"
         s = C.SLUGS[slug][self.i]
-        return f"/arche/{s}/" if self.lang == "fr" else f"/arche/en/{s}/"
+        return f"/arche/fr/{s}/" if self.lang == "fr" else f"/arche/{s}/"
 
     def other(self, slug):
         r = R("en" if self.lang == "fr" else "fr")
@@ -104,6 +104,8 @@ def head(r, title, desc, path, alt_path, og="arche-og.jpg"):
 <link rel="canonical" href="https://novacorporate.eu{path}">
 <link rel="alternate" hreflang="fr" href="https://novacorporate.eu{fr}">
 <link rel="alternate" hreflang="en" href="https://novacorporate.eu{en}">
+<link rel="alternate" hreflang="x-default" href="https://novacorporate.eu{en}">
+<script src="/js/lang.js"></script>
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="https://novacorporate.eu/img/og/{og}">
@@ -116,7 +118,7 @@ def head(r, title, desc, path, alt_path, og="arche-og.jpg"):
 
 
 def header(r, crumbs_current, alt_path, here_label):
-    home = "/arche/home/" if r.lang == "fr" else "/arche/en/home/"
+    home = "/arche/fr/home/" if r.lang == "fr" else "/arche/home/"
     other = "EN" if r.lang == "fr" else "FR"
     olang = "en" if r.lang == "fr" else "fr"
     cur = f'\n    <a href="./" aria-current="page">{e(here_label)}</a>' if here_label else ""
@@ -124,7 +126,7 @@ def header(r, crumbs_current, alt_path, here_label):
   <a class="hd-brand" href="{ui(r, 'nova')}" aria-label="Nova Corporate">{LOGO}<span>Nova Corporate <i>/ Nova Civic</i></span></a>
   <nav class="hd-nav" aria-label="Archè">
     <a href="{home}" class="{'hide' if here_label else ''}"{'' if here_label else ' aria-current="page"'}>Archè</a>{cur}
-    <a href="{alt_path}" class="lang" hreflang="{olang}" lang="{olang}">{other}</a>
+    <a href="{alt_path}" class="lang" hreflang="{olang}" lang="{olang}" data-lang="{olang}">{other}</a>
     <a href="{ui(r, 'nova')}" class="back">{ui(r, 'back')}</a>
   </nav>
 </header>
@@ -132,7 +134,7 @@ def header(r, crumbs_current, alt_path, here_label):
 
 
 def footer(r, extra_links=""):
-    home = "/arche/home/" if r.lang == "fr" else "/arche/en/home/"
+    home = "/arche/fr/home/" if r.lang == "fr" else "/arche/home/"
     cmp = r.url("compare")
     nova = ui(r, "nova")
     ventures = "/fr/ventures.html" if r.lang == "fr" else "/ventures.html"
@@ -254,7 +256,7 @@ def country_page(slug, d, lang):
     o.append(header(r, name, alt, name))
     flag = "".join(f'<span style="background:{c}"></span>' for c in d["flag"])
     facts = "".join(f"<div><dt>{e(r.t(k))}</dt><dd>{e(r.t(v))}<small>{e(r.t(s))}</small></dd></div>" for k, v, s in d["facts"])
-    home = "/arche/home/" if lang == "fr" else "/arche/en/home/"
+    home = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
     secs = d["sections"]
     nav = "".join(f'<a href="#{k}">{e(r.t(v))}</a>' for k, v in secs)
     extra_tools = ""
@@ -404,7 +406,7 @@ def country_page(slug, d, lang):
     o.append(footer(r, f'<a href="./">{e(name)}</a>'))
     o.append(f'<script src="/arche/arche.js?v={V}"></script>\n')
     if d.get("interactive"):
-        o.append('<script src="/arche/france/elus.js?v=3"></script>\n<script src="/arche/france/votes.js?v=1"></script>\n<script src="/arche/france/france.js?v=1"></script>\n')
+        o.append('<script src="/arche/france/elus.js?v=3"></script>\n<script src="/arche/france/votes.js?v=2"></script>\n<script src="/arche/france/france.js?v=2"></script>\n')
     o.append("</body>\n</html>\n")
     return path, "".join(o)
 
@@ -460,7 +462,7 @@ def compare_page(lang):
     o.append(f'<p class="notice" role="note">{ui(r, "notice", d=r.t(C.DATE))}</p>\n\n')
     o.append(header(r, "", alt, r.t(("Comparer", "Compare"))))
     keys = C.ORDER
-    home = "/arche/home/" if lang == "fr" else "/arche/en/home/"
+    home = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
     th = "".join(f'<th><a href="{r.url(k)}">{e(r.t(C.CMP[k]["name"]))}</a></th>' for k in keys)
     rows = ""
     for rk, rl in C.CMP_ROWS:
@@ -507,8 +509,8 @@ def compare_page(lang):
 
 def home_page(lang):
     r = R(lang)
-    path = "/arche/home/" if lang == "fr" else "/arche/en/home/"
-    alt = "/arche/en/home/" if lang == "fr" else "/arche/home/"
+    path = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
+    alt = "/arche/home/" if lang == "fr" else "/arche/fr/home/"
     title = r.t(("Archè : la vie politique de chaque pays, expliquée · Nova Civic", "Archè: every country's politics, explained · Nova Civic"))
     desc = r.t(("Archè explique la vie politique de chaque pays : régime, institutions, partis, élections et enjeux, avec des sources officielles. Une création Nova Civic.",
                 "Archè explains each country's politics: system, institutions, parties, elections and issues, with official sources. A Nova Civic creation."))
@@ -569,13 +571,22 @@ def main():
     for slug, d in C.COUNTRIES.items():
         for lang in ("fr", "en"):
             write(*country_page(slug, d, lang))
-    write(*country_page("france", C.FRANCE_EN, "en"))
+    # France (EN and FR) is hand-written: arche/france/index.html and arche/fr/france/index.html
     for lang in ("fr", "en"):
         write(*compare_page(lang))
         write(*home_page(lang))
-    redirect = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Archè</title><meta http-equiv="refresh" content="0; url=/arche/en/home/"><link rel="canonical" href="https://novacorporate.eu/arche/en/home/"></head><body><a href="/arche/en/home/">Archè</a></body></html>\n'
-    (ROOT / "en" / "index.html").write_text(redirect, encoding="utf-8")
-
+    def stub(src, dst, lang="en"):
+        f = ROOT.parent / src.strip("/") / "index.html"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>Archè</title><meta name="robots" content="noindex"><link rel="canonical" href="https://novacorporate.eu{dst}"><script>location.replace("{dst}"+location.hash)</script><meta http-equiv="refresh" content="0; url={dst}"></head><body><a href="{dst}">Archè</a></body></html>\n', encoding="utf-8")
+    # old addresses (French at the root, English under /en/) now point to the new ones
+    stub("/arche/en/", "/arche/home/")
+    stub("/arche/fr/", "/arche/fr/home/", "fr")
+    stub("/arche/en/home/", "/arche/home/")
+    stub("/arche/en/france/", "/arche/france/")
+    for k, (fr, en) in C.SLUGS.items():
+        stub(f"/arche/en/{en}/", f"/arche/{en}/")
+        stub(f"/arche/{fr}/", f"/arche/fr/{fr}/", "fr")
 
 if __name__ == "__main__":
     main()

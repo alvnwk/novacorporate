@@ -8,7 +8,7 @@
     an: { "GDR": "Democratic and Republican Left", "LFI-NFP": "France Unbowed (NFP)", "EcoS": "Ecologist and Social", "SOC": "Socialists and allies", "LIOT": "Liberties, Independents, Overseas and Territories", "EPR": "Together for the Republic", "DEM": "The Democrats", "HOR": "Horizons and Independents", "DR": "Republican Right", "UDR": "Union of the Right for the Republic", "RN": "National Rally", "NI": "Non-attached", "—": "Vacant seats" },
     se: { "CRCE-K": "Communist, Republican, Citizen and Ecologist (Kanaky)", "GEST": "Ecologist (Solidarity and Territories)", "SER": "Socialist, Ecologist and Republican", "RDSE": "European Democratic and Social Rally", "RDPI": "Rally of Democrats, Progressives and Independents", "UC": "Centrist Union", "RTLI": "The Independents (Republic and Territories)", "LR": "The Republicans", "UNT": "National Union for the Territories (RN and UDR)", "NI": "Non-attached" },
     circ: (d, n) => `${d}, constituency ${n}`, npAN: "not given", npSE: "declaration not yet published (elected or re-elected in 2026)",
-    color: "Colour by", modes: { group: "Groups", sex: "Women and men", age: "Age", vote: "A key vote" }, dep: "Département", all: "All of France",
+    color: "Colour by", modes: { group: "Groups", sex: "Women and men", age: "Age", vote: "A key vote" }, dep: "Department", all: "All of France",
     hl: n => `${n} member${n > 1 ? "s" : ""} highlighted`, pick: "Choose a vote",
     fPh: "Postcode or town, e.g. 69003 or Lyon", fGo: "Find", fLoad: "Searching…", fNone: "No town found. Check the spelling or try the postcode.",
     fMany: "Several towns match. Choose yours:", fErr: "The address service is not responding. Try again in a moment.",
@@ -17,7 +17,7 @@
     sen: "Your senators", group: "Group", party: "Party", none: "none", open: "Official page ↗", show: "Show on the hemicycles", clear: "Clear",
     res: { "adopté": "adopted", "rejeté": "rejected" }, req: n => `Majority needed: ${n}`, see: "Show on the hemicycle", scr: "Full vote ↗",
     cnt: (p, c, a) => `${p} for · ${c} against · ${a} abstentions`, cntC: p => `${p} votes for the motion`,
-    kind: { censure: "Censure motion", vote: "Vote" }, cur: "Current deputies only: those who have left the Assembly are not shown."
+    kind: { censure: "No-confidence motion", vote: "Vote" }, cur: "Current deputies only: those who have left the Assembly are not shown."
   } : {
     an: { "GDR": "Gauche démocrate et républicaine", "LFI-NFP": "La France insoumise - NFP", "EcoS": "Écologiste et social", "SOC": "Socialistes et apparentés", "LIOT": "Libertés, indépendants, outre-mer et territoires", "EPR": "Ensemble pour la République", "DEM": "Les Démocrates", "HOR": "Horizons et indépendants", "DR": "Droite républicaine", "UDR": "Union des droites pour la République", "RN": "Rassemblement national", "NI": "Non-inscrits", "—": "Sièges vacants" },
     se: { "CRCE-K": "Communiste républicain citoyen et écologiste - Kanaky", "GEST": "Écologiste - Solidarité et territoires", "SER": "Socialiste, écologiste et républicain", "RDSE": "Rassemblement démocratique et social européen", "RDPI": "Rassemblement des démocrates, progressistes et indépendants", "UC": "Union centriste et indépendants", "RTLI": "Les Indépendants - République et territoires", "LR": "Les Républicains", "UNT": "Union nationale pour les territoires (RN et UDR)", "NI": "Non-inscrits" },
@@ -146,7 +146,7 @@
       const all = Object.values(memAN).flat().filter(m => m.dep === d.an);
       const ds = circs ? all.filter(m => circs.includes(m.circN)) : all;
       const ss = Object.values(memSE).flat().filter(m => d.se.includes(m.dep));
-      const card = (m, names, np) => `<li><a href="${m.url}" target="_blank" rel="noopener"><b>${esc(m.n)}</b></a><span>${esc(m.l)}</span><span>${L.group} : ${esc(names[m.g])} · ${L.party} : ${esc(m.p || np)}</span></li>`;
+      const card = (m, names, np) => `<li><a href="${m.url}" target="_blank" rel="noopener"><b>${esc(m.n)}</b></a><span>${esc(m.l)}</span><span>${L.group}${EN ? ":" : " :"} ${esc(names[m.g])} · ${L.party}${EN ? ":" : " :"} ${esc(m.p || np)}</span></li>`;
       out.innerHTML = `<p class="where"><b>${esc(L.yourDep(c.nom, d.n))}</b></p>` +
         (!circs ? `<p class="muted">${L.depAll}</p>` : "") +
         `<div class="fres"><div><h4>${ds.length > 1 ? L.depN : L.dep1}</h4>${ds.length > 1 && circs ? `<p class="muted">${L.depNote}</p>` : ""}<ul class="clean">${ds.sort((a, b) => a.circN - b.circN).map(m => card(m, L.an, L.npAN)).join("")}</ul></div>` +
