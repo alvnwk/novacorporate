@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "8"
+V = "9"
 PHOTOS = json.loads((HERE / "photos.json").read_text(encoding="utf-8"))
 
 
@@ -91,7 +91,8 @@ HAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v10.5l-1.8-1.8a
 LOGO = '<svg viewBox="-196 0 392 281" aria-hidden="true"><path d="M0 0 196 196 111 281 0 170-111 281-196 196Z"/></svg>'
 
 
-def head(r, title, desc, path, alt_path, og="arche-og.jpg"):
+def head(r, title, desc, path, alt_path, og=None):
+    og = og or ("arche-og-en.jpg" if r.lang == "en" else "arche-og.jpg")
     fr, en = (path, alt_path) if r.lang == "fr" else (alt_path, path)
     return f"""<!DOCTYPE html>
 <html lang="{r.lang}">
