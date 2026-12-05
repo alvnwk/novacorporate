@@ -8,6 +8,14 @@ from c_fr import FRANCE_EN
 from c_us import US
 from c_il import IL
 from c_ru import RU
+from c_nl import NL
+from c_be import BE
+from c_pl import PL
+from c_pt import PT
+from c_se import SE
+from c_at import AT
+from c_gr import GR
+from cmp_batch1 import CMP1
 
 DATE = ("5 décembre 2026", "5 December 2026")
 
@@ -20,11 +28,26 @@ SLUGS = {
     "usa": ("etats-unis", "united-states"),
     "israel": ("israel", "israel"),
     "russia": ("russie", "russia"),
+    "netherlands": ("pays-bas", "netherlands"),
+    "belgium": ("belgique", "belgium"),
+    "poland": ("pologne", "poland"),
+    "portugal": ("portugal", "portugal"),
+    "sweden": ("suede", "sweden"),
+    "austria": ("autriche", "austria"),
+    "greece": ("grece", "greece"),
     "compare": ("comparer", "compare"),
 }
 
-COUNTRIES = {"germany": DE, "uk": UK, "spain": ES, "italy": IT, "eu": EU, "usa": US, "israel": IL, "russia": RU}
-ORDER = ["france", "germany", "uk", "spain", "italy", "usa", "israel", "russia", "eu"]
+COUNTRIES = {"germany": DE, "uk": UK, "spain": ES, "italy": IT, "eu": EU, "usa": US, "israel": IL, "russia": RU, "netherlands": NL, "belgium": BE, "poland": PL, "portugal": PT, "sweden": SE, "austria": AT, "greece": GR}
+ORDER = ["france", "germany", "uk", "spain", "italy", "usa", "israel", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece", "eu"]
+
+GROUPS = [
+    (("Europe", "Europe"), ["france", "germany", "uk", "spain", "italy", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece"]),
+    (("Amériques", "Americas"), ["usa"]),
+    (("Moyen-Orient", "Middle East"), ["israel"]),
+    (("Organisations internationales", "International organisations"), ["eu"]),
+]
+CMP_DEFAULT = ["france", "germany", "uk", "spain", "italy", "eu"]
 
 CMP_ROWS = [
     ("regime", ("Régime", "System")),
@@ -168,6 +191,8 @@ CMP = {
     },
 }
 
+CMP.update(CMP1)
+
 HOME = {
     "notice": ("<b>La vie politique change vite.</b> Chaque fiche indique la date de sa dernière vérification et ses sources. Un doute ? Vérifiez la source avant de vous y fier.",
                "<b>Politics moves fast.</b> Each profile states when it was last checked and its sources. In doubt? Check the source before relying on it."),
@@ -175,10 +200,10 @@ HOME = {
              "For each country: the system in plain words, the people in power, the make-up of parliament, the parties, elections and current issues. Neutral, dated and sourced."),
     "facts": [
         (("Le nom", "The name"), ("ἀρχή, arkhè", "ἀρχή, arkhè"), ("En grec : le commencement, et le pouvoir", "Greek for the beginning, and power")),
-        (("Fiches disponibles", "Profiles available"), ("8 pays et l'Union européenne", "8 countries and the European Union"), ("Vérifiées le 5 décembre 2026", "Checked on 5 December 2026")),
+        (("Fiches disponibles", "Profiles available"), ("15 pays et l'Union européenne", "15 countries and the European Union"), ("Chaque fiche porte sa date de vérification", "Each profile shows when it was checked")),
         (("Principe", "Principle"), ("Aucune prise de position", "No side-taking"), ("Des faits, des dates et des sources", "Facts, dates and sources")),
     ],
-    "countries_i": ("L'Europe, les États-Unis, Israël et la Russie. Les autres fiches arrivent une par une, chacune vérifiée avant d'être publiée.", "Europe, the United States, Israel and Russia. More profiles will follow one by one, each checked before publication."),
+    "countries_i": ("Toute l'Europe arrive, pays par pays, puis les grandes organisations internationales. Chaque fiche est vérifiée avant d'être publiée.", "All of Europe is on its way, country by country, followed by the major international organisations. Each profile is checked before publication."),
     "soon": [("Belgique", "Belgium"), ("Pays-Bas", "Netherlands"), ("Pologne", "Poland"), ("Portugal", "Portugal"), ("Suisse", "Switzerland"), ("Suède", "Sweden")],
     "features": [
         {"k": ("1", "1"), "h": ("Les prochaines dates", "Upcoming dates"), "p": ("Élections, votes décisifs et échéances, avec l'actualité des derniers mois.", "Elections, decisive votes and deadlines, with the news of recent months.")},

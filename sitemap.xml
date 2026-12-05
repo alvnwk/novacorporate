@@ -234,6 +234,118 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://novacorporate.eu/arche/netherlands/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/netherlands/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/pays-bas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/netherlands/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/pays-bas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/netherlands/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/pays-bas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/netherlands/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/belgium/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/belgium/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/belgique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/belgium/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/belgique/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/belgium/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/belgique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/belgium/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/poland/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/poland/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/pologne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/poland/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/pologne/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/poland/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/pologne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/poland/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/portugal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/portugal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/portugal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/portugal/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/portugal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/portugal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/portugal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/portugal/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/sweden/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/sweden/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/suede/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/sweden/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/suede/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/sweden/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/suede/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/sweden/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/austria/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/austria/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/autriche/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/austria/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/autriche/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/austria/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/autriche/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/austria/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/greece/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/greece/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/grece/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/greece/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/grece/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/greece/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/grece/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/greece/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://novacorporate.eu/arche/european-union/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/european-union/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/union-europeenne/"/>

@@ -327,3 +327,4 @@ h3.sub{font-size:22px;letter-spacing:-.025em;margin:40px 0 14px}
 
 /* v10: Archè mark before the name on the home page */
 .logo .brand{display:inline-flex;align-items:baseline;gap:8px}.logo .mk{height:17px;width:auto;flex:none;align-self:baseline}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.chip{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:999px;padding:6px 12px;cursor:pointer}.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#f3efe6}.cmp [hidden]{display:none}

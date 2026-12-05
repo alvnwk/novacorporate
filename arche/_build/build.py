@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "10"
+V = "11"
 PHOTOS = json.loads((HERE / "photos.json").read_text(encoding="utf-8"))
 
 
@@ -251,7 +251,7 @@ def country_page(slug, d, lang):
     path = r.url(slug)
     alt = r.other(slug)
     name = r.t(d["name"])
-    date = r.t(C.DATE)
+    date = r.t(d.get("date", C.DATE))
     title = r.t(("{n} : la vie politique expliquée · Archè", "{n}: politics explained · Archè")).format(n=name)
     o = [head(r, title, r.t(d["desc"]), path, alt)]
     o.append(f'<p class="notice" role="note">{ui(r, "notice", d=date)}</p>\n\n')
@@ -260,6 +260,9 @@ def country_page(slug, d, lang):
     facts = "".join(f"<div><dt>{e(r.t(k))}</dt><dd>{e(r.t(v))}<small>{e(r.t(s))}</small></dd></div>" for k, v, s in d["facts"])
     home = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
     secs = d["sections"]
+    SL = dict(secs)
+    def L(key, uik):
+        return e(r.t(SL[key])) if key in SL and d.get("own_titles") else ui(r, uik)
     nav = "".join(f'<a href="#{k}">{e(r.t(v))}</a>' for k, v in secs)
     extra_tools = ""
     if d.get("interactive"):
@@ -287,7 +290,7 @@ def country_page(slug, d, lang):
     nxt = "".join(f'<li{" class=\"hot\"" if x.get("hot") else ""}><b>{e(r.t(x["d"]))}</b><span><strong>{e(r.t(x["h"]))}</strong>{e(r.t(x["p"]))}</span></li>' for x in a["next"])
     news = "".join(f'<div class="card"><time>{e(r.t(x["d"]))}</time><h3>{e(r.t(x["h"]))}</h3><p>{e(r.t(x["p"]))}</p></div>' for x in a["news"])
     o.append(f"""<section class="s" id="agenda"><div class="wrap">
-  <h2 class="t">{ui(r, 'agenda')}</h2>
+  <h2 class="t">{L('agenda', 'agenda')}</h2>
   <p class="intro">{ui(r, 'agenda_i')}</p>
   <div class="now">
     <div class="next">
@@ -304,7 +307,7 @@ def country_page(slug, d, lang):
     # Regime
     g = d["regime"]
     o.append(f"""<section class="s" id="regime"><div class="wrap">
-  <h2 class="t">{ui(r, 'regime')}</h2>
+  <h2 class="t">{L('regime', 'regime')}</h2>
   <p class="intro">{e(r.t(g['intro']))}</p>
   {cards(r, g['cards'])}
   {f'<div class="callout"><b>{r.t(("À retenir.", "Key point."))}</b> {e(r.t(g["callout"]))}</div>' if g.get('callout') else ''}
@@ -325,7 +328,7 @@ def country_page(slug, d, lang):
         rows = "".join("<tr>" + "".join(f"<td>{e(r.t(c))}</td>" for c in row) + "</tr>" for row in w["table"]["rows"])
         tbl = f'<h3 class="sub">{e(r.t(w["table"]["h"]))}</h3><div class="tblw"><table class="tbl"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
     o.append(f"""<section class="s" id="gouvernent"><div class="wrap">
-  <h2 class="t">{ui(r, 'gov')}</h2>
+  <h2 class="t">{L('gouvernent', 'gov')}</h2>
   <p class="intro">{e(r.t(w['intro']))}</p>
   <div class="people">
 {people}{extra}
@@ -337,34 +340,38 @@ def country_page(slug, d, lang):
 </div></section>
 """)
     # Parliament
-    p = d["parl"]
-    if d.get("interactive"):
+    p = d.get("parl")
+    if not p:
+        pass
+    elif d.get("interactive"):
         o.append(france_parl_en(r))
     else:
         chs = "".join(chamber(r, ch, i) for i, ch in enumerate(p["chambers"]))
         o.append(f"""<section class="s" id="parlement"><div class="wrap">
-  <h2 class="t">{ui(r, 'parl')}</h2>
+  <h2 class="t">{L('parlement', 'parl')}</h2>
   <p class="intro">{e(r.t(p.get('intro', UI['parl_i'])))}</p>
 {chs}
   {cards(r, p['cards']) if p.get('cards') else ''}
 </div></section>
 """)
     # Parties
-    pa = d["parties"]
-    pc = "".join(f'<div class="card party"><span class="pos">{e(r.t(x[2]))}</span><h3>{e(r.t(x[0]))} <span style="font-weight:400;color:var(--mute)">{e(x[1])}</span></h3><p>{e(r.t(x[3]))}</p></div>' for x in pa["list"])
-    o.append(f"""<section class="s" id="partis"><div class="wrap">
-  <h2 class="t">{ui(r, 'parties')}</h2>
+    pa = d.get("parties")
+    if pa:
+      pc = "".join(f'<div class="card party"><span class="pos">{e(r.t(x[2]))}</span><h3>{e(r.t(x[0]))} <span style="font-weight:400;color:var(--mute)">{e(x[1])}</span></h3><p>{e(r.t(x[3]))}</p></div>' for x in pa["list"])
+      o.append(f"""<section class="s" id="partis"><div class="wrap">
+  <h2 class="t">{L('partis', 'parties')}</h2>
   <p class="intro">{e(r.t(pa['intro']))}</p>
   <div class="parties">{pc}</div>
   {src(r, pa.get('src'))}
 </div></section>
 """)
     # Elections
-    el = d["elections"]
-    blocks = "".join(f'<div style="margin-top:{0 if i == 0 else 16}px">{election(r, x)}</div>' for i, x in enumerate(el["list"]))
-    sys_ = f'<h3 class="sub">{r.t(("Les modes de scrutin", "Voting systems"))}</h3>' + cards(r, el["systems"]) if el.get("systems") else ""
-    o.append(f"""<section class="s" id="elections"><div class="wrap">
-  <h2 class="t">{ui(r, 'elections')}</h2>
+    el = d.get("elections")
+    if el:
+      blocks = "".join(f'<div style="margin-top:{0 if i == 0 else 16}px">{election(r, x)}</div>' for i, x in enumerate(el["list"]))
+      sys_ = f'<h3 class="sub">{r.t(("Les modes de scrutin", "Voting systems"))}</h3>' + cards(r, el["systems"]) if el.get("systems") else ""
+      o.append(f"""<section class="s" id="elections"><div class="wrap">
+  <h2 class="t">{L('elections', 'elections')}</h2>
   <p class="intro">{e(r.t(el['intro']))}</p>
   {blocks}
   {sys_}
@@ -374,7 +381,7 @@ def country_page(slug, d, lang):
     iss = d["issues"]
     ic = "".join(f'<div class="card issue"><h3>{e(r.t(x[0]))}</h3><p>{e(r.t(x[1]))}</p></div>' for x in iss["list"])
     o.append(f"""<section class="s" id="enjeux"><div class="wrap">
-  <h2 class="t">{ui(r, 'issues')}</h2>
+  <h2 class="t">{L('enjeux', 'issues')}</h2>
   <p class="intro">{e(r.t(iss['intro']))}</p>
   <div class="grid2">{ic}</div>
   {src(r, iss.get('src'))}
@@ -383,7 +390,7 @@ def country_page(slug, d, lang):
     # History
     tl = "".join(f'<li><b>{e(r.t(y))}</b><span>{e(r.t(t))}</span></li>' for y, t in d["history"])
     o.append(f"""<section class="s" id="histoire"><div class="wrap">
-  <h2 class="t">{ui(r, 'history')}</h2>
+  <h2 class="t">{L('histoire', 'history')}</h2>
   <ul class="tl">{tl}</ul>
 </div></section>
 """)
@@ -398,7 +405,7 @@ def country_page(slug, d, lang):
     # Sources
     sl = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(r.t(t))}</a></li>' for t, u in d["sources"])
     o.append(f"""<section class="s" id="sources"><div class="wrap">
-  <h2 class="t">{ui(r, 'sources')}</h2>
+  <h2 class="t">{L('sources', 'sources')}</h2>
   <p class="intro">{ui(r, 'sources_i', d=date)}</p>
   <ul class="clean sources">{sl}<li>{ui(r, 'photos')}</li></ul>
 </div></section>
@@ -458,21 +465,22 @@ def compare_page(lang):
     path = r.url("compare")
     alt = r.other("compare")
     title = r.t(("Comparer les pays · Archè", "Compare countries · Archè"))
-    desc = r.t(("Régime, chef de l'État, gouvernement, parlement et prochaines élections, côte à côte : France, Allemagne, Royaume-Uni, Espagne, Italie et Union européenne.",
-                "System, head of state, government, parliament and next elections, side by side: France, Germany, the United Kingdom, Spain, Italy and the European Union."))
+    desc = r.t(("Régime, chef de l'État, gouvernement, parlement et prochaines élections, côte à côte, pour tous les pays d'Archè.",
+                "System, head of state, government, parliament and next elections, side by side, for every country in Archè."))
     o = [head(r, title, desc, path, alt)]
     o.append(f'<p class="notice" role="note">{ui(r, "notice", d=r.t(C.DATE))}</p>\n\n')
     o.append(header(r, "", alt, r.t(("Comparer", "Compare"))))
     keys = C.ORDER
     home = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
-    th = "".join(f'<th><a href="{r.url(k)}">{e(r.t(C.CMP[k]["name"]))}</a></th>' for k in keys)
+    th = "".join(f'<th data-k="{k}"><a href="{r.url(k)}">{e(r.t(C.CMP[k]["name"]))}</a></th>' for k in keys)
+    chips = "".join(f'<button type="button" class="chip" data-k="{k}" aria-pressed="{"true" if k in C.CMP_DEFAULT else "false"}">{e(r.t(C.CMP[k]["name"]))}</button>' for k in sorted(keys, key=lambda k: r.t(C.CMP[k]["name"]).replace("É", "E")))
     rows = ""
     for rk, rl in C.CMP_ROWS:
         cells = ""
         for k in keys:
             v = C.CMP[k].get(rk, ("", ""))
             main, sub = (v if isinstance(v, list) else [v, ""])
-            cells += f"<td>{e(r.t(main))}{f'<small>{e(r.t(sub))}</small>' if sub else ''}</td>"
+            cells += f"<td data-k=\"{k}\">{e(r.t(main))}{f'<small>{e(r.t(sub))}</small>' if sub else ''}</td>"
         rows += f"<tr><th scope=\"row\">{e(r.t(rl))}</th>{cells}</tr>"
     minis = ""
     for k in keys:
@@ -493,7 +501,8 @@ def compare_page(lang):
 <main>
 <section class="s"><div class="wrap">
   <h2 class="t">{r.t(('Côte à côte', 'Side by side'))}</h2>
-  <p class="intro">{r.t(("Faites défiler le tableau horizontalement sur téléphone.", "Scroll the table sideways on a phone."))}</p>
+  <p class="intro">{r.t(("Choisissez les pays à afficher. Faites défiler le tableau horizontalement sur téléphone.", "Pick the countries to show. Scroll the table sideways on a phone."))}</p>
+  <div class="chips" role="group" aria-label="{r.t(("Pays affichés", "Countries shown"))}">{chips}</div>
   <div class="tblw"><table class="cmp"><thead><tr><th></th>{th}</tr></thead><tbody>{rows}</tbody></table></div>
 </div></section>
 <section class="s"><div class="wrap">
@@ -505,7 +514,7 @@ def compare_page(lang):
 </main>
 """)
     o.append(footer(r))
-    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n</body>\n</html>\n')
+    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n<script>(function(){{var b=[].slice.call(document.querySelectorAll(".chip"));function u(){{var on={{}};b.forEach(function(x){{on[x.dataset.k]=x.getAttribute("aria-pressed")==="true"}});[].forEach.call(document.querySelectorAll(".cmp [data-k]"),function(c){{c.hidden=!on[c.dataset.k]}})}}b.forEach(function(x){{x.addEventListener("click",function(){{x.setAttribute("aria-pressed",x.getAttribute("aria-pressed")==="true"?"false":"true");u()}})}});u()}})()</script>\n</body>\n</html>\n')
     return path, "".join(o)
 
 
@@ -519,13 +528,16 @@ def home_page(lang):
     o = [head(r, title, desc, path, alt)]
     o.append(f'<p class="notice" role="note">{r.t(C.HOME["notice"])}</p>\n\n')
     o.append(header(r, "", alt, ""))
-    ready = [k for k in C.ORDER]
-    names = {k: r.t(C.CMP[k]["name"]) for k in ready}
-    soon = [r.t(x) for x in C.HOME["soon"]]
-    tiles = [(names[k], f'<a class="country on" href="{r.url(k)}"><b>{e(names[k])}</b><span>{r.t(("Lire la fiche", "Read the profile"))}</span></a>') for k in ready]
-    tiles += [(s, f'<div class="country off"><b>{e(s)}</b><span>{r.t(("Bientôt", "Coming soon"))}</span></div>') for s in soon]
-    eu_name = names.get("eu")
-    tiles.sort(key=lambda x: (x[0] == eu_name, x[0].replace("É", "E")))
+    def dname(k):
+        return r.t(C.CMP[k]["name"]) if k in C.CMP else r.t(C.COUNTRIES[k]["name"])
+    def tile(k):
+        return f'<a class="country on" href="{r.url(k)}"><b>{e(dname(k))}</b><span>{r.t(("Lire la fiche", "Read the profile"))}</span></a>'
+    groups = []
+    for gname, keys in C.GROUPS:
+        ks = sorted(keys, key=lambda k: dname(k).replace("É", "E").replace("Î", "I"))
+        if gname[0] == "Organisations internationales" and "un" in ks:
+            ks.remove("un"); ks.insert(0, "un")
+        groups.append(f'<h3 class="sub">{e(r.t(gname))} <span style="font-weight:400;color:var(--mute)">· {len(ks)}</span></h3><div class="countries">{"".join(tile(k) for k in ks)}</div>')
     facts = "".join(f"<div><dt>{e(r.t(k))}</dt><dd>{e(r.t(v))}<small>{e(r.t(s))}</small></dd></div>" for k, v, s in C.HOME["facts"])
     feats = cards(r, C.HOME["features"])
     o.append(f"""<div class="band" id="top">
@@ -542,7 +554,7 @@ def home_page(lang):
 <section class="s" id="pays"><div class="wrap">
   <h2 class="t">{r.t(('Les pays', 'Countries'))}</h2>
   <p class="intro">{r.t(C.HOME['countries_i'])}</p>
-  <div class="countries">{''.join(t for _, t in tiles)}</div>
+  {''.join(groups)}
 </div></section>
 
 <section class="s"><div class="wrap">
@@ -586,9 +598,11 @@ def main():
     stub("/arche/fr/", "/arche/fr/home/", "fr")
     stub("/arche/en/home/", "/arche/home/")
     stub("/arche/en/france/", "/arche/france/")
-    for k, (fr, en) in C.SLUGS.items():
+    for k in ("germany", "uk", "spain", "italy", "eu", "compare", "usa", "russia"):
+        fr, en = C.SLUGS[k]
         stub(f"/arche/en/{en}/", f"/arche/{en}/")
-        stub(f"/arche/{fr}/", f"/arche/fr/{fr}/", "fr")
+        if fr != en:
+            stub(f"/arche/{fr}/", f"/arche/fr/{fr}/", "fr")
 
 if __name__ == "__main__":
     main()
