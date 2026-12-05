@@ -122,19 +122,62 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 @media(max-width:900px){.hero .wrap,.eye .wrap,.head,.apps{grid-template-columns:minmax(0,1fr)}.tiles,.ventures,.say,.motion{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.two,.tiles,.ventures,.say,.motion,.card2{grid-template-columns:minmax(0,1fr)}.spec .r{grid-template-columns:minmax(0,1fr);gap:6px}.fig{min-height:300px}nav.top a{font-size:13px}table{font-size:13px}th,td{padding:8px 4px}}
 @media(prefers-reduced-motion:reduce){.mv .bar i{animation:none}}
+/* site header and footer, same as novacorporate.eu */
+.hd{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px max(5vw,16px);pointer-events:none}
+.hd>*{pointer-events:auto}
+.hd-brand,.hd-nav{height:44px;border-radius:999px;background:rgba(18,18,18,.42);border:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);transition:background .5s var(--ease),box-shadow .5s}
+.hd.is-scrolled .hd-brand,.hd.is-scrolled .hd-nav{background:rgba(14,14,14,.78);box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+.hd-brand{display:inline-flex;align-items:center;gap:12px;padding:0 18px 0 14px;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#f1f0ec;text-decoration:none}
+.hd-brand span{white-space:nowrap}
+.hd-brand svg{width:22px;height:auto;fill:#fff;transition:transform .6s var(--ease)}
+.hd-brand:hover svg{transform:translateY(-2px)}
+.hd-nav{display:flex;align-items:center;gap:2px;padding:4px}
+.hd-nav a,.hd-nav button{display:inline-flex;align-items:center;height:100%;padding:0 15px;border-radius:999px;font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(241,240,236,.7);text-decoration:none;background:none;border:0;cursor:pointer;transition:color .3s,background .3s}
+.hd-nav a:hover,.hd-nav button:hover{color:#fff;background:rgba(255,255,255,.09)}
+.hd-nav .hd-lang{position:relative;margin-left:5px;color:#f1f0ec}
+.hd-nav .hd-lang::before{content:"";position:absolute;left:-4px;top:32%;bottom:32%;width:1px;background:rgba(255,255,255,.2)}
+.hd-nav :focus-visible,.hd-brand:focus-visible{outline:1px solid #fff;outline-offset:2px}
+.sec{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.sec a{color:#b4b3ae;text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid rgba(255,255,255,.12);border-radius:99px}
+.sec a:hover{color:#f1f0ec;border-color:rgba(255,255,255,.35)}
+.hero{padding-top:clamp(110px,14vw,150px)}
+.ft{background:#0e0e0e;color:#f1f0ec;padding:64px max(5vw,16px) 28px;overflow:hidden}
+.ft a{color:inherit;text-decoration:none}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.ft-brand svg{width:34px;fill:#fff;margin-bottom:18px}
+.ft-brand p{color:#7d7c78;font-size:14px;max-width:26ch}
+.ft-col{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.ft-col .eyebrow{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#7d7c78;margin-bottom:8px}
+.ft-col a{width:fit-content;color:#b4b3ae;transition:color .3s}
+.ft-col a:hover,.ft-col a[aria-current=page]{color:#f1f0ec}
+.ft-lens{position:relative;margin:10vh -.04em 3vh;-webkit-user-select:none;user-select:none}
+.ft-word{font-size:30vw;font-weight:700;letter-spacing:-.075em;line-height:.74;text-align:center;color:#141414;margin:0}
+.ft-word-lit{position:absolute;inset:0;color:#0e0e0e;background:#f1f0ec;clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%));pointer-events:none}
+.ft-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#7d7c78}
+.ft-bottom a:hover{color:#f1f0ec}
+@media(max-width:900px){.ft-top{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media(max-width:760px){.hd-brand span{display:none}.hd-brand{padding:0 13px}}
+@media(max-width:600px){.ft-top{grid-template-columns:1fr}}
+@media(max-width:420px){.hd{padding-left:14px;padding-right:14px;gap:8px}.hd-nav a,.hd-nav button{padding:0 8px;letter-spacing:.1em}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m" viewBox="-196 0 392 281"><path d="M0 0 196 196 111 281 0 170-111 281-196 196Z"/></symbol></svg>
 
-<nav class="top" aria-label="Sections"><div class="wrap">
-  <a class="brand" href="../" style="color:var(--ink)"><svg viewBox="0 0 392 281"><use href="#m"/></svg>Nova Corporate</a>
-  <a href="#logo" data-fr="Logo">Logo</a><a href="#colour" data-fr="Couleur">Colour</a><a href="#type" data-fr="Typo">Type</a><a href="#use" data-fr="Usages">In use</a><button class="lang" id="lang" aria-label="Lire en français">FR</button>
-</div></nav>
+<header class="hd" id="hd">
+  <a class="hd-brand" href="/" data-fr-href="/fr/" aria-label="Nova Corporate — home"><svg viewBox="-196 0 392 281" aria-hidden="true"><path d="M0 0 196 196 111 281 0 170-111 281-196 196Z"/></svg><span>Nova Corporate</span></a>
+  <nav class="hd-nav" aria-label="Main">
+    <a href="/ventures.html" data-fr-href="/fr/ventures.html" data-fr="Projets">Ventures</a>
+    <a href="/#approach" data-fr-href="/fr/#approach" data-fr="Approche">Approach</a>
+    <a href="/#contact" data-fr-href="/fr/#contact">Contact</a>
+    <button class="hd-lang" id="lang" aria-label="Version française">FR</button>
+  </nav>
+</header>
 
-<header class="hero band"><div class="wrap">
+<header class="hero band" id="top"><div class="wrap">
   <div>
-    <p data-fr="Charte graphique · décembre 2026" class="eb" style="color:#7d7c78">Brand book · December 2026</p>
+    <nav class="sec" aria-label="Sections"><a href="#logo" data-fr="Logo">Logo</a><a href="#colour" data-fr="Couleur">Colour</a><a href="#type" data-fr="Typo">Type</a><a href="#use" data-fr="Usages">In use</a></nav>
+    <p class="eb" style="color:#7d7c78" data-fr="Charte graphique · décembre 2026">Brand book · December 2026</p>
     <h1>Nova Corporate</h1>
     <p class="lead" data-fr="L'allure et le mouvement de Nova. Noir et blanc, une police, un logo. La couleur appartient aux ventures, jamais à la holding.">How Nova looks and moves. Black and white, one typeface, one mark. Colour belongs to the ventures, never to the holding.</p>
     <div class="meta"><div data-fr="<b>1</b>logo"><b>1</b>mark</div><div data-fr="<b>2</b>couleurs"><b>2</b>colours</div><div data-fr="<b>1</b>police"><b>1</b>typeface</div><div data-fr="<b>45°</b>tous les angles"><b>45°</b>every angle</div></div>
@@ -208,7 +251,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </div></section>
 
-<footer class="band" style="padding-block:28px"><div class="wrap"><span>© 2026 Nova Corporate</span><span>contact@novacorporate.eu · novacorporate.eu</span></div></footer>
+<footer class="ft">
+  <div class="ft-top">
+    <div class="ft-brand"><svg viewBox="-196 0 392 281" aria-hidden="true"><path d="M0 0 196 196 111 281 0 170-111 281-196 196Z"/></svg><p data-fr="Nova Corporate. Une holding pour des projets indépendants.">Nova Corporate. A holding company for independent ventures.</p></div>
+    <div class="ft-col"><p class="eyebrow" data-fr="Projets">Ventures</p>
+      <a href="/auralys.html" data-fr-href="/fr/auralys.html">Auralys</a><a href="/escld.html" data-fr-href="/fr/escld.html">ESCLD</a><a href="/thefinalshard/" data-fr-href="/fr/thefinalshard/">The Final Shard</a><a href="/ventures.html" data-fr-href="/fr/ventures.html" data-fr="Tous les projets">All ventures</a></div>
+    <div class="ft-col"><p class="eyebrow" data-fr="Société">Company</p>
+      <a href="/#vision" data-fr-href="/fr/#vision">Vision</a><a href="/#approach" data-fr-href="/fr/#approach" data-fr="Approche">Approach</a><a href="/brand/" aria-current="page" data-fr="Charte graphique">Brand</a><a href="/legal-notice.html" data-fr-href="/fr/mentions-legales.html" data-fr="Mentions légales">Legal notice</a></div>
+    <div class="ft-col"><p class="eyebrow">Contact</p><a href="mailto:contact@novacorporate.eu">contact@novacorporate.eu</a></div>
+  </div>
+  <div class="ft-lens" aria-hidden="true"><p class="ft-word">NOVA</p><p class="ft-word ft-word-lit">NOVA</p></div>
+  <div class="ft-bottom"><span>© 2026 Nova Corporate</span><a href="/?skip" data-fr-href="/fr/?skip" data-fr="Accueil">Home</a><a href="#top" data-fr="Haut de page">Back to top</a></div>
+</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -230,8 +284,18 @@ $("#cpcss").onclick=()=>copy(":root{\n"+SW.map(([n,h])=>`  --nova-${n.toLowerCas
 
 /* English / French */
 const T=[...document.querySelectorAll("[data-fr]")];T.forEach(e=>e.dataset.en=e.innerHTML);
-const setLang=fr=>{FR=fr;document.documentElement.lang=fr?"fr":"en";T.forEach(e=>e.innerHTML=fr?e.dataset.fr:e.dataset.en);const b=$("#lang");b.textContent=fr?"EN":"FR";b.setAttribute("aria-label",fr?"Read in English":"Lire en français");document.title=fr?"Charte Nova":"Nova Brand Book";fill();try{localStorage.setItem("nova-lang",fr?"fr":"en")}catch(e){}};
+const setLang=fr=>{FR=fr;document.documentElement.lang=fr?"fr":"en";T.forEach(e=>e.innerHTML=fr?e.dataset.fr:e.dataset.en);const b=$("#lang");b.textContent=fr?"EN":"FR";b.setAttribute("aria-label",fr?"English version":"Version française");document.title=fr?"Charte Nova":"Nova Brand Book";document.querySelectorAll("[data-fr-href]").forEach(a=>{if(!a.dataset.enHref)a.dataset.enHref=a.getAttribute("href");a.setAttribute("href",fr?a.dataset.frHref:a.dataset.enHref)});fill();try{localStorage.setItem("nova-lang",fr?"fr":"en")}catch(e){}};
 $("#lang").onclick=()=>setLang(!FR);
+const hd=$("#hd"),onS=()=>hd.classList.toggle("is-scrolled",scrollY>40);addEventListener("scroll",onS,{passive:true});onS();
+/* footer: a circle follows the cursor and turns NOVA light, as on the site */
+{const st=$(".ft-lens"),lit=st.querySelector(".ft-word-lit"),host=$(".ft"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let px=0,py=0,inside=false,vis=false,x=0,y=0,r=0,w=0,h=0,Rr=120;const t0=performance.now();
+const ms=()=>{const b=st.getBoundingClientRect();w=b.width;h=b.height;Rr=Math.max(60,Math.min(220,h*.42));if(!x){x=w*.5;y=h*.5}};ms();addEventListener("resize",ms);
+host.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const b=st.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;inside=true});
+host.addEventListener("pointerleave",()=>{inside=false});
+const io=new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis)ms()});io.observe(st);
+const lp=now=>{requestAnimationFrame(lp);if(!vis)return;const t=now-t0;let tx,ty,tr;if(inside){tx=px;ty=py;tr=Rr}else{tx=w*(.5+.36*Math.sin(t*.00038));ty=h*(.5+.18*Math.sin(t*.00067+2));tr=Rr*.8}
+const k=rm?1:.12;x+=(tx-x)*k;y+=(ty-y)*k;r+=(tr-r)*.06;lit.style.setProperty("--x",x.toFixed(1)+"px");lit.style.setProperty("--y",y.toFixed(1)+"px");lit.style.setProperty("--r",r.toFixed(1)+"px")};requestAnimationFrame(lp);}
 let saved=null;try{saved=localStorage.getItem("nova-lang")}catch(e){}
 const h=location.hash;setLang(h==="#fr"?true:h==="#en"?false:saved?saved==="fr":/^fr/i.test(navigator.language||""));
 if(h==="#fr"||h==="#en")try{history.replaceState(null,"",location.pathname)}catch(e){}
