@@ -324,3 +324,6 @@ h3.sub{font-size:22px;letter-spacing:-.025em;margin:40px 0 14px}
 /* v9: keep the Archè home link on phones */
 @media(max-width:640px){.hd-nav a.hide{display:inline-flex}.hd-nav a{padding:0 9px;letter-spacing:.08em}}
 @media(max-width:400px){.hd-nav a{padding:0 8px;letter-spacing:.04em;font-size:10.5px}.hd-brand{padding:0 11px}}
+
+/* v10: Archè mark before the name on the home page */
+.logo .brand{display:inline-flex;align-items:baseline;gap:8px}.logo .mk{height:17px;width:auto;flex:none;align-self:baseline}

@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "9"
+V = "10"
 PHOTOS = json.loads((HERE / "photos.json").read_text(encoding="utf-8"))
 
 
@@ -88,6 +88,7 @@ def ui(r, k, **kw):
 
 
 HAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v10.5l-1.8-1.8a1.6 1.6 0 0 0-2.3 2.3l4.6 4.6c.9.9 2 1.4 3.3 1.4H15a5 5 0 0 0 5-5v-3.5a1.5 1.5 0 0 0-3 0V11a1.5 1.5 0 0 0-3 0v-.5a1.5 1.5 0 0 0-3 0V3a1 1 0 0 0-2 0z"/></svg>'
+ARCHE_MARK = '<svg class="mk" viewBox="291 415 498 250" aria-hidden="true"><path fill="#D9D9D9" d="M291 665H443.239C443.239 665 443.125 650.38 448.313 633.853C453.502 617.326 461 608.426 461 608.426L352.53 501C352.53 501 321.448 536.637 306.224 577.279C291 617.921 291 665 291 665Z"/><path fill="#C9A96E" d="M789 665H636.761C636.761 665 636.875 650.38 631.687 633.853C626.498 617.326 619 608.426 619 608.426L727.47 501C727.47 501 758.552 536.637 773.776 577.279C789 617.921 789 665 789 665Z"/><path fill="#D9D9D9" d="M557 418.007C557 418.007 591.154 417.099 636.06 435.768C680.966 454.436 705 479.534 705 479.534L598.744 588C598.744 588 589.889 580.792 578.504 575.949C567.12 571.105 557 570.24 557 570.24V418.007Z"/><path fill="#D9D9D9" d="M525 415.007C525 415.007 490.615 414.099 445.406 432.768C400.197 451.436 376 476.534 376 476.534L482.974 585C482.974 585 491.889 577.792 503.35 572.949C514.812 568.105 525 567.24 525 567.24V415.007Z"/></svg>'
 LOGO = '<svg viewBox="-196 0 392 281" aria-hidden="true"><path d="M0 0 196 196 111 281 0 170-111 281-196 196Z"/></svg>'
 
 
@@ -529,7 +530,7 @@ def home_page(lang):
     feats = cards(r, C.HOME["features"])
     o.append(f"""<div class="band" id="top">
   <div class="wrap">
-    <p class="logo"><b>Arch<em>è</em></b> {r.t(('une création Nova Civic', 'a Nova Civic creation'))}</p>
+    <p class="logo"><span class="brand">{ARCHE_MARK}<b>Arch<em>è</em></b></span> {r.t(('une création Nova Civic', 'a Nova Civic creation'))}</p>
     <h1 class="t">{r.t(('Comprendre qui gouverne, et comment.', 'Understand who governs, and how.'))}</h1>
     <p class="lead">{r.t(C.HOME['lead'])}</p>
     <dl class="facts">{facts}</dl>
