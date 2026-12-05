@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "7"
+V = "8"
 PHOTOS = json.loads((HERE / "photos.json").read_text(encoding="utf-8"))
 
 

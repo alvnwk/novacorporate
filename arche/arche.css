@@ -307,3 +307,16 @@ h3.sub{font-size:22px;letter-spacing:-.025em;margin:40px 0 14px}
 .print-note{display:none;font-size:10pt;color:#444;margin-top:6mm}
 .hd-nav a{white-space:nowrap}
 @media(max-width:640px){.hd-nav a[aria-current="page"]:not(:first-child){display:none}}
+
+/* v8: compact portraits on phones */
+@media(max-width:640px){
+  .people{gap:12px}
+  .person,.person.lead2{flex-direction:row;align-items:stretch}
+  .person figure,.person.lead2 figure{flex:0 0 112px;width:112px;aspect-ratio:auto;min-height:0;height:auto;max-height:180px;align-self:stretch}
+  .person .b{padding:12px 14px 12px;min-width:0}
+  .person h3{font-size:17px}
+  .person p{font-size:13.5px}
+  .person dl{font-size:12.5px}
+  .person small.cr{font-size:10px}
+}
+@media(max-width:380px){.person figure,.person.lead2 figure{flex-basis:92px;width:92px}}

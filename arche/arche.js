@@ -27,7 +27,9 @@
   tip.className = "seat-tip"; tip.setAttribute("role", "tooltip"); tip.hidden = true;
   document.addEventListener("DOMContentLoaded", () => document.body.appendChild(tip));
   if (document.body) document.body.appendChild(tip);
-  let tapped = null;
+  let tapped = null, lastPtr = matchMedia("(hover: none)").matches ? "touch" : "mouse";
+  addEventListener("pointerdown", e => { lastPtr = e.pointerType || lastPtr; }, { capture: true, passive: true });
+  addEventListener("touchstart", () => { lastPtr = "touch"; }, { capture: true, passive: true });
 
   function place(x, y) {
     const w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
@@ -69,7 +71,8 @@
     const pos = [];
     radii.forEach((r, i) => { const n = per[i]; for (let k = 0; k < n; k++) { const a = Math.PI * (1 - (n === 1 ? .5 : k / (n - 1))); pos.push({ a, x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) }); } });
     pos.sort((p, q) => q.a - p.a);
-    const rad = Math.min(total < 120 ? 10 : 7, (R1 - R0) / rows * 0.42);
+    const pitch = Math.min((R1 - R0) / (rows - 1), Math.PI * sum / total);
+    const rad = Math.min(total < 120 ? 10 : 7, pitch * 0.36);
     const NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const seats = []; let i = 0;
@@ -107,9 +110,8 @@
     el.addEventListener("focusout", hide);
     el.addEventListener("click", e => {
       const s = at(e); if (!s) return;
-      const touch = e.pointerType && e.pointerType !== "mouse";
+      const touch = (e.pointerType && e.pointerType !== "mouse") || lastPtr === "touch" || lastPtr === "pen";
       if (!touch) return;
-      if (s.tagName.toLowerCase() === "a" && tapped === s) return;
       e.preventDefault(); tapped = s;
       el.querySelectorAll(".seat.on").forEach(x => x.classList.remove("on")); s.classList.add("on"); show(s, true);
     });
