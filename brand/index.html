@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Brand Book</title>
+<meta name="description" content="Nova Corporate brand book: the mark, colours, typography and how they are used.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://novacorporate.eu/brand/">
+<meta property="og:title" content="Nova Brand Book">
+<meta property="og:description" content="The mark, colours, typography and how they are used.">
+<meta property="og:image" content="https://novacorporate.eu/img/og/nova-og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<style>
+/* VOICE  formal, quiet, confident: the house rules of a holding, written like its website
+   IDEA   a printed brand book from Nova itself: black and white plates, construction drawings, specimen sheets
+   PICTURE the chevron drawn large on its 45° construction grid, measured
+   COLOUR ink #0e0e0e and paper #f1f0ec only; colour appears inside the ventures' plates, never around them
+   TYPE   Helvetica Neue (Inter as fallback), bold and tight for display, SF Mono for the code layer
+   LAYOUT laptop: plate full width with title in its quiet corner, then ruled sections of two columns; phone: one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3ef,#0e0e0e);--ink:light-dark(#0e0e0e,#f1f0ec);--soft:light-dark(#55544f,#b4b3ae);--mute:light-dark(#8b8a85,#7d7c78);
+--line:light-dark(rgba(14,14,14,.14),rgba(255,255,255,.12));--card:light-dark(#ffffff,#151515);--plate:#0e0e0e;--paper:#f1f0ec;
+--sans:"Helvetica Neue","HelveticaNeue",Helvetica,Inter,Arial,sans-serif;--mono:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--ease:cubic-bezier(.16,1,.3,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.05;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,52px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+.eb{font-size:13px;font-weight:500;color:var(--mute);margin-bottom:18px}
+.lead{color:var(--soft);font-size:17px;max-width:62ch;margin-top:18px}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px 22px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav.top .brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-right:auto}
+nav.top .brand svg{width:22px;height:16px;fill:currentColor}
+nav.top a{color:var(--soft);text-decoration:none;font-size:14px;padding:6px 0}
+nav.top a:hover{color:var(--ink)}
+.lang{min-height:36px;min-width:44px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+.lang:hover{border-color:var(--ink)}
+.lang:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* hero plate */
+.hero{background:var(--plate);color:var(--paper);position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(44px,7vw,96px);letter-spacing:-.045em}
+.hero .lead{color:#b4b3ae}
+.hero .meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font-size:14px;color:#b4b3ae}
+.hero .meta b{display:block;color:var(--paper);font-size:28px;letter-spacing:-.03em}
+.fig{position:relative;min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cons text{font:13px var(--mono);fill:#7d7c78}
+/* grids */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;margin-bottom:44px}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.tile .show{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.tile .cap{padding:12px 14px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+.tile .cap b{color:var(--ink);font-weight:500;display:block}
+.mk{fill:currentColor}
+.lock{display:flex;align-items:center;gap:.6em;font-weight:700;letter-spacing:-.02em}
+.dont .show::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),#e5484d calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+/* colour */
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.chip{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;min-height:44px}
+.chip .c{height:110px}
+.chip .t{padding:12px 14px;font-size:14px}
+.chip .t b{display:block;font-weight:500}
+.chip .t span{font-family:var(--mono);font-size:13px;color:var(--soft)}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ventures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.vp{border-radius:14px;padding:22px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.vp h3{font-size:26px}
+.vp .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.vp .row button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:inherit;border-radius:99px;padding:6px 10px;font:13px var(--mono);cursor:pointer;min-height:32px;display:flex;align-items:center;gap:6px}
+.vp .row i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.vp p{font-size:14px;opacity:.82;margin-top:8px}
+/* type */
+.spec{display:grid;gap:0}
+.spec .r{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
+.spec .r .k{font-size:14px;color:var(--soft)}
+.spec .r .k span{display:block;font-family:var(--mono);font-size:13px;color:var(--mute)}
+.d1{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.d2{font-size:clamp(28px,3.2vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.d3{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.d4{font-family:var(--mono);font-size:14px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td:first-child{white-space:nowrap}
+.yes{color:var(--ink)}.no{color:var(--mute);text-decoration:line-through}
+/* applications */
+.apps{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px}
+.card2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.bc{aspect-ratio:85/55;border-radius:10px;padding:7%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(0,0,0,.5)}
+.bc.k{background:#0e0e0e;color:#f1f0ec;align-items:center;justify-content:center}
+.bc.w{background:#fff;color:#0e0e0e;border:1px solid rgba(0,0,0,.08);font-size:clamp(10px,1.1vw,13px)}
+.bc.w b{font-size:1.25em;letter-spacing:-.02em}
+.sig{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px;font-size:14px}
+.sig .n{display:flex;gap:12px;align-items:center;padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+.sig .n div:first-child{width:34px;height:34px;border-radius:8px;background:#0e0e0e;display:grid;place-items:center}
+.sig .n svg{width:18px;fill:#f1f0ec}
+.og{margin-top:14px;aspect-ratio:1200/630;border-radius:14px;background:#0e0e0e;color:#f1f0ec;padding:6%;display:flex;flex-direction:column;justify-content:space-between}
+.og b{font-size:clamp(20px,2.6vw,34px);letter-spacing:-.03em;line-height:1.05}
+.motion{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mv{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card)}
+.mv .bar{height:4px;background:var(--line);border-radius:4px;margin:16px 0;overflow:hidden}
+.mv .bar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left;animation:fill 2.4s var(--ease) infinite}
+@keyframes fill{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px var(--sans);cursor:pointer}
+.btn.o{background:transparent;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;transition:.3s var(--ease);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.hero .wrap,.eye .wrap,.head,.apps{grid-template-columns:minmax(0,1fr)}.tiles,.ventures,.say,.motion{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.two,.tiles,.ventures,.say,.motion,.card2{grid-template-columns:minmax(0,1fr)}.spec .r{grid-template-columns:minmax(0,1fr);gap:6px}.fig{min-height:300px}nav.top a{font-size:13px}table{font-size:13px}th,td{padding:8px 4px}}
+@media(prefers-reduced-motion:reduce){.mv .bar i{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m" viewBox="-196 0 392 281"><path d="M0 0 196 196 111 281 0 170-111 281-196 196Z"/></symbol></svg>
+
+<nav class="top" aria-label="Sections"><div class="wrap">
+  <a class="brand" href="../" style="color:var(--ink)"><svg viewBox="0 0 392 281"><use href="#m"/></svg>Nova Corporate</a>
+  <a href="#logo" data-fr="Logo">Logo</a><a href="#colour" data-fr="Couleur">Colour</a><a href="#type" data-fr="Typo">Type</a><a href="#use" data-fr="Usages">In use</a><button class="lang" id="lang" aria-label="Lire en français">FR</button>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <p data-fr="Charte graphique · décembre 2026" class="eb" style="color:#7d7c78">Brand book · December 2026</p>
+    <h1>Nova Corporate</h1>
+    <p class="lead" data-fr="L'allure et le mouvement de Nova. Noir et blanc, une police, un logo. La couleur appartient aux ventures, jamais à la holding.">How Nova looks and moves. Black and white, one typeface, one mark. Colour belongs to the ventures, never to the holding.</p>
+    <div class="meta"><div data-fr="<b>1</b>logo"><b>1</b>mark</div><div data-fr="<b>2</b>couleurs"><b>2</b>colours</div><div data-fr="<b>1</b>police"><b>1</b>typeface</div><div data-fr="<b>45°</b>tous les angles"><b>45°</b>every angle</div></div>
+  </div>
+  <div class="fig" id="cons"><svg class="cons" role="img" aria-label="The Nova chevron on its construction grid / Le chevron Nova sur sa grille de construction"></svg></div>
+</div></header>
+
+<section class="band" id="logo"><div class="wrap">
+  <div class="head"><div><p data-fr="Le logo" class="eb">The mark</p><h2 data-fr="Un chevron, pointé vers le haut.">One chevron, pointing up.</h2></div>
+  <p data-fr="Une seule forme taillée à 45°. Les deux bras ont la même épaisseur et des extrémités carrées. L'encoche fait exactement deux fois la coupe de l'extrémité : le logo tient aussi bien en favicon de 16 px que sur un mur. Son unité, x, est la largeur de l'extrémité d'un bras : laisser au moins x de vide de chaque côté." class="lead">A single shape cut at 45°. Both arms have the same thickness and square ends. The notch is exactly twice the end cut, so the mark holds together from a 16 px favicon to a building wall. Its unit, x, is the width of an arm's end: keep at least x of empty space on every side.</p></div>
+  <div class="tiles">
+    <div class="tile"><div class="show" style="background:#0e0e0e;color:#f1f0ec"><svg class="mk" width="34%" viewBox="0 0 392 281"><use href="#m"/></svg></div><div data-fr="<b>Principal</b>Logo blanc sur encre. Partout par défaut." class="cap"><b>Primary</b>White mark on ink. The default everywhere.</div></div>
+    <div class="tile"><div class="show" style="background:#f4f3ef;color:#0e0e0e"><svg class="mk" width="34%" viewBox="0 0 392 281"><use href="#m"/></svg></div><div data-fr="<b>Inversé</b>Logo encre sur papier, pour les pages claires et l'impression." class="cap"><b>Reverse</b>Ink mark on paper, for light pages and print.</div></div>
+    <div class="tile"><div class="show" style="background:#0e0e0e;color:#f1f0ec"><span class="lock" style="font-size:clamp(16px,2vw,24px)"><svg class="mk" width="1.3em" viewBox="0 0 392 281"><use href="#m"/></svg>Nova Corporate</span></div><div data-fr="<b>Avec le nom</b>Logo à la hauteur des capitales + 30 %, espace de 0,6 em, en gras." class="cap"><b>Lockup</b>Mark at cap height + 30%, gap of 0.6 em, bold.</div></div>
+    <div class="tile"><div class="show" style="background:#0e0e0e;color:#f1f0ec"><svg width="70%" viewBox="-300 -100 600 480" aria-label="Clear space"><rect x="-281" y="-85" width="562" height="451" fill="none" stroke="#7d7c78" stroke-dasharray="6 6"/><use href="#m" x="-196" y="0" width="392" height="281" fill="#f1f0ec"/><path d="M196 196h85M-196 0v-85" stroke="#ff9be0" stroke-width="3"/><text x="238" y="186" fill="#ff9be0" font-family="monospace" font-size="30" text-anchor="middle">x</text><text x="-176" y="-36" fill="#ff9be0" font-family="monospace" font-size="30">x</text></svg></div><div data-fr="<b>Zone de protection</b>x de chaque côté, x = 22 % de la largeur du logo." class="cap"><b>Clear space</b>x on every side, x = 22% of the mark's width.</div></div>
+    <div class="tile"><div class="show" style="background:#0e0e0e;color:#f1f0ec;gap:18px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22%"><svg class="mk" width="64" viewBox="0 0 392 281"><use href="#m"/></svg><svg class="mk" width="32" viewBox="0 0 392 281"><use href="#m"/></svg><svg class="mk" width="16" viewBox="0 0 392 281"><use href="#m"/></svg></div><div data-fr="<b>Taille minimale</b>16 px de large à l'écran, 6 mm à l'impression." class="cap"><b>Minimum size</b>16 px wide on screen, 6 mm in print.</div></div>
+    <div class="tile"><div class="show" style="background:radial-gradient(110% 90% at 80% 10%,#3a2f6e,#1a1533 52%,#0b0916);color:#f1f0ec"><svg class="mk" width="34%" viewBox="0 0 392 281"><use href="#m"/></svg></div><div data-fr="<b>Sur une venture</b>Toujours blanc sur le fond sombre d'une venture." class="cap"><b>On a venture</b>Always white on a venture's dark ground.</div></div>
+  </div>
+  <h3 data-fr="Jamais" style="margin:44px 0 16px">Never</h3>
+  <div class="tiles">
+    <div class="tile dont"><div class="show" style="background:#0e0e0e"><svg width="44%" viewBox="0 0 392 281" preserveAspectRatio="none" style="height:22%"><use href="#m" fill="#f1f0ec"/></svg></div><div data-fr="<b>L'étirer ou l'écraser</b>" class="cap"><b>Stretch or squash it</b></div></div>
+    <div class="tile dont"><div class="show" style="background:#0e0e0e"><svg width="34%" viewBox="0 0 392 281"><defs><linearGradient id="g"><stop offset="0" stop-color="#ff9be0"/><stop offset="1" stop-color="#a9c8ff"/></linearGradient></defs><use href="#m" fill="url(#g)"/></svg></div><div data-fr="<b>Le remplir de couleur ou de dégradés</b>" class="cap"><b>Fill it with colour or gradients</b></div></div>
+    <div class="tile dont"><div class="show" style="background:#0e0e0e"><svg width="34%" viewBox="0 0 392 281" style="transform:rotate(90deg)"><use href="#m" fill="#f1f0ec"/></svg></div><div data-fr="<b>Le tourner. Il pointe toujours vers le haut.</b>" class="cap"><b>Rotate it. It only points up.</b></div></div>
+  </div>
+</div></section>
+<hr>
+
+<section class="band" id="colour"><div class="wrap">
+  <div class="head"><div><p data-fr="Couleur" class="eb">Colour</p><h2 data-fr="Encre et papier. Rien d'autre.">Ink and paper. Nothing else.</h2></div>
+  <p data-fr="La holding parle en noir et blanc. Les gris ne servent qu'à la hiérarchie. Toucher une couleur copie son code hex." class="lead">The holding speaks in black and white. Greys are for hierarchy only. Tap a swatch to copy its hex.</p></div>
+  <div class="sw" id="sw"></div>
+  <h3 data-fr="La couleur vit dans les ventures" style="margin:44px 0 6px">Colour lives inside the ventures</h3>
+  <p data-fr="Chaque venture apporte sa propre palette. Le logo Nova s'y pose en blanc, et les palettes ne se mélangent jamais." class="lead" style="margin-top:6px">Each venture brings its own palette. Nova's mark sits on top of it in white, and the palettes never mix.</p>
+  <div class="ventures" id="vs"></div>
+</div></section>
+<hr>
+
+<section class="band" id="type"><div class="wrap">
+  <div class="head"><div><p data-fr="Typographie" class="eb">Typography</p><h2 data-fr="Helvetica Neue, serrée.">Helvetica Neue, set tight.</h2></div>
+  <p data-fr="Une seule famille pour tout ce qui se lit. Grasse et serrée pour les titres, normale pour le texte. Une police à chasse fixe n'apparaît que là où Nova montre son code." class="lead">One family for everything people read. Bold and tightly tracked for headlines, regular for text. A monospace appears only where Nova shows its code.</p></div>
+  <div class="spec">
+    <div class="r"><div data-fr="Titre<span>700 · −0,045 em · 1,0</span>" class="k">Display<span>700 · −0.045em · 1.0</span></div><div class="d1">Shaping tomorrow's legacy.</div></div>
+    <div class="r"><div data-fr="Accroche<span>500 · −0,03 em · 1,1</span>" class="k">Statement<span>500 · −0.03em · 1.1</span></div><div data-fr="Nous voyons l'avenir. Puis nous le construisons, une venture à la fois." class="d2">We see the future. Then we build it, one venture at a time.</div></div>
+    <div class="r"><div data-fr="Texte<span>400 · 16–18 px · 1,5</span>" class="k">Body<span>400 · 16–18 px · 1.5</span></div><div data-fr="Nova apporte le cadre de long terme : stratégie, design, technologie et gouvernance, partagés entre tous les projets." style="max-width:62ch">Nova provides the long-term frame: strategy, design, technology and governance, shared across every project.</div></div>
+    <div class="r"><div data-fr="Étiquette<span>500 · 11 px · capitales +0,24 em</span>" class="k">Label<span>500 · 11 px · +0.24em caps</span></div><div data-fr="03 Approche · Ventures · Contact" class="d3">03 Approach · Ventures · Contact</div></div>
+    <div class="r"><div data-fr="Code<span>SF Mono / Menlo</span>" class="k">Code<span>SF Mono / Menlo</span></div><div class="d4">nova_engine.py — I can see the future.</div></div>
+  </div>
+</div></section>
+
+<hr>
+
+<section class="band" id="use"><div class="wrap">
+  <div class="head"><div><p data-fr="Usages" class="eb">In use</p><h2 data-fr="Les mêmes règles, partout.">Same rules, every surface.</h2></div>
+  <p data-fr="Le mouvement démarre vite et se pose lentement : <code>cubic-bezier(0.16, 1, 0.3, 1)</code>. Les éléments apparaissent en montant de quelques pixels et en fondu, jamais en rebondissant." class="lead">Motion is slow out, fast in: <code>cubic-bezier(0.16, 1, 0.3, 1)</code>. Things appear by sliding up a few pixels and fading, never by bouncing.</p></div>
+  <div class="apps">
+    <div>
+      <div class="card2">
+        <div class="bc k"><svg class="mk" width="30%" viewBox="0 0 392 281" style="fill:#f1f0ec"><use href="#m"/></svg></div>
+        <div class="bc w"><b>Nova Corporate</b><div>contact@novacorporate.eu<br>novacorporate.eu</div></div>
+      </div>
+      <div class="og"><svg width="44" viewBox="0 0 392 281" style="fill:#f1f0ec"><use href="#m"/></svg><div><b>Shaping tomorrow's legacy.</b><div style="color:#7d7c78;font-size:14px;margin-top:8px">novacorporate.eu</div></div></div>
+    </div>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="sig"><div data-fr="Signature e-mail" style="color:var(--soft)">Email signature</div><div class="n"><div><svg viewBox="0 0 392 281"><use href="#m"/></svg></div><div><b>Nova Corporate</b><br><span style="color:var(--soft)">contact@novacorporate.eu · novacorporate.eu</span></div></div></div>
+      <div class="motion" style="grid-template-columns:minmax(0,1fr)">
+        <div class="mv"><b data-fr="Entrée">Entrance</b><div class="bar"><i></i></div><span data-fr="0,9 s · montée de 24 px + fondu" style="color:var(--soft);font-size:14px">0.9 s · translate 24 px + fade</span></div>
+        <div class="mv"><b data-fr="Films">Films</b><p data-fr="Ouvrir dans le noir, couper sur le temps, finir sur le chevron blanc et novacorporate.eu. Une musique écrite pour chaque film, jamais de banque de sons." style="color:var(--soft);font-size:14px;margin-top:8px">Open in the dark, cut on the beat, end on the white chevron and novacorporate.eu. Music written for each film, never stock.</p></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button data-fr="Copier le logo SVG" class="btn" id="cpsvg">Copy logo SVG</button><button data-fr="Copier les couleurs" class="btn o" id="cpcss">Copy colour tokens</button></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap"><span>© 2026 Nova Corporate</span><span>contact@novacorporate.eu · novacorporate.eu</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SW=[["Ink","#0e0e0e","Grounds, text on light","Encre","Fonds, texte sur clair"],["Paper","#f1f0ec","Text on ink, the mark","Papier","Texte sur encre, le logo"],["Light","#f4f3ef","Light page bands","Clair","Bandes claires des pages"],["White","#ffffff","Cards on light","Blanc","Cartes sur clair"],["Soft","#b4b3ae","Secondary text on ink","Doux","Texte secondaire sur encre"],["Mute","#7d7c78","Labels, captions","Discret","Étiquettes, légendes"],["Dim","#3b3b39","Locked, disabled","Éteint","Verrouillé, désactivé"],["Card","#151515","Surfaces on ink","Carte","Surfaces sur encre"]];
+let FR=false;
+const V=[
+ {n:"Auralys",d:"Music social network. Lilac light.",f:"Réseau social musical. Lumière lilas.",bg:"radial-gradient(120% 90% at 15% 0%,#a395f4,#8a6fe8 40%,#6c3fcf)",c:["#a395f4","#6c3fcf","#b6a6ff","#ffffff"]},
+ {n:"ESCLD",d:"Law and diplomacy. Night blue and gold.",f:"Droit et diplomatie. Bleu nuit et or.",bg:"radial-gradient(90% 80% at 85% 20%,#2a3b5e,#1a2742 55%,#131d33)",c:["#1a2742","#c8a96b","#f3efe6","#8a6a2f"],fg:"#f3efe6"},
+ {n:"The Final Shard",d:"Adventure game. Dusk violet, ice and shard pink.",f:"Jeu d'aventure. Violet crépuscule, glace et rose du fragment.",bg:"radial-gradient(110% 90% at 80% 10%,#3a2f6e,#1a1533 52%,#0b0916)",c:["#3a2f6e","#0b0916","#a9c8ff","#ff9be0"],fg:"#e8e3f3"}];
+const $=s=>document.querySelector(s);
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600)};
+const copy=(txt,msg)=>{try{navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast(txt))}catch(e){toast(txt)}};
+const fill=()=>{$("#sw").innerHTML=SW.map(([n,h,u,nf,uf])=>`<button class="chip" data-h="${h}"><div class="c" style="background:${h}"></div><div class="t"><b>${FR?nf:n}</b><span>${h}</span><div style="color:var(--mute);font-size:13px;margin-top:4px">${FR?uf:u}</div></div></button>`).join("");
+$("#vs").innerHTML=V.map(v=>`<div class="vp" style="background:${v.bg};color:${v.fg||"#fff"}"><div><svg width="26" viewBox="0 0 392 281" style="fill:currentColor;opacity:.9"><use href="#m"/></svg></div><div><h3>${v.n}</h3><p>${FR?v.f:v.d}</p><div class="row">${v.c.map(c=>`<button data-h="${c}"><i style="background:${c}"></i>${c}</button>`).join("")}</div></div></div>`).join("")};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(b)copy(b.dataset.h,b.dataset.h+(FR?" copié":" copied"))});
+$("#cpsvg").onclick=()=>copy('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-196 0 392 281" fill="#ffffff"><title>Nova Corporate</title><path d="M0 0 196 196 111 281 0 170-111 281-196 196Z"/></svg>',FR?"Logo SVG copié":"Logo SVG copied");
+$("#cpcss").onclick=()=>copy(":root{\n"+SW.map(([n,h])=>`  --nova-${n.toLowerCase()}: ${h};`).join("\n")+"\n  --nova-ease: cubic-bezier(0.16, 1, 0.3, 1);\n}",FR?"Couleurs copiées":"Tokens copied");
+
+/* English / French */
+const T=[...document.querySelectorAll("[data-fr]")];T.forEach(e=>e.dataset.en=e.innerHTML);
+const setLang=fr=>{FR=fr;document.documentElement.lang=fr?"fr":"en";T.forEach(e=>e.innerHTML=fr?e.dataset.fr:e.dataset.en);const b=$("#lang");b.textContent=fr?"EN":"FR";b.setAttribute("aria-label",fr?"Read in English":"Lire en français");document.title=fr?"Charte Nova":"Nova Brand Book";fill();try{localStorage.setItem("nova-lang",fr?"fr":"en")}catch(e){}};
+$("#lang").onclick=()=>setLang(!FR);
+let saved=null;try{saved=localStorage.getItem("nova-lang")}catch(e){}
+setLang(saved?saved==="fr":/^fr/i.test(navigator.language||""));
+
+/* construction drawing */
+const cs=$("#cons svg");
+const drawCons=()=>{
+  const W=cs.clientWidth,H=cs.clientHeight;if(!W)return;
+  const pad=W<520?28:56,s=Math.min((W-pad*2)/392,(H-pad*2)/281),ox=W/2,oy=(H-281*s)/2;
+  const P=(x,y)=>[ox+x*s,oy+y*s].map(v=>v.toFixed(1)).join(",");
+  let g="";
+  for(let k=-8;k<=8;k++){const d=k*85*s;g+=`<line x1="${ox+d-H}" y1="${H}" x2="${ox+d+H}" y2="0" stroke="#3b3b39" stroke-width="1"/><line x1="${ox+d+H}" y1="${H}" x2="${ox+d-H}" y2="0" stroke="#3b3b39" stroke-width="1"/>`}
+  g+=`<polygon points="${[P(0,0),P(196,196),P(111,281),P(0,170),P(-111,281),P(-196,196)].join(" ")}" fill="#f1f0ec"/>`;
+  g+=`<polygon points="${[P(0,0),P(196,196),P(111,281),P(0,170),P(-111,281),P(-196,196)].join(" ")}" fill="none" stroke="#ff9be0" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+  const y1=oy+281*s+16,lbl=W>=520;
+  g+=`<line x1="${ox-196*s}" y1="${y1}" x2="${ox+196*s}" y2="${y1}" stroke="#7d7c78"/>`;
+  if(lbl){g+=`<text x="${ox}" y="${y1+18}" text-anchor="middle">392</text>`;
+   g+=`<line x1="${ox+196*s+16}" y1="${oy}" x2="${ox+196*s+16}" y2="${oy+281*s}" stroke="#7d7c78"/><text x="${ox+196*s+24}" y="${oy+140*s}">281</text>`;
+   g+=`<line x1="${ox}" y1="${oy+170*s}" x2="${ox}" y2="${oy+281*s}" stroke="#ff9be0" stroke-dasharray="3 3"/><text x="${ox+8}" y="${oy+250*s}" fill="#ff9be0" style="fill:#ff9be0">x</text>`;
+   g+=`<text x="${ox-196*s-4}" y="${oy+170*s}" text-anchor="end">45°</text><path d="M${ox-196*s+34} ${oy+196*s} A34 34 0 0 0 ${ox-196*s+24} ${oy+172*s}" fill="none" stroke="#7d7c78"/>`}
+  cs.innerHTML=g;
+};
+const roC=new ResizeObserver(drawCons);roC.observe(cs);
+
+}
+</script>
+</body>
+</html>
