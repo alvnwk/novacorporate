@@ -150,10 +150,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .ft-col .eyebrow{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#7d7c78;margin-bottom:8px}
 .ft-col a{width:fit-content;color:#b4b3ae;transition:color .3s}
 .ft-col a:hover,.ft-col a[aria-current=page]{color:#f1f0ec}
-.ft-lens{position:relative;margin:10vh -.04em 3vh;-webkit-user-select:none;user-select:none}
-.ft-word{font-size:30vw;font-weight:700;letter-spacing:-.075em;line-height:.74;text-align:center;color:#141414;margin:0}
-.ft-word-lit{position:absolute;inset:0;color:#0e0e0e;background:#f1f0ec;clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%));pointer-events:none}
-.ft-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#7d7c78}
+.ft-bottom{margin-top:56px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#7d7c78}
 .ft-bottom a:hover{color:#f1f0ec}
 @media(max-width:900px){.ft-top{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
 @media(max-width:760px){.hd-brand span{display:none}.hd-brand{padding:0 13px}}
@@ -260,7 +257,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <a href="/#vision" data-fr-href="/fr/#vision">Vision</a><a href="/#approach" data-fr-href="/fr/#approach" data-fr="Approche">Approach</a><a href="/brand/" aria-current="page" data-fr="Charte graphique">Brand</a><a href="/legal-notice.html" data-fr-href="/fr/mentions-legales.html" data-fr="Mentions légales">Legal notice</a></div>
     <div class="ft-col"><p class="eyebrow">Contact</p><a href="mailto:contact@novacorporate.eu">contact@novacorporate.eu</a></div>
   </div>
-  <div class="ft-lens" aria-hidden="true"><p class="ft-word">NOVA</p><p class="ft-word ft-word-lit">NOVA</p></div>
   <div class="ft-bottom"><span>© 2026 Nova Corporate</span><a href="/?skip" data-fr-href="/fr/?skip" data-fr="Accueil">Home</a><a href="#top" data-fr="Haut de page">Back to top</a></div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -287,15 +283,7 @@ const T=[...document.querySelectorAll("[data-fr]")];T.forEach(e=>e.dataset.en=e.
 const setLang=fr=>{FR=fr;document.documentElement.lang=fr?"fr":"en";T.forEach(e=>e.innerHTML=fr?e.dataset.fr:e.dataset.en);const b=$("#lang");b.textContent=fr?"EN":"FR";b.setAttribute("aria-label",fr?"English version":"Version française");document.title=fr?"Charte Nova":"Nova Brand Book";document.querySelectorAll("[data-fr-href]").forEach(a=>{if(!a.dataset.enHref)a.dataset.enHref=a.getAttribute("href");a.setAttribute("href",fr?a.dataset.frHref:a.dataset.enHref)});fill();try{localStorage.setItem("nova-lang",fr?"fr":"en")}catch(e){}};
 $("#lang").onclick=()=>setLang(!FR);
 const hd=$("#hd"),onS=()=>hd.classList.toggle("is-scrolled",scrollY>40);addEventListener("scroll",onS,{passive:true});onS();
-/* footer: a circle follows the cursor and turns NOVA light, as on the site */
-{const st=$(".ft-lens"),lit=st.querySelector(".ft-word-lit"),host=$(".ft"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let px=0,py=0,inside=false,vis=false,x=0,y=0,r=0,w=0,h=0,Rr=120;const t0=performance.now();
-const ms=()=>{const b=st.getBoundingClientRect();w=b.width;h=b.height;Rr=Math.max(60,Math.min(220,h*.42));if(!x){x=w*.5;y=h*.5}};ms();addEventListener("resize",ms);
-host.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const b=st.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;inside=true});
-host.addEventListener("pointerleave",()=>{inside=false});
-const io=new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis)ms()});io.observe(st);
-const lp=now=>{requestAnimationFrame(lp);if(!vis)return;const t=now-t0;let tx,ty,tr;if(inside){tx=px;ty=py;tr=Rr}else{tx=w*(.5+.36*Math.sin(t*.00038));ty=h*(.5+.18*Math.sin(t*.00067+2));tr=Rr*.8}
-const k=rm?1:.12;x+=(tx-x)*k;y+=(ty-y)*k;r+=(tr-r)*.06;lit.style.setProperty("--x",x.toFixed(1)+"px");lit.style.setProperty("--y",y.toFixed(1)+"px");lit.style.setProperty("--r",r.toFixed(1)+"px")};requestAnimationFrame(lp);}
+
 let saved=null;try{saved=localStorage.getItem("nova-lang")}catch(e){}
 const h=location.hash;setLang(h==="#fr"?true:h==="#en"?false:saved?saved==="fr":/^fr/i.test(navigator.language||""));
 if(h==="#fr"||h==="#en")try{history.replaceState(null,"",location.pathname)}catch(e){}
