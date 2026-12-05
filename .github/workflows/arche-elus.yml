@@ -1,0 +1,32 @@
+name: Archè · mise à jour des élus
+
+# Chaque lundi, régénère arche/france/elus.js depuis l'open data de l'Assemblée nationale et du Sénat.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Régénérer la liste des élus
+        run: python3 arche/_build/update_elus.py
+      - name: Enregistrer si quelque chose a changé
+        run: |
+          if git diff --quiet -- arche/france/elus.js; then
+            echo "Aucun changement."
+          else
+            git config user.name "archè-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add arche/france/elus.js
+            git commit -m "Archè : mise à jour des élus ($(date -u +%F))"
+            git push
+          fi
