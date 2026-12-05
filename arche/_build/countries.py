@@ -5,6 +5,9 @@ from c_es import ES
 from c_it import IT
 from c_eu import EU
 from c_fr import FRANCE_EN
+from c_us import US
+from c_il import IL
+from c_ru import RU
 
 DATE = ("5 décembre 2026", "5 December 2026")
 
@@ -14,11 +17,14 @@ SLUGS = {
     "spain": ("espagne", "spain"),
     "italy": ("italie", "italy"),
     "eu": ("union-europeenne", "european-union"),
+    "usa": ("etats-unis", "united-states"),
+    "israel": ("israel", "israel"),
+    "russia": ("russie", "russia"),
     "compare": ("comparer", "compare"),
 }
 
-COUNTRIES = {"germany": DE, "uk": UK, "spain": ES, "italy": IT, "eu": EU}
-ORDER = ["france", "germany", "uk", "spain", "italy", "eu"]
+COUNTRIES = {"germany": DE, "uk": UK, "spain": ES, "italy": IT, "eu": EU, "usa": US, "israel": IL, "russia": RU}
+ORDER = ["france", "germany", "uk", "spain", "italy", "usa", "israel", "russia", "eu"]
 
 CMP_ROWS = [
     ("regime", ("Régime", "System")),
@@ -104,6 +110,48 @@ CMP = {
         "next": [("Générales en 2027", "General election in 2027"), ("Au plus tard fin 2027", "By late 2027")],
         "stack": {"h": ("Chambre des députés", "Chamber of Deputies"), "items": [(("Gauche et M5S", "Left and M5S"), 125, "#e2001a"), (("Centre", "Centre"), 17, "#d6418c"), (("Mixte", "Mixed"), 28, "#a7adb8"), (("Centre droit", "Centre-right"), 229, "#03386a"), (("Vacant", "Vacant"), 1, "#e4e2dc")]},
     },
+    "usa": {
+        "name": ("États-Unis", "United States"),
+        "regime": [("République fédérale présidentielle", "Federal presidential republic"), ("Constitution de 1787", "1787 Constitution")],
+        "state": [("Donald Trump", "Donald Trump"), ("Président, chef de l'État et du gouvernement", "President, head of state and government")],
+        "gov": [("Donald Trump", "Donald Trump"), ("Depuis janvier 2025, mandat jusqu'en 2029", "Since January 2025, term until 2029")],
+        "coalition": [("Républicains à la Maison-Blanche", "Republicans in the White House"), ("Démocrates majoritaires au Congrès en 2027", "Democrats control Congress from 2027")],
+        "lower": [("Chambre des représentants, 435 sièges", "House of Representatives, 435 seats"), ("Majorité : 218", "Majority: 218")],
+        "upper": [("Sénat, 100 sièges", "Senate, 100 seats"), ("Deux sénateurs par État", "Two senators per state")],
+        "system": [("Scrutin majoritaire à un tour", "First past the post"), ("Collège électoral pour la présidence", "Electoral College for the presidency")],
+        "fall": [("Impossible, sauf destitution", "Not possible, except impeachment"), ("Deux tiers du Sénat requis", "Two thirds of the Senate required")],
+        "last": [("Élections de mi-mandat, 3 novembre 2026", "Midterms, 3 November 2026"), ("Démocrates majoritaires dans les deux chambres", "Democrats win both chambers")],
+        "next": [("Présidentielle, 7 novembre 2028", "Presidential, 7 November 2028"), ("Nouveau Congrès le 3 janvier 2027", "New Congress on 3 January 2027")],
+        "stack": {"h": ("Chambre des représentants (2027)", "House of Representatives (2027)"), "items": [(("Démocrates", "Democrats"), 260, "#1a5fb4"), (("À pourvoir", "Pending"), 2, "#e4e2dc"), (("Républicains", "Republicans"), 173, "#c01c28")]},
+    },
+    "israel": {
+        "name": ("Israël", "Israel"),
+        "regime": [("République parlementaire", "Parliamentary republic"), ("Lois fondamentales, sans constitution écrite", "Basic Laws, no written constitution")],
+        "state": [("Isaac Herzog", "Isaac Herzog"), ("Président élu par la Knesset, jusqu'en 2028", "Elected by the Knesset, until 2028")],
+        "gov": [("Benjamin Netanyahu", "Benjamin Netanyahu"), ("Chargé des affaires courantes", "Caretaker")],
+        "coalition": [("Gouvernement en formation", "Government being formed"), ("Gadi Eisenkot chargé de former une coalition", "Gadi Eisenkot tasked with forming a coalition")],
+        "lower": [("Knesset, 120 sièges", "Knesset, 120 seats"), ("Majorité : 61", "Majority: 61")],
+        "upper": [("Aucune", "None"), ("Parlement monocaméral", "Unicameral parliament")],
+        "system": [("Proportionnelle intégrale", "Full proportional representation"), ("Circonscription nationale, seuil de 3,25 %", "Single national district, 3.25% threshold")],
+        "fall": [("Défiance constructive", "Constructive no-confidence"), ("Avec un nouveau Premier ministre désigné", "With a new prime minister named")],
+        "last": [("Législatives, 27 octobre 2026", "General, 27 October 2026"), ("Participation : 77,98 %", "Turnout: 77.98%")],
+        "next": [("Formation du gouvernement", "Government formation"), ("Délai de 28 jours, prolongeable", "28-day deadline, extendable")],
+        "stack": {"h": ("Knesset", "Knesset"), "items": [(("Partis arabes", "Arab parties"), 19, "#2e8b57"), (("Opposition à Netanyahou", "Netanyahu's opponents"), 48, "#1a5fb4"), (("Bloc de Netanyahou", "Netanyahu bloc"), 53, "#203a7a")]},
+    },
+    "russia": {
+        "name": ("Russie", "Russia"),
+        "regime": [("Fédération, présidence dominante", "Federation, dominant presidency"), ("Constitution de 1993, révisée en 2020", "1993 Constitution, amended 2020")],
+        "state": [("Vladimir Putin", "Vladimir Putin"), ("Président depuis 2000, mandat jusqu'en 2030", "President since 2000, term until 2030")],
+        "gov": [("Mikhaïl Michoustine", "Mikhail Mishustin"), ("Président du gouvernement depuis 2020", "Prime Minister since 2020")],
+        "coalition": [("Russie unie", "United Russia"), ("Majorité constitutionnelle à la Douma", "Constitutional majority in the Duma")],
+        "lower": [("Douma d'État, 450 sièges", "State Duma, 450 seats"), ("Majorité : 226", "Majority: 226")],
+        "upper": [("Conseil de la Fédération", "Federation Council"), ("Deux membres par sujet fédéral", "Two members per federal subject")],
+        "system": [("Mixte : moitié liste, moitié uninominal", "Mixed: half list, half single-member"), ("Seuil de 5 %", "5% threshold")],
+        "fall": [("Défiance de la Douma", "Duma no-confidence"), ("Le président garde le dernier mot", "The president has the final say")],
+        "last": [("Douma, 18-20 septembre 2026", "Duma, 18-20 September 2026"), ("Ni libres ni équitables selon les observateurs", "Neither free nor fair, per observers")],
+        "next": [("Présidentielle, mars 2030", "Presidential, March 2030"), ("Régionales en septembre 2027", "Regional elections in September 2027")],
+        "stack": {"h": ("Douma d'État", "State Duma"), "items": [(("Communistes", "Communists"), 37, "#cc1111"), (("Russie juste", "A Just Russia"), 17, "#ffc003"), (("Nouvelles personnes", "New People"), 19, "#00b2c8"), (("Russie unie", "United Russia"), 349, "#2e4ea4"), ("LDPR", 23, "#4488cc"), (("Autres", "Others"), 5, "#a7adb8")]},
+    },
     "eu": {
         "name": ("Union européenne", "European Union"),
         "regime": [("Union de 27 États", "Union of 27 states"), ("Traité de Lisbonne, 2009", "Treaty of Lisbon, 2009")],
@@ -127,10 +175,10 @@ HOME = {
              "For each country: the system in plain words, the people in power, the make-up of parliament, the parties, elections and current issues. Neutral, dated and sourced."),
     "facts": [
         (("Le nom", "The name"), ("ἀρχή, arkhè", "ἀρχή, arkhè"), ("En grec : le commencement, et le pouvoir", "Greek for the beginning, and power")),
-        (("Fiches disponibles", "Profiles available"), ("5 pays et l'Union européenne", "5 countries and the European Union"), ("Vérifiées le 5 décembre 2026", "Checked on 5 December 2026")),
+        (("Fiches disponibles", "Profiles available"), ("8 pays et l'Union européenne", "8 countries and the European Union"), ("Vérifiées le 5 décembre 2026", "Checked on 5 December 2026")),
         (("Principe", "Principle"), ("Aucune prise de position", "No side-taking"), ("Des faits, des dates et des sources", "Facts, dates and sources")),
     ],
-    "countries_i": ("On commence par l'Europe. Les autres fiches arrivent une par une, chacune vérifiée avant d'être publiée.", "We start with Europe. More profiles will follow one by one, each checked before publication."),
+    "countries_i": ("L'Europe, les États-Unis, Israël et la Russie. Les autres fiches arrivent une par une, chacune vérifiée avant d'être publiée.", "Europe, the United States, Israel and Russia. More profiles will follow one by one, each checked before publication."),
     "soon": [("Belgique", "Belgium"), ("Pays-Bas", "Netherlands"), ("Pologne", "Poland"), ("Portugal", "Portugal"), ("Suisse", "Switzerland"), ("Suède", "Sweden")],
     "features": [
         {"k": ("1", "1"), "h": ("Les prochaines dates", "Upcoming dates"), "p": ("Élections, votes décisifs et échéances, avec l'actualité des derniers mois.", "Elections, decisive votes and deadlines, with the news of recent months.")},

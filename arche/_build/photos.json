@@ -260,5 +260,125 @@
   "lic": "CC BY-SA 4.0",
   "artist": "Sénat, 2014",
   "page": "https://commons.wikimedia.org/wiki/File:Portrait_G._Larcher_2014_(cropped).jpg"
+ },
+ "Donald Trump": {
+  "file": "Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg/500px-Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 500,
+  "h": 625,
+  "lic": "Public domain",
+  "artist": "Daniel Torok",
+  "date": "2025-06-02",
+  "page": "https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg"
+ },
+ "JD Vance": {
+  "file": "March_2026_Official_Vice_Presidential_Portrait_of_JD_Vance_(medium_crop)_(2).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/March_2026_Official_Vice_Presidential_Portrait_of_JD_Vance_%28medium_crop%29_%282%29.jpg/500px-March_2026_Official_Vice_Presidential_Portrait_of_JD_Vance_%28medium_crop%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 500,
+  "h": 624,
+  "lic": "Public domain",
+  "artist": "Emily J. Higgins",
+  "date": "2026-03-25",
+  "page": "https://commons.wikimedia.org/wiki/File:March_2026_Official_Vice_Presidential_Portrait_of_JD_Vance_(medium_crop)_(2).jpg"
+ },
+ "Mike Johnson": {
+  "file": "Speaker_Mike_Johnson_Official_Portrait_(cropped)(b).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Speaker_Mike_Johnson_Official_Portrait_%28cropped%29%28b%29.jpg/500px-Speaker_Mike_Johnson_Official_Portrait_%28cropped%29%28b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 500,
+  "h": 661,
+  "lic": "Public domain",
+  "artist": "United States Congress",
+  "date": "3:04 p.m. 1 July 202",
+  "page": "https://commons.wikimedia.org/wiki/File:Speaker_Mike_Johnson_Official_Portrait_(cropped)(b).jpg"
+ },
+ "John Thune": {
+  "file": "John_Thune_117th_Congress_portrait.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/John_Thune_117th_Congress_portrait.jpg/500px-John_Thune_117th_Congress_portrait.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 500,
+  "h": 625,
+  "lic": "Public domain",
+  "artist": "U.S. Senate Photographic Studio",
+  "date": "17:09, 10 November 2",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Thune_117th_Congress_portrait.jpg"
+ },
+ "Isaac Herzog": {
+  "file": "Isaac_Herzog,_July_2021_(D1233-049).JPG",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Isaac_Herzog%2C_July_2021_%28D1233-049%29.JPG/500px-Isaac_Herzog%2C_July_2021_%28D1233-049%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 500,
+  "h": 750,
+  "lic": "CC BY-SA 3.0",
+  "artist": "Avi Ohayon",
+  "date": "Taken on 11 July 202",
+  "page": "https://commons.wikimedia.org/wiki/File:Isaac_Herzog,_July_2021_(D1233-049).JPG"
+ },
+ "Benjamin Netanyahu": {
+  "file": "Benjamin_Netanyahu,_February_2023_(cropped)(b).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg/500px-Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 500,
+  "h": 684,
+  "lic": "CC BY-SA 3.0",
+  "artist": "Avi Ohayon",
+  "date": "2023-02-01",
+  "page": "https://commons.wikimedia.org/wiki/File:Benjamin_Netanyahu,_February_2023_(cropped)(b).jpg"
+ },
+ "Gadi Eisenkot": {
+  "file": "Gadi_Eisenkot_2_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gadi_Eisenkot_2_%28cropped%29.jpg/500px-Gadi_Eisenkot_2_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 500,
+  "h": 604,
+  "lic": "CC BY-SA 3.0",
+  "artist": "יהב טרודלר (Yahav Trudler - Yahav Studio‬‏)",
+  "date": "14:03, 7 ביוני 2026",
+  "page": "https://commons.wikimedia.org/wiki/File:Gadi_Eisenkot_2_(cropped).jpg"
+ },
+ "Matan Kahana": {
+  "file": "Matan_Kahana_(ISH_9818).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Matan_Kahana_%28ISH_9818%29.jpg/500px-Matan_Kahana_%28ISH_9818%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 500,
+  "h": 750,
+  "lic": "CC BY-SA 4.0",
+  "artist": "Itzhak Harari",
+  "date": "Taken on 25 Septembe",
+  "page": "https://commons.wikimedia.org/wiki/File:Matan_Kahana_(ISH_9818).jpg"
+ },
+ "Vladimir Putin": {
+  "file": "Vladimir_Putin_(2026_02_23)_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Vladimir_Putin_%282026_02_23%29_%28cropped%29.jpg/500px-Vladimir_Putin_%282026_02_23%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 500,
+  "h": 688,
+  "lic": "CC BY 4.0",
+  "artist": "Kremlin.ru",
+  "date": "2026-02-23",
+  "page": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_(2026_02_23)_(cropped).jpg"
+ },
+ "Mikhail Mishustin": {
+  "file": "Mikhail_Mishustin_(2026-02-25).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Mikhail_Mishustin_%282026-02-25%29.jpg/500px-Mikhail_Mishustin_%282026-02-25%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 500,
+  "h": 625,
+  "lic": "CC BY 4.0",
+  "artist": "duma.gov.ru",
+  "date": "2026-02-25",
+  "page": "https://commons.wikimedia.org/wiki/File:Mikhail_Mishustin_(2026-02-25).jpg"
+ },
+ "Vyacheslav Volodin": {
+  "file": "Vyacheslav_Volodin_(15-01-2024).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Vyacheslav_Volodin_%2815-01-2024%29.jpg/500px-Vyacheslav_Volodin_%2815-01-2024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 500,
+  "h": 667,
+  "lic": "CC BY 4.0",
+  "artist": "duma.gov.ru",
+  "date": "2024-01-15",
+  "page": "https://commons.wikimedia.org/wiki/File:Vyacheslav_Volodin_(15-01-2024).jpg"
+ },
+ "Valentina Matviyenko": {
+  "file": "Valentina_Matviyenko_2025-04-02.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Valentina_Matviyenko_2025-04-02.jpg/500px-Valentina_Matviyenko_2025-04-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 500,
+  "h": 717,
+  "lic": "CC BY 4.0",
+  "artist": "council.gov.ru",
+  "date": "2025-04-02",
+  "page": "https://commons.wikimedia.org/wiki/File:Valentina_Matviyenko_2025-04-02.jpg"
  }
 }
