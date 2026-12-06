@@ -72,6 +72,18 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/mentions-legales.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/legal-notice.html"/>
   </url>
+  <url>
+    <loc>https://novacorporate.eu/ai.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/ai.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/ia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/ai.html"/>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/fr/ia.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/ai.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/ia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/ai.html"/>
+  </url>
   <url><loc>https://novacorporate.eu/brand/</loc></url>
   <url>
     <loc>https://novacorporate.eu/arche/</loc>
