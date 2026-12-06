@@ -1,0 +1,137 @@
+"""Archè · Malte / Malta. Vérifié le 6 décembre 2026."""
+from common import D6, SECTIONS, ISSUES_I
+
+MT = {
+    "name": ("Malte", "Malta"),
+    "date": D6,
+    "desc": ("La vie politique maltaise en clair : république parlementaire, Premier ministre Robert Abela, bipartisme travaillistes-nationalistes, Chambre des représentants, élections du 30 mai 2026, partis et enjeux. Archè, une création Nova Civic.",
+             "Maltese politics explained: parliamentary republic, Prime Minister Robert Abela, the Labour-Nationalist two-party system, the House of Representatives, the 30 May 2026 election, parties and issues. Archè, a Nova Civic creation."),
+    "flag": ["#f3efe6", "#f3efe6", "#cf142b"],
+    "lead": ("Le plus petit État de l'Union européenne, et l'un des systèmes bipartisans les plus purs du monde : seuls les travaillistes et les nationalistes siègent au Parlement. Le 30 mai 2026, le Parti travailliste de Robert Abela a remporté un quatrième mandat consécutif, une première, avec 51,8 % des voix.",
+             "The smallest state in the European Union, and one of the purest two-party systems in the world: only Labour and the Nationalists sit in parliament. On 30 May 2026, Robert Abela's Labour Party won a fourth consecutive term, a first, with 51.8% of the vote."),
+    "facts": [
+        (("Régime", "System"), ("République parlementaire", "Parliamentary republic"), ("Président élu par le Parlement", "President elected by parliament")),
+        (("Constitution", "Constitution"), ("21 septembre 1964", "21 September 1964"), ("République depuis 1974", "Republic since 1974")),
+        (("Cheffe de l'État", "Head of state"), ("Myriam Spiteri Debono", "Myriam Spiteri Debono"), ("Présidente depuis le 4 avril 2024", "President since 4 April 2024")),
+        (("Premier ministre", "Prime Minister"), ("Robert Abela (travailliste)", "Robert Abela (Labour)"), ("Depuis le 13 janvier 2020", "Since 13 January 2020")),
+        (("Parlement", "Parliament"), ("Chambre des représentants, 79 sièges", "House of Representatives, 79 seats"), ("Dont 12 sièges de parité", "Including 12 gender-balance seats")),
+        (("Prochaines élections", "Next election"), ("Législatives d'ici 2031", "General election by 2031"), ("Locales et européennes en 2029", "Local and European in 2029")),
+        (("Capitale", "Capital"), ("La Valette", "Valletta"), ("Siège des institutions", "Seat of the institutions")),
+        (("Dans le monde", "In the world"), ("UE depuis 2004, zone euro depuis 2008", "EU since 2004, euro since 2008"), ("Neutre, hors de l'OTAN", "Neutral, outside NATO")),
+    ],
+    "sections": SECTIONS,
+    "agenda": {
+        "next": [
+            {"d": ("Avril 2029", "April 2029"), "h": ("Élection présidentielle", "Presidential election"), "p": ("Le Parlement élit le président pour cinq ans, à la majorité des deux tiers.", "Parliament elects the president for five years, by a two-thirds majority.")},
+            {"d": ("Juin 2029", "June 2029"), "h": ("Élections locales et européennes", "Local and European elections"), "p": ("Le même jour.", "On the same day.")},
+            {"d": ("Au plus tard 2031", "By 2031"), "h": ("Élections législatives", "General election"), "p": ("Le Premier ministre peut les avancer.", "The prime minister can bring them forward."), "hot": True},
+        ],
+        "next_src": [("Commission électorale", "https://electoral.gov.mt/")],
+        "news": [
+            {"d": ("Juin 2026", "June 2026"), "h": ("Nouveau gouvernement Abela", "New Abela government"), "p": ("Ian Borg devient vice-Premier ministre ; Chris Fearne revient aux Affaires étrangères.", "Ian Borg becomes deputy prime minister; Chris Fearne returns at Foreign Affairs.")},
+            {"d": ("30 mai 2026", "30 May 2026"), "h": ("Quatrième victoire travailliste", "Fourth Labour win"), "p": ("51,8 % contre 44,7 % aux nationalistes d'Alex Borg, qui réduisent l'écart.", "51.8% against 44.7% for Alex Borg's Nationalists, who narrow the gap.")},
+            {"d": ("2025", "2025"), "h": ("Alex Borg chef de l'opposition", "Alex Borg leads the opposition"), "p": ("Le jeune député prend la tête du Parti nationaliste.", "The young MP takes over the Nationalist Party.")},
+        ],
+        "src": [("Wikipédia, législatives maltaises de 2026", "https://en.wikipedia.org/wiki/2026_Maltese_general_election")],
+    },
+    "regime": {
+        "intro": ("Indépendante du Royaume-Uni en 1964, Malte est devenue une république en 1974 et a gardé un système parlementaire de type britannique.", "Independent from the UK in 1964, Malta became a republic in 1974 and kept a British-style parliamentary system."),
+        "cards": [
+            {"k": ("Le président", "The president"), "h": ("Élu pour 5 ans", "Elected for 5 years"), "p": ("Par les deux tiers de la Chambre depuis 2020 ; rôle surtout symbolique.", "By two thirds of the House since 2020; a mostly symbolic role.")},
+            {"k": ("Le Premier ministre", "The prime minister"), "h": ("Chef du parti majoritaire", "Majority party leader"), "p": ("Il choisit la date des élections.", "He chooses the date of elections.")},
+            {"k": ("La Chambre des représentants", "The House of Representatives"), "h": ("65 sièges et plus", "65 seats and more"), "p": ("Des sièges sont ajoutés pour que la majorité des voix donne la majorité des sièges et pour la parité.", "Seats are added so that a majority of votes yields a majority of seats, and for gender balance.")},
+            {"k": ("Le vote unique transférable", "Single transferable vote"), "h": ("13 circonscriptions", "13 districts"), "p": ("Cinq députés par circonscription ; l'électeur classe les candidats.", "Five MPs per district; voters rank candidates.")},
+            {"k": ("La neutralité", "Neutrality"), "h": ("Inscrite dans la Constitution", "In the Constitution"), "p": ("Malte refuse toute alliance militaire.", "Malta refuses any military alliance.")},
+            {"k": ("Les conseils locaux", "Local councils"), "h": ("68 conseils", "68 councils"), "p": ("Dont ceux de l'île de Gozo.", "Including those on the island of Gozo.")},
+        ],
+        "callout": ("Avec plus de 87 % de participation sans vote obligatoire, Malte a l'un des taux de vote les plus élevés du monde.", "With over 87% turnout without compulsory voting, Malta has one of the highest turnouts in the world."),
+        "src": [("Constitution de Malte", "https://legislation.mt/eli/const/eng"), ("Parlement de Malte", "https://parlament.mt/en/")],
+    },
+    "gov": {
+        "intro": ("Les plus hautes fonctions au 6 décembre 2026, puis le gouvernement.", "The highest offices on 6 December 2026, then the government."),
+        "people": [
+            {"role": ("Présidente de la République", "President of the Republic"), "name": "Myriam Spiteri Debono", "photo": "Myriam Spiteri Debono",
+             "text": ("Ancienne présidente de la Chambre, élue présidente à l'unanimité en 2024.", "Former Speaker of the House, elected president unanimously in 2024."),
+             "facts": [(("En fonction depuis", "In office since"), ("4 avril 2024", "4 April 2024")), (("Née en", "Born"), ("1952", "1952"))]},
+            {"role": ("Premier ministre", "Prime Minister"), "name": "Robert Abela", "photo": "Robert Abela",
+             "text": ("Avocat, fils d'un ancien président, il a succédé à Joseph Muscat en 2020 et gagné les élections de 2022 et 2026.", "A lawyer and son of a former president, he succeeded Joseph Muscat in 2020 and won the 2022 and 2026 elections."),
+             "facts": [(("En fonction depuis", "In office since"), ("13 janvier 2020", "13 January 2020")), (("Parti", "Party"), ("Parti travailliste", "Labour Party")), (("Né en", "Born"), ("1977", "1977"))]},
+        ],
+        "list_h": ("Le gouvernement", "The government"),
+        "list_i": ("Un gouvernement travailliste.", "A Labour government."),
+        "list": [
+            ("Robert Abela", ("Premier ministre", "Prime Minister"), ("Travailliste", "Labour")),
+            ("Ian Borg", ("Vice-Premier ministre, Santé", "Deputy Prime Minister, Health"), ("Travailliste", "Labour")),
+            ("Clyde Caruana", ("Finances", "Finance"), ("Travailliste", "Labour")),
+            ("Chris Fearne", ("Affaires étrangères et européennes", "Foreign and European Affairs"), ("Travailliste", "Labour")),
+            ("Clifton Grima", ("Justice, Recherche et Innovation", "Justice, Research and Innovation"), ("Travailliste", "Labour")),
+        ],
+        "table": {"h": ("Les Premiers ministres depuis 2004", "Prime Ministers since 2004"), "head": [("Premier ministre", "Prime Minister"), ("Parti", "Party"), ("Période", "Period")],
+                  "rows": [["Lawrence Gonzi", ("Nationaliste", "Nationalist"), "2004 - 2013"], ["Joseph Muscat", ("Travailliste", "Labour"), "2013 - 2020"], ["Robert Abela", ("Travailliste", "Labour"), ("depuis 2020", "since 2020")]]},
+        "src": [("Gouvernement maltais", "https://www.gov.mt/"), ("Wikipédia, gouvernement maltais 2026-2031", "https://en.wikipedia.org/wiki/Maltese_Government_2026%E2%80%932031")],
+    },
+    "parl": {
+        "chambers": [
+            {"name": ("Chambre des représentants", "House of Representatives"), "meta": ("15e législature, élue le 30 mai 2026", "15th Parliament, elected on 30 May 2026"), "rows": 5, "maj": 40,
+             "groups": [["PL", ("Parti travailliste", "Labour Party"), 42, "#cf142b"], ["PN", ("Parti nationaliste", "Nationalist Party"), 37, "#1c3f94"]],
+             "note": ("36 sièges élus pour les travaillistes et 29 pour les nationalistes, plus 2 sièges correctifs et 12 sièges de parité.", "36 seats elected for Labour and 29 for the Nationalists, plus 2 corrective seats and 12 gender-balance seats."),
+             "src": [("Parlement de Malte", "https://parlament.mt/en/"), ("Wikipédia, législatives maltaises de 2026", "https://en.wikipedia.org/wiki/2026_Maltese_general_election")]},
+        ],
+    },
+    "parties": {
+        "intro": ("Deux partis dominent depuis l'indépendance ; aucun tiers parti n'a de siège.", "Two parties have dominated since independence; no third party holds a seat."),
+        "list": [
+            (("Parti travailliste", "Labour Party"), "PL", ("Centre gauche", "Centre-left"), ("Au pouvoir depuis 2013, dirigé par Robert Abela.", "In power since 2013, led by Robert Abela.")),
+            (("Parti nationaliste", "Nationalist Party"), "PN", ("Centre droit", "Centre-right"), ("Parti de l'adhésion à l'UE, dirigé par Alex Borg.", "The party that took Malta into the EU, led by Alex Borg.")),
+            (("ADPD - Parti vert", "ADPD - Green Party"), "ADPD", ("Écologiste", "Green"), ("Sans siège.", "No seats.")),
+        ],
+        "src": [("Parlement de Malte", "https://parlament.mt/en/")],
+    },
+    "elections": {
+        "intro": ("Les dernières élections législatives.", "The latest general election."),
+        "list": [
+            {"k": ("Législatives, 30 mai 2026", "General election, 30 May 2026"), "h": ("Un quatrième mandat pour les travaillistes", "A fourth term for Labour"),
+             "p": ("Participation : 87,5 %. Premières préférences :", "Turnout: 87.5%. First preferences:"),
+             "bars": [(("Travaillistes", "Labour"), 51.77), (("Nationalistes", "Nationalists"), 44.68)],
+             "stack": [(("Travaillistes", "Labour"), 42, "#cf142b"), (("Nationalistes", "Nationalists"), 37, "#1c3f94")],
+             "aria": ("Sièges à la Chambre", "Seats in the House"),
+             "after": ("L'écart en voix est tombé de 39 474 en 2022 à 21 721.", "The gap in votes fell from 39,474 in 2022 to 21,721."),
+             "src": [("Wikipédia", "https://en.wikipedia.org/wiki/2026_Maltese_general_election")]},
+        ],
+        "systems": [
+            {"k": ("Chambre", "House"), "h": ("Vote unique transférable", "Single transferable vote"), "p": ("13 circonscriptions de 5 sièges.", "13 districts of 5 seats.")},
+            {"k": ("Correctifs", "Corrective seats"), "h": ("Proportionnalité et parité", "Proportionality and gender balance"), "p": ("Sièges ajoutés au parti majoritaire en voix et au sexe sous-représenté.", "Seats added for the party with most votes and for the under-represented sex.")},
+            {"k": ("Qui vote", "Who votes"), "h": ("Dès 16 ans", "From 16"), "p": ("Malte et l'Autriche sont les seuls pays de l'UE à voter à 16 ans aux législatives.", "Malta and Austria are the only EU countries where 16-year-olds vote in general elections.")},
+        ],
+    },
+    "issues": {
+        "intro": ISSUES_I,
+        "list": [
+            (("L'État de droit", "The rule of law"), ("L'assassinat de la journaliste Daphne Caruana Galizia en 2017 reste un traumatisme.", "The 2017 murder of journalist Daphne Caruana Galizia remains a trauma.")),
+            (("La corruption", "Corruption"), ("L'affaire des hôpitaux privatisés a visé l'ancien Premier ministre Joseph Muscat.", "The privatised hospitals affair has targeted former prime minister Joseph Muscat.")),
+            (("La croissance et la saturation", "Growth and overcrowding"), ("Forte croissance, embouteillages, chantiers et dépendance aux travailleurs étrangers.", "Strong growth, traffic jams, construction and reliance on foreign workers.")),
+            (("Les migrations", "Migration"), ("Arrivées par la Méditerranée centrale.", "Arrivals across the central Mediterranean.")),
+        ],
+        "src": [("Gouvernement maltais", "https://www.gov.mt/")],
+    },
+    "history": [
+        ("1530", ("L'ordre de Saint-Jean s'installe à Malte.", "The Order of St John settles in Malta.")),
+        ("1800", ("Domination britannique.", "British rule.")),
+        ("1942", ("Croix de George pour la résistance au siège.", "George Cross for withstanding the siege.")),
+        ("1964", ("Indépendance.", "Independence.")),
+        ("1974", ("Proclamation de la République.", "Republic proclaimed.")),
+        ("2004", ("Entrée dans l'Union européenne.", "Accession to the European Union.")),
+        ("2017", ("Assassinat de Daphne Caruana Galizia.", "Murder of Daphne Caruana Galizia.")),
+        ("2026", ("Quatrième victoire travailliste.", "Fourth Labour win.")),
+    ],
+    "lexicon": [
+        (("Kamra tad-Deputati", "Kamra tad-Deputati"), ("La Chambre des représentants.", "The House of Representatives.")),
+        (("Mécanisme correctif", "Corrective mechanism"), ("Sièges ajoutés pour respecter la majorité des voix.", "Seats added to respect the majority of votes.")),
+        (("Gozo", "Gozo"), ("La deuxième île, avec son propre ministère.", "The second island, with its own ministry.")),
+    ],
+    "sources": [
+        (("Parlement de Malte", "Parliament of Malta"), "https://parlament.mt/en/"),
+        (("Gouvernement maltais", "Government of Malta"), "https://www.gov.mt/"),
+        (("Wikipédia : législatives maltaises de 2026", "Wikipedia: 2026 Maltese general election"), "https://en.wikipedia.org/wiki/2026_Maltese_general_election"),
+    ],
+}

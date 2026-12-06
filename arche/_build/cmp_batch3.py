@@ -1,0 +1,76 @@
+"""Compare-table rows, batch 3 (6 December 2026)."""
+
+
+def row(fr, en, regime, rsub, state, ssub, gov, gsub, coal, csub, lower, lsub, upper, usub, system, ysub, fall, fsub, last, tsub, nxt, nsub, stack):
+    p = lambda a, b: (a, b)
+    return {"name": (fr, en), "regime": [regime, rsub], "state": [state, ssub], "gov": [gov, gsub], "coalition": [coal, csub],
+            "lower": [lower, lsub], "upper": [upper, usub], "system": [system, ysub], "fall": [fall, fsub], "last": [last, tsub], "next": [nxt, nsub], "stack": stack}
+
+
+NONE = ("Aucune", "None")
+UNI = ("Parlement monocaméral", "Unicameral parliament")
+NC = ("Motion de défiance", "No-confidence motion")
+
+CMP3 = {
+    "bulgaria": row("Bulgarie", "Bulgaria", ("République parlementaire", "Parliamentary republic"), ("Constitution de 1991", "1991 Constitution"),
+                    ("Iliana Iotova", "Iliana Iotova"), ("Présidente depuis 2026", "President since 2026"), ("Rumen Radev", "Rumen Radev"), ("Premier ministre depuis mai 2026", "Prime Minister since May 2026"),
+                    ("Bulgarie progressiste seule", "Progressive Bulgaria alone"), ("131 sièges sur 240", "131 of 240 seats"), ("Assemblée nationale, 240 sièges", "National Assembly, 240 seats"), ("Majorité : 121", "Majority: 121"),
+                    NONE, UNI, ("Proportionnelle", "Proportional representation"), ("Seuil de 4 %", "4% threshold"), NC, ("À l'Assemblée", "In the Assembly"),
+                    ("Législatives, 19 avril 2026", "General, 19 April 2026"), ("Bulgarie progressiste 43,9 %", "Progressive Bulgaria 43.9%"), ("Législatives d'ici 2030", "General election by 2030"), ("Locales en 2027", "Local in 2027"),
+                    {"h": ("Assemblée nationale", "National Assembly"), "items": [("PB", 131, "#c8102e"), (("Opposition", "Opposition"), 109, "#1e5ba8")]}),
+    "croatia": row("Croatie", "Croatia", ("République parlementaire", "Parliamentary republic"), ("Constitution de 1990", "1990 Constitution"),
+                   ("Zoran Milanović", "Zoran Milanović"), ("Président depuis 2020", "President since 2020"), ("Andrej Plenković", "Andrej Plenković"), ("Premier ministre depuis 2016", "Prime Minister since 2016"),
+                   ("HDZ, Mouvement patriotique", "HDZ, Homeland Movement"), ("66 sièges, 79 avec les soutiens", "66 seats, 79 with supporters"), ("Sabor, 151 sièges", "Sabor, 151 seats"), ("Majorité : 76", "Majority: 76"),
+                   NONE, UNI, ("Proportionnelle", "Proportional representation"), ("10 circonscriptions, seuil de 5 %", "10 constituencies, 5% threshold"), NC, ("Au Sabor", "In the Sabor"),
+                   ("Législatives, 17 avril 2024", "General, 17 April 2024"), ("Coalition HDZ 34,4 %", "HDZ coalition 34.4%"), ("Législatives d'ici avril 2028", "General election by April 2028"), ("Locales en 2029", "Local in 2029"),
+                   {"h": ("Sabor", "Sabor"), "items": [(("Gouvernement", "Government"), 66, "#1f4e9c"), (("Soutiens", "Supporters"), 13, "#7a8a99"), (("Opposition", "Opposition"), 71, "#e30613"), (("Vacant", "Vacant"), 1, "#e2ddd2")]}),
+    "cyprus": row("Chypre", "Cyprus", ("République présidentielle", "Presidential republic"), ("Constitution de 1960", "1960 Constitution"),
+                  ("Nikos Christodoulides", "Nikos Christodoulides"), ("Président depuis 2023", "President since 2023"), ("Nikos Christodoulides", "Nikos Christodoulides"), ("Chef de l'État et du gouvernement", "Head of state and government"),
+                  ("Régime présidentiel", "Presidential system"), ("Le DIKO participe au gouvernement", "DIKO takes part in government"), ("Chambre des représentants, 56 sièges", "House of Representatives, 56 seats"), ("Majorité : 29", "Majority: 29"),
+                  NONE, UNI, ("Proportionnelle", "Proportional representation"), ("Seuil de 3,6 %", "3.6% threshold"), (("Impossible", "Not possible")), ("Le président n'est pas responsable devant la Chambre", "The president is not answerable to the House"),
+                  ("Législatives, 24 mai 2026", "Parliamentary, 24 May 2026"), ("DISY 27,2 %", "DISY 27.2%"), ("Présidentielle, février 2028", "Presidential, February 2028"), ("Législatives en 2031", "Parliamentary in 2031"),
+                  {"h": ("Chambre des représentants", "House of Representatives"), "items": [("DISY", 17, "#1560bd"), ("AKEL", 15, "#b8001f"), ("ELAM", 8, "#3b3b3b"), ("DIKO", 8, "#f39c12"), (("Autres", "Others"), 8, "#7a8a99")]}),
+    "estonia": row("Estonie", "Estonia", ("République parlementaire", "Parliamentary republic"), ("Constitution de 1992", "1992 Constitution"),
+                   ("Ülle Madise", "Ülle Madise"), ("Présidente depuis octobre 2026", "President since October 2026"), ("Kristen Michal", "Kristen Michal"), ("Premier ministre depuis 2024", "Prime Minister since 2024"),
+                   ("Réforme, Estonie 200", "Reform, Estonia 200"), ("Minoritaire : 50 sièges sur 101", "Minority: 50 of 101 seats"), ("Riigikogu, 101 sièges", "Riigikogu, 101 seats"), ("Majorité : 51", "Majority: 51"),
+                   NONE, UNI, ("Proportionnelle", "Proportional representation"), ("Vote en ligne possible", "Online voting available"), NC, ("Au Riigikogu", "In the Riigikogu"),
+                   ("Législatives, 5 mars 2023", "General, 5 March 2023"), ("Réforme 31,2 %", "Reform 31.2%"), ("Législatives, 7 mars 2027", "General, 7 March 2027"), ("Municipales en 2029", "Municipal in 2029"),
+                   {"h": ("Riigikogu", "Riigikogu"), "items": [(("Coalition", "Coalition"), 50, "#ffde00"), (("Opposition et autres", "Opposition and others"), 51, "#0d3b66")]}),
+    "latvia": row("Lettonie", "Latvia", ("République parlementaire", "Parliamentary republic"), ("Constitution de 1922", "1922 Constitution"),
+                  ("Edgars Rinkēvičs", "Edgars Rinkēvičs"), ("Président depuis 2023", "President since 2023"), ("Andris Kulbergs", "Andris Kulbergs"), ("Premier ministre depuis mai 2026", "Prime Minister since May 2026"),
+                  ("Liste unie, Alliance nationale", "United List, National Alliance"), ("51 sièges sur 100", "51 of 100 seats"), ("Saeima, 100 sièges", "Saeima, 100 seats"), ("Majorité : 51", "Majority: 51"),
+                  NONE, UNI, ("Proportionnelle", "Proportional representation"), ("Seuil de 5 %", "5% threshold"), NC, ("À la Saeima", "In the Saeima"),
+                  ("Législatives, 3 octobre 2026", "General, 3 October 2026"), ("Liste unie 35,8 %", "United List 35.8%"), ("Présidentielle par la Saeima, 2027", "Presidential by the Saeima, 2027"), ("Législatives en 2030", "General election in 2030"),
+                  {"h": ("Saeima", "Saeima"), "items": [(("Coalition", "Coalition"), 51, "#1f5fa8"), (("Opposition", "Opposition"), 49, "#5a2d82")]}),
+    "lithuania": row("Lituanie", "Lithuania", ("République semi-présidentielle", "Semi-presidential republic"), ("Constitution de 1992", "1992 Constitution"),
+                     ("Gitanas Nausėda", "Gitanas Nausėda"), ("Président depuis 2019", "President since 2019"), ("Mindaugas Sinkevičius", "Mindaugas Sinkevičius"), ("Premier ministre depuis juillet 2026", "Prime Minister since July 2026"),
+                     ("LSDP, Démocrates, paysans, Polonais", "LSDP, Democrats, Farmers, Poles"), ("75 sièges sur 141", "75 of 141 seats"), ("Seimas, 141 sièges", "Seimas, 141 seats"), ("Majorité : 71", "Majority: 71"),
+                     NONE, UNI, ("Mixte", "Mixed"), ("70 sièges de liste, 71 circonscriptions", "70 list seats, 71 constituencies"), NC, ("Au Seimas", "In the Seimas"),
+                     ("Législatives, octobre 2024", "General, October 2024"), ("Sociaux-démocrates 19,7 %", "Social Democrats 19.7%"), ("Municipales, mars 2027", "Municipal, March 2027"), ("Législatives, 8 octobre 2028", "General, 8 October 2028"),
+                     {"h": ("Seimas", "Seimas"), "items": [(("Coalition", "Coalition"), 75, "#e10514"), (("Opposition", "Opposition"), 56, "#00a1de"), (("Non-inscrits", "Non-attached"), 10, "#a7adb8")]}),
+    "luxembourg": row("Luxembourg", "Luxembourg", ("Monarchie constitutionnelle", "Constitutional monarchy"), ("Constitution révisée en 2023", "Constitution revised in 2023"),
+                      ("Le grand-duc Guillaume", "Grand Duke Guillaume"), ("Depuis 2025", "Since 2025"), ("Luc Frieden", "Luc Frieden"), ("Premier ministre depuis 2023", "Prime Minister since 2023"),
+                      ("CSV, DP", "CSV, DP"), ("35 sièges sur 60", "35 of 60 seats"), ("Chambre des députés, 60 sièges", "Chamber of Deputies, 60 seats"), ("Majorité : 31", "Majority: 31"),
+                      (("Conseil d'État", "Council of State")), ("21 membres, avis sur les lois", "21 members, advises on laws"), ("Proportionnelle", "Proportional representation"), ("Vote obligatoire", "Compulsory voting"), NC, ("À la Chambre", "In the Chamber"),
+                      ("Législatives, 8 octobre 2023", "General, 8 October 2023"), ("CSV 29,8 %", "CSV 29.8%"), ("Législatives d'ici octobre 2028", "General election by October 2028"), ("Communales en 2029", "Municipal in 2029"),
+                      {"h": ("Chambre des députés", "Chamber of Deputies"), "items": [(("Coalition", "Coalition"), 35, "#f39200"), (("Opposition", "Opposition"), 25, "#e2001a")]}),
+    "malta": row("Malte", "Malta", ("République parlementaire", "Parliamentary republic"), ("Constitution de 1964", "1964 Constitution"),
+                 ("Myriam Spiteri Debono", "Myriam Spiteri Debono"), ("Présidente depuis 2024", "President since 2024"), ("Robert Abela", "Robert Abela"), ("Premier ministre depuis 2020", "Prime Minister since 2020"),
+                 ("Travaillistes seuls", "Labour alone"), ("42 sièges sur 79", "42 of 79 seats"), ("Chambre des représentants, 79 sièges", "House of Representatives, 79 seats"), ("Majorité : 40", "Majority: 40"),
+                 NONE, UNI, ("Vote unique transférable", "Single transferable vote"), ("Sièges correctifs", "Corrective seats"), NC, ("À la Chambre", "In the House"),
+                 ("Législatives, 30 mai 2026", "General, 30 May 2026"), ("Travaillistes 51,8 %", "Labour 51.8%"), ("Locales et européennes en 2029", "Local and European in 2029"), ("Législatives d'ici 2031", "General election by 2031"),
+                 {"h": ("Chambre des représentants", "House of Representatives"), "items": [(("Travaillistes", "Labour"), 42, "#cf142b"), (("Nationalistes", "Nationalists"), 37, "#1c3f94")]}),
+    "slovakia": row("Slovaquie", "Slovakia", ("République parlementaire", "Parliamentary republic"), ("Constitution de 1992", "1992 Constitution"),
+                    ("Peter Pellegrini", "Peter Pellegrini"), ("Président depuis 2024", "President since 2024"), ("Robert Fico", "Robert Fico"), ("Premier ministre depuis 2023", "Prime Minister since 2023"),
+                    ("Smer, Hlas, SNS", "Smer, Hlas, SNS"), ("78 sièges sur 150", "78 of 150 seats"), ("Conseil national, 150 sièges", "National Council, 150 seats"), ("Majorité : 76", "Majority: 76"),
+                    NONE, UNI, ("Proportionnelle", "Proportional representation"), ("Circonscription nationale unique", "Single national constituency"), NC, ("Au Conseil national", "In the National Council"),
+                    ("Législatives, 30 septembre 2023", "General, 30 September 2023"), ("Smer 23 %", "Smer 23%"), ("Législatives d'ici septembre 2027", "General election by September 2027"), ("Présidentielle en 2029", "Presidential in 2029"),
+                    {"h": ("Conseil national", "National Council"), "items": [(("Majorité", "Majority"), 78, "#d82222"), (("Opposition", "Opposition"), 72, "#00bde2")]}),
+    "slovenia": row("Slovénie", "Slovenia", ("République parlementaire", "Parliamentary republic"), ("Constitution de 1991", "1991 Constitution"),
+                    ("Nataša Pirc Musar", "Nataša Pirc Musar"), ("Présidente depuis 2022", "President since 2022"), ("Janez Janša", "Janez Janša"), ("Premier ministre depuis mai 2026", "Prime Minister since May 2026"),
+                    ("SDS, NSi, Démocrates", "SDS, NSi, Democrats"), ("43 sièges, 50 avec les soutiens", "43 seats, 50 with supporters"), ("Assemblée nationale, 90 sièges", "National Assembly, 90 seats"), ("Majorité : 46", "Majority: 46"),
+                    ("Conseil national, 40 sièges", "National Council, 40 seats"), ("Chambre consultative", "Advisory chamber"), ("Proportionnelle", "Proportional representation"), ("Seuil de 4 %", "4% threshold"),
+                    ("Défiance constructive", "Constructive no-confidence"), ("Avec un successeur élu", "With an elected successor"),
+                    ("Législatives, 22 mars 2026", "General, 22 March 2026"), ("Mouvement Liberté 28,7 %", "Freedom Movement 28.7%"), ("Présidentielle, automne 2027", "Presidential, autumn 2027"), ("Législatives d'ici 2030", "General election by 2030"),
+                    {"h": ("Assemblée nationale", "National Assembly"), "items": [(("Gouvernement", "Government"), 43, "#ffd500"), (("Soutiens", "Supporters"), 7, "#7a8a99"), (("Opposition", "Opposition"), 40, "#00a0e1")]}),
+}

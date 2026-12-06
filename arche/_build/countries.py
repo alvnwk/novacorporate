@@ -25,6 +25,17 @@ from c_ro import RO
 from c_ch import CH
 from c_no import NO
 from cmp_batch2 import CMP2
+from c_bg import BG
+from c_hr import HR
+from c_cy import CY
+from c_ee import EE
+from c_lv import LV
+from c_lt import LT
+from c_lu import LU
+from c_mt import MT
+from c_sk import SK
+from c_si import SI
+from cmp_batch3 import CMP3
 
 DATE = ("5 décembre 2026", "5 December 2026")
 
@@ -52,14 +63,24 @@ SLUGS = {
     "romania": ("roumanie", "romania"),
     "switzerland": ("suisse", "switzerland"),
     "norway": ("norvege", "norway"),
+    "bulgaria": ("bulgarie", "bulgaria"),
+    "croatia": ("croatie", "croatia"),
+    "cyprus": ("chypre", "cyprus"),
+    "estonia": ("estonie", "estonia"),
+    "latvia": ("lettonie", "latvia"),
+    "lithuania": ("lituanie", "lithuania"),
+    "luxembourg": ("luxembourg", "luxembourg"),
+    "malta": ("malte", "malta"),
+    "slovakia": ("slovaquie", "slovakia"),
+    "slovenia": ("slovenie", "slovenia"),
     "compare": ("comparer", "compare"),
 }
 
-COUNTRIES = {"germany": DE, "uk": UK, "spain": ES, "italy": IT, "eu": EU, "usa": US, "israel": IL, "russia": RU, "netherlands": NL, "belgium": BE, "poland": PL, "portugal": PT, "sweden": SE, "austria": AT, "greece": GR, "denmark": DK, "finland": FI, "ireland": IE, "czechia": CZ, "hungary": HU, "romania": RO, "switzerland": CH, "norway": NO}
-ORDER = ["france", "germany", "uk", "spain", "italy", "usa", "israel", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece", "denmark", "finland", "ireland", "czechia", "hungary", "romania", "switzerland", "norway", "eu"]
+COUNTRIES = {"germany": DE, "uk": UK, "spain": ES, "italy": IT, "eu": EU, "usa": US, "israel": IL, "russia": RU, "netherlands": NL, "belgium": BE, "poland": PL, "portugal": PT, "sweden": SE, "austria": AT, "greece": GR, "denmark": DK, "finland": FI, "ireland": IE, "czechia": CZ, "hungary": HU, "romania": RO, "switzerland": CH, "norway": NO, "bulgaria": BG, "croatia": HR, "cyprus": CY, "estonia": EE, "latvia": LV, "lithuania": LT, "luxembourg": LU, "malta": MT, "slovakia": SK, "slovenia": SI}
+ORDER = ["france", "germany", "uk", "spain", "italy", "usa", "israel", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece", "denmark", "finland", "ireland", "czechia", "hungary", "romania", "switzerland", "norway", "bulgaria", "croatia", "cyprus", "estonia", "latvia", "lithuania", "luxembourg", "malta", "slovakia", "slovenia", "eu"]
 
 GROUPS = [
-    (("Europe", "Europe"), ["france", "germany", "uk", "spain", "italy", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece", "denmark", "finland", "ireland", "czechia", "hungary", "romania", "switzerland", "norway"]),
+    (("Europe", "Europe"), ["france", "germany", "uk", "spain", "italy", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece", "denmark", "finland", "ireland", "czechia", "hungary", "romania", "switzerland", "norway", "bulgaria", "croatia", "cyprus", "estonia", "latvia", "lithuania", "luxembourg", "malta", "slovakia", "slovenia"]),
     (("Amériques", "Americas"), ["usa"]),
     (("Moyen-Orient", "Middle East"), ["israel"]),
     (("Organisations internationales", "International organisations"), ["eu"]),
@@ -210,6 +231,7 @@ CMP = {
 
 CMP.update(CMP1)
 CMP.update(CMP2)
+CMP.update(CMP3)
 
 HOME = {
     "notice": ("<b>La vie politique change vite.</b> Chaque fiche indique la date de sa dernière vérification et ses sources. Un doute ? Vérifiez la source avant de vous y fier.",
@@ -218,7 +240,7 @@ HOME = {
              "For each country: the system in plain words, the people in power, the make-up of parliament, the parties, elections and current issues. Neutral, dated and sourced."),
     "facts": [
         (("Le nom", "The name"), ("ἀρχή, arkhè", "ἀρχή, arkhè"), ("En grec : le commencement, et le pouvoir", "Greek for the beginning, and power")),
-        (("Fiches disponibles", "Profiles available"), ("23 pays et l'Union européenne", "23 countries and the European Union"), ("Chaque fiche porte sa date de vérification", "Each profile shows when it was checked")),
+        (("Fiches disponibles", "Profiles available"), ("33 pays et l'Union européenne", "33 countries and the European Union"), ("Chaque fiche porte sa date de vérification", "Each profile shows when it was checked")),
         (("Principe", "Principle"), ("Aucune prise de position", "No side-taking"), ("Des faits, des dates et des sources", "Facts, dates and sources")),
     ],
     "countries_i": ("Toute l'Europe arrive, pays par pays, puis les grandes organisations internationales. Chaque fiche est vérifiée avant d'être publiée.", "All of Europe is on its way, country by country, followed by the major international organisations. Each profile is checked before publication."),
