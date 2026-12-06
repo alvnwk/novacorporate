@@ -215,18 +215,20 @@
       <input id="sg-src" name="src" type="url" inputmode="url" maxlength="500" placeholder="https://">
       <label for="sg-mail">${ST.mail} <small>${ST.mailS}</small></label>
       <input id="sg-mail" name="mail" type="email" autocomplete="email" maxlength="200">
-      <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="hp" aria-hidden="true"><input name="sg_zq" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></div>
       <p class="note">${ST.note}</p>
       <p class="err" role="alert" hidden></p>
       <div class="acts"><button type="button" class="btn ghost" data-x>${ST.cancel}</button><button type="submit" class="btn">${ST.send}</button></div>
     </form>`;
+    const t0 = Date.now();
     const f = dlg.querySelector("form"), err = f.querySelector(".err"), go = f.querySelector('[type="submit"]');
     f.querySelector("[data-x]").onclick = () => dlg.close();
     f.onsubmit = async ev => {
       ev.preventDefault();
       const what = f.what.value.trim(), src = f.src.value.trim(), mail = f.mail.value.trim();
       if (what.length < 10) { err.textContent = ST.short; err.hidden = false; f.what.focus(); return; }
-      if (f.website.value) { done(); return; }                  // robot : on ne dit rien
+      // piège à robots : champ invisible rempli ET envoi en moins de 4 s (le remplissage automatique d'un navigateur ne suffit pas)
+      if (f.sg_zq.value && Date.now() - t0 < 4000) { done(); return; }
       const body = { p_page: location.pathname, p_lang: EN ? "en" : "fr", p_section: secId, p_section_title: secTitle.trim().slice(0, 200), p_proposal: what, p_source: src, p_contact: mail };
       const mailto = "mailto:" + MAIL + "?subject=" + encodeURIComponent(ST.sub + " · " + page.trim() + " · " + secTitle.trim()) +
         "&body=" + encodeURIComponent(location.origin + location.pathname + "#" + secId + "\n\n" + what + (src ? "\n\n" + ST.src + " : " + src : ""));
