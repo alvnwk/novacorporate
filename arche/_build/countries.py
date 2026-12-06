@@ -36,6 +36,17 @@ from c_mt import MT
 from c_sk import SK
 from c_si import SI
 from cmp_batch3 import CMP3
+from c_is import IS
+from c_ua import UA
+from c_md import MD
+from c_by import BY
+from c_rs import RS
+from c_ba import BA
+from c_me import ME
+from c_mk import MK
+from c_al import AL
+from c_xk import XK
+from cmp_batch4 import CMP4
 
 DATE = ("5 décembre 2026", "5 December 2026")
 
@@ -73,14 +84,24 @@ SLUGS = {
     "malta": ("malte", "malta"),
     "slovakia": ("slovaquie", "slovakia"),
     "slovenia": ("slovenie", "slovenia"),
+    "iceland": ("islande", "iceland"),
+    "ukraine": ("ukraine", "ukraine"),
+    "moldova": ("moldavie", "moldova"),
+    "belarus": ("bielorussie", "belarus"),
+    "serbia": ("serbie", "serbia"),
+    "bosnia": ("bosnie-herzegovine", "bosnia"),
+    "montenegro": ("montenegro", "montenegro"),
+    "north-macedonia": ("macedoine-du-nord", "north-macedonia"),
+    "albania": ("albanie", "albania"),
+    "kosovo": ("kosovo", "kosovo"),
     "compare": ("comparer", "compare"),
 }
 
-COUNTRIES = {"germany": DE, "uk": UK, "spain": ES, "italy": IT, "eu": EU, "usa": US, "israel": IL, "russia": RU, "netherlands": NL, "belgium": BE, "poland": PL, "portugal": PT, "sweden": SE, "austria": AT, "greece": GR, "denmark": DK, "finland": FI, "ireland": IE, "czechia": CZ, "hungary": HU, "romania": RO, "switzerland": CH, "norway": NO, "bulgaria": BG, "croatia": HR, "cyprus": CY, "estonia": EE, "latvia": LV, "lithuania": LT, "luxembourg": LU, "malta": MT, "slovakia": SK, "slovenia": SI}
-ORDER = ["france", "germany", "uk", "spain", "italy", "usa", "israel", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece", "denmark", "finland", "ireland", "czechia", "hungary", "romania", "switzerland", "norway", "bulgaria", "croatia", "cyprus", "estonia", "latvia", "lithuania", "luxembourg", "malta", "slovakia", "slovenia", "eu"]
+COUNTRIES = {"germany": DE, "uk": UK, "spain": ES, "italy": IT, "eu": EU, "usa": US, "israel": IL, "russia": RU, "netherlands": NL, "belgium": BE, "poland": PL, "portugal": PT, "sweden": SE, "austria": AT, "greece": GR, "denmark": DK, "finland": FI, "ireland": IE, "czechia": CZ, "hungary": HU, "romania": RO, "switzerland": CH, "norway": NO, "bulgaria": BG, "croatia": HR, "cyprus": CY, "estonia": EE, "latvia": LV, "lithuania": LT, "luxembourg": LU, "malta": MT, "slovakia": SK, "slovenia": SI, "iceland": IS, "ukraine": UA, "moldova": MD, "belarus": BY, "serbia": RS, "bosnia": BA, "montenegro": ME, "north-macedonia": MK, "albania": AL, "kosovo": XK}
+ORDER = ["france", "germany", "uk", "spain", "italy", "usa", "israel", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece", "denmark", "finland", "ireland", "czechia", "hungary", "romania", "switzerland", "norway", "bulgaria", "croatia", "cyprus", "estonia", "latvia", "lithuania", "luxembourg", "malta", "slovakia", "slovenia", "iceland", "ukraine", "moldova", "belarus", "serbia", "bosnia", "montenegro", "north-macedonia", "albania", "kosovo", "eu"]
 
 GROUPS = [
-    (("Europe", "Europe"), ["france", "germany", "uk", "spain", "italy", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece", "denmark", "finland", "ireland", "czechia", "hungary", "romania", "switzerland", "norway", "bulgaria", "croatia", "cyprus", "estonia", "latvia", "lithuania", "luxembourg", "malta", "slovakia", "slovenia"]),
+    (("Europe", "Europe"), ["france", "germany", "uk", "spain", "italy", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece", "denmark", "finland", "ireland", "czechia", "hungary", "romania", "switzerland", "norway", "bulgaria", "croatia", "cyprus", "estonia", "latvia", "lithuania", "luxembourg", "malta", "slovakia", "slovenia", "iceland", "ukraine", "moldova", "belarus", "serbia", "bosnia", "montenegro", "north-macedonia", "albania", "kosovo"]),
     (("Amériques", "Americas"), ["usa"]),
     (("Moyen-Orient", "Middle East"), ["israel"]),
     (("Organisations internationales", "International organisations"), ["eu"]),
@@ -232,6 +253,7 @@ CMP = {
 CMP.update(CMP1)
 CMP.update(CMP2)
 CMP.update(CMP3)
+CMP.update(CMP4)
 
 HOME = {
     "notice": ("<b>La vie politique change vite.</b> Chaque fiche indique la date de sa dernière vérification et ses sources. Un doute ? Vérifiez la source avant de vous y fier.",
@@ -240,7 +262,7 @@ HOME = {
              "For each country: the system in plain words, the people in power, the make-up of parliament, the parties, elections and current issues. Neutral, dated and sourced."),
     "facts": [
         (("Le nom", "The name"), ("ἀρχή, arkhè", "ἀρχή, arkhè"), ("En grec : le commencement, et le pouvoir", "Greek for the beginning, and power")),
-        (("Fiches disponibles", "Profiles available"), ("33 pays et l'Union européenne", "33 countries and the European Union"), ("Chaque fiche porte sa date de vérification", "Each profile shows when it was checked")),
+        (("Fiches disponibles", "Profiles available"), ("43 pays et l'Union européenne", "43 countries and the European Union"), ("Chaque fiche porte sa date de vérification", "Each profile shows when it was checked")),
         (("Principe", "Principle"), ("Aucune prise de position", "No side-taking"), ("Des faits, des dates et des sources", "Facts, dates and sources")),
     ],
     "countries_i": ("Toute l'Europe arrive, pays par pays, puis les grandes organisations internationales. Chaque fiche est vérifiée avant d'être publiée.", "All of Europe is on its way, country by country, followed by the major international organisations. Each profile is checked before publication."),
