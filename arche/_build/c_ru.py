@@ -136,7 +136,7 @@ RU = {
         ],
     },
     "issues": {
-        "intro": ("Des faits datés, sans prise de position. Archè ne soutient aucun parti.", "Dated facts, without taking sides. Archè supports no party."),
+        "intro": ("Des faits sourcés, sans prise de position. Archè ne soutient aucun parti.", "Sourced facts, without taking sides. Archè supports no party."),
         "list": [
             (("La guerre en Ukraine", "The war in Ukraine"), ("Depuis l'invasion du 24 février 2022, la guerre structure la vie politique, l'économie et les relations de la Russie avec l'Occident.", "Since the invasion of 24 February 2022, the war has shaped politics, the economy and Russia's relations with the West.")),
             (("Les sanctions et l'économie", "Sanctions and the economy"), ("Sanctions occidentales, dépenses militaires élevées et inflation : l'économie s'est réorientée vers l'Asie.", "Western sanctions, high military spending and inflation: the economy has turned towards Asia.")),

@@ -1157,4 +1157,100 @@
     <lastmod>2026-12-06</lastmod>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/china/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/china/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/chine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/china/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/chine/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/china/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/chine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/china/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/japan/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/japan/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/japon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/japan/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/japon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/japan/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/japon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/japan/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/canada/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/canada/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/canada/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/canada/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/canada/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/canada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/canada/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/mexico/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/mexico/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/mexique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/mexico/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/mexique/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/mexico/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/mexique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/mexico/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/algeria/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/algeria/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/algerie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/algeria/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/algerie/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/algeria/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/algerie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/algeria/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/morocco/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/morocco/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/maroc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/morocco/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/maroc/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/morocco/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/maroc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/morocco/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
 </urlset>

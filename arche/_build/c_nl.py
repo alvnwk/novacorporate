@@ -139,7 +139,7 @@ NL = {
         ],
     },
     "issues": {
-        "intro": ("Des faits datés, sans prise de position. Archè ne soutient aucun parti.", "Dated facts, without taking sides. Archè supports no party."),
+        "intro": ("Des faits sourcés, sans prise de position. Archè ne soutient aucun parti.", "Sourced facts, without taking sides. Archè supports no party."),
         "list": [
             (("Le logement", "Housing"), ("Pénurie de centaines de milliers de logements, loyers et prix en forte hausse.", "A shortage of hundreds of thousands of homes, with rents and prices rising fast.")),
             (("L'immigration et l'asile", "Immigration and asylum"), ("Le sujet a fait tomber le gouvernement Rutte IV en 2023 et le gouvernement Schoof en 2025.", "The issue brought down the Rutte IV government in 2023 and the Schoof government in 2025.")),

@@ -536,6 +536,34 @@ def compare_page(lang):
     return path, "".join(o)
 
 
+def news_block(r):
+    """Accueil : actualités récentes et à venir, reprises des fiches (C.HOME_NEWS)."""
+    N = getattr(C, "HOME_NEWS", None)
+    if not N:
+        return ""
+    def item(key, title, kind):
+        d = C.COUNTRIES.get(key) or {}
+        lst = (d.get("agenda") or {}).get("news" if kind == "recent" else "next", [])
+        it = next((x for x in lst if x["h"][1] == title), None)
+        if not it:
+            raise SystemExit(f"HOME_NEWS : introuvable dans {key} : {title}")
+        txt = r.t(it.get("p", ("", "")))
+        first = txt.split(". ")[0].rstrip(".") + "." if txt else ""
+        return (f'<li><a href="{r.url(key)}#agenda"><span class="nd">{e(r.t(it["d"]))}</span>'
+                f'<span class="nc">{e(r.t(d["name"]))}</span><b>{e(r.t(it["h"]))}</b>'
+                f'{f"<small>{e(first)}</small>" if first else ""}</a></li>')
+    rec = "".join(item(k, t, "recent") for k, t in N["recent"])
+    nxt = "".join(item(k, t, "next") for k, t in N["next"])
+    return f"""<section class="s" id="actualites"><div class="wrap">
+  <h2 class="t">{r.t(('Actualités récentes et à venir', 'Recent and upcoming news'))}</h2>
+  <p class="intro">{r.t(('Une sélection tirée des fiches, où chaque fait est sourcé. Mise à jour le ', 'A selection from the profiles, where every fact is sourced. Updated on '))}{e(r.t(N['updated']))}.</p>
+  <div class="news">
+    <div><h3 class="sub">{r.t(('Récemment', 'Recently'))}</h3><ul class="clean nl">{rec}</ul></div>
+    <div><h3 class="sub">{r.t(('À venir', 'Coming up'))}</h3><ul class="clean nl">{nxt}</ul></div>
+  </div>
+</div></section>"""
+
+
 def home_page(lang):
     r = R(lang)
     path = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
@@ -583,6 +611,8 @@ def home_page(lang):
   {''.join(groups)}
   <p class="empty" hidden>{r.t(('Aucune fiche ne correspond. Essayez un autre nom, en français ou en anglais.', 'No profile matches. Try another name, in English or French.'))}</p>
 </div></section>
+
+{news_block(r)}
 
 <section class="s"><div class="wrap">
   <h2 class="t">{r.t(('Ce que contient chaque fiche', 'What each profile contains'))}</h2>

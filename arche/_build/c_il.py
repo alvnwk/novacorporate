@@ -131,7 +131,7 @@ IL = {
         ],
     },
     "issues": {
-        "intro": ("Des faits datés, sans prise de position. Archè ne soutient aucun parti.", "Dated facts, without taking sides. Archè supports no party."),
+        "intro": ("Des faits sourcés, sans prise de position. Archè ne soutient aucun parti.", "Sourced facts, without taking sides. Archè supports no party."),
         "list": [
             (("La formation du gouvernement", "Forming a government"), ("Une majorité autour de Gadi Eisenkot suppose le soutien, au moins extérieur, des partis arabes, ce qui divise l'opposition.", "A majority around Gadi Eisenkot requires the support, at least from outside, of the Arab parties, which divides the opposition.")),
             (("La guerre à Gaza et ses suites", "The Gaza war and its aftermath"), ("Depuis l'attaque du Hamas du 7 octobre 2023, la guerre et le sort des otages ont dominé la vie politique et la campagne.", "Since the Hamas attack of 7 October 2023, the war and the fate of the hostages have dominated politics and the campaign.")),
