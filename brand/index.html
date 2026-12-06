@@ -11,7 +11,7 @@
 <meta property="og:description" content="The mark, colours, typography and how they are used.">
 <meta property="og:image" content="https://novacorporate.eu/img/og/nova-share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap">
 <style>
 /* VOICE  formal, quiet, confident: the house rules of a holding, written like its website
    IDEA   a printed brand book from Nova itself: black and white plates, construction drawings, specimen sheets
@@ -156,6 +156,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 @media(max-width:760px){.hd-brand span{display:none}.hd-brand{padding:0 13px}}
 @media(max-width:600px){.ft-top{grid-template-columns:1fr}}
 @media(max-width:420px){.hd{padding-left:14px;padding-right:14px;gap:8px}.hd-nav a,.hd-nav button{padding:0 8px;letter-spacing:.1em}}
+
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vid{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.vh{padding:26px 24px 24px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.vh .vlogo{width:auto;height:64px;margin-bottom:auto;align-self:flex-start}
+.vh .vn{font-size:34px;line-height:1.05;margin-top:22px}
+.vh .vs{font-size:15px;opacity:.85;margin:0}
+.vb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.vk{font-size:13px;font-weight:500;color:var(--mute);margin:0}
+.vc{display:flex;flex-wrap:wrap;gap:6px}
+.vc button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:99px;padding:5px 10px 5px 7px;font:12.5px var(--mono);cursor:pointer;min-height:30px;display:inline-flex;align-items:center;gap:6px}
+.vc button span{font-family:var(--sans);color:var(--soft)}
+.vc i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.vr .r{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.vr .k{color:var(--mute);font-size:13px}
+.vl{margin-top:auto;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+.ventures{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.vids{grid-template-columns:minmax(0,1fr)}.ventures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ventures{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -173,7 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <header class="hero band" id="top"><div class="wrap">
   <div>
-    <nav class="sec" aria-label="Sections"><a href="#logo" data-fr="Logo">Logo</a><a href="#colour" data-fr="Couleur">Colour</a><a href="#type" data-fr="Typo">Type</a><a href="#use" data-fr="Usages">In use</a></nav>
+    <nav class="sec" aria-label="Sections"><a href="#logo" data-fr="Logo">Logo</a><a href="#colour" data-fr="Couleur">Colour</a><a href="#type" data-fr="Typo">Type</a><a href="#ventures" data-fr="Projets">Ventures</a><a href="#use" data-fr="Usages">In use</a></nav>
     <p class="eb" style="color:#7d7c78" data-fr="Charte graphique · décembre 2026">Brand book · December 2026</p>
     <h1>Nova Corporate</h1>
     <p class="lead" data-fr="L'allure et le mouvement de Nova. Noir et blanc, une police, un logo. La couleur appartient aux ventures, jamais à la holding.">How Nova looks and moves. Black and white, one typeface, one mark. Colour belongs to the ventures, never to the holding.</p>
@@ -226,6 +245,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <hr>
 
+<section class="band" id="ventures"><div class="wrap">
+  <div class="head"><div><p data-fr="Projets" class="eb">Ventures</p><h2 data-fr="Chaque projet, sa propre voix.">Each venture, its own voice.</h2></div>
+  <p data-fr="Nova reste en noir et blanc. Chaque projet a son logo, ses couleurs et ses polices, qui ne se mélangent jamais avec ceux d'un autre. Toucher une couleur copie son code hex." class="lead">Nova stays black and white. Each venture has its own mark, colours and typefaces, which never mix with another's. Tap a colour to copy its hex.</p></div>
+  <div class="vids">
+    <article class="vid" id="v-auralys">
+      <div class="vh" style="background:linear-gradient(45deg,#a1a3f4,#6738aa);color:#fff"><svg class="vlogo" viewBox="297 192 486 707" role="img" aria-label="Auralys"><path d="M539.873 192C486.957 192 444.234 276.591 444.234 422.447C444.234 579.582 483.487 689.807 511.897 749.277H568.499C596.692 690.063 635.945 579.582 635.945 422.191C635.728 276.335 592.572 192 539.873 192Z" fill="#fff"/><path d="M468.542 738.25H471.145C442.084 670.834 408.253 560.865 408.253 411.42C408.253 316.319 425.386 240.7 454.88 193.534C362.711 221.987 297 298.119 297 411.677C297 576.501 391.771 682.625 462.904 739.019C464.855 738.763 466.59 738.25 468.542 738.25ZM623.819 193.277C656.349 245.57 671.53 328.623 671.53 411.42C671.53 561.121 637.916 671.09 608.855 738.507H611.458C612.976 738.507 614.277 739.019 615.795 739.019C686.928 681.856 783 574.707 783 411.42C782.783 297.35 716.422 221.218 623.819 193.277ZM611.241 780.546H468.325C452.494 780.546 439.699 795.67 439.699 814.382V865.137C439.699 883.85 452.494 898.974 468.325 898.974H611.241C627.072 898.974 639.867 883.85 639.867 865.137V814.382C639.867 795.67 627.072 780.546 611.241 780.546Z" fill="#fff"/></svg><div class="vn" style="font-family:Inter,Helvetica Neue,Arial,sans-serif;font-weight:800;letter-spacing:-.03em">Auralys</div><p class="vs" data-fr="Découvre, note et partage tes morceaux favoris." style="font-family:Inter,Helvetica Neue,Arial,sans-serif;font-weight:800;letter-spacing:-.03em;font-weight:inherit">Discover, rate and share your favourite tracks.</p></div>
+      <div class="vb">
+        <p class="vk" data-fr="Couleurs">Colours</p>
+        <div class="vc"><button data-h="#a1a3f4"><i style="background:#a1a3f4"></i><span data-fr="Lilas">Lilac</span> #a1a3f4</button><button data-h="#6738aa"><i style="background:#6738aa"></i><span data-fr="Violet">Purple</span> #6738aa</button><button data-h="#7c3aed"><i style="background:#7c3aed"></i><span data-fr="Violet vif">Electric violet</span> #7c3aed</button><button data-h="#20162f"><i style="background:#20162f"></i><span data-fr="Nuit">Night</span> #20162f</button><button data-h="#f7f1ff"><i style="background:#f7f1ff"></i><span data-fr="Brume">Mist</span> #f7f1ff</button></div>
+        <div class="vr"><div class="r"><div class="k" data-fr="Logo">Logo</div><div data-fr="L'aura : une flamme stylisée sur un socle, toujours en blanc, sur le dégradé lilas.">The aura: a stylised flame on a base, always white, on the lilac gradient.</div></div><div class="r"><div class="k" data-fr="Typo">Type</div><div data-fr="Inter. Très grasse (800) et serrée pour les titres, normale pour le texte.">Inter. Extra bold (800) and tight for titles, regular for text.</div></div><div class="r"><div class="k" data-fr="Ton">Voice</div><div data-fr="Chaleureux et direct, proche de l'auditeur. En français, Auralys tutoie.">Warm and direct, close to the listener. In French, Auralys says « tu ».</div></div></div>
+        <a class="vl" href="https://auralys.app" target="_blank" rel="noopener">auralys.app ↗</a>
+      </div>
+    </article>
+    <article class="vid" id="v-escld">
+      <div class="vh" style="background:radial-gradient(90% 80% at 85% 20%,#1a2e4b,#192940 55%,#101e35);color:#f3efe6"><svg class="vlogo" viewBox="0 0 64 64" role="img" aria-label="ESCLD"><rect width="64" height="64" rx="10" fill="#192940"/><rect x="4" y="4" width="56" height="56" rx="6.5" fill="none" stroke="#c9a96e" stroke-width="1.5"/><g fill="#e8d9b8" transform="translate(32 32) scale(.95) translate(-72 -57.5)"><path d="M65.4153 38.0428H67.2529V56.4811H65.4153V38.0428Z"/><path d="M67.8654 37.4282H69.703V56.4811H67.8654V37.4282Z"/><path d="M70.3155 37.1209H72.1531V56.4811H70.3155V37.1209Z"/><path d="M72.7657 37.1209H74.6032V56.4811H72.7657V37.1209Z"/><path d="M75.2158 37.4282H77.0534V56.4811H75.2158V37.4282Z"/><path d="M77.6659 38.0428H79.5035V56.4811H77.6659V38.0428Z"/><path d="M61.4339 35.2771V33.4333H83.1786V35.2771H61.4339Z"/><path d="M61.4339 30.3602V28.5164H83.1786V30.3602H61.4339Z"/><path d="M60.8213 32.8186V30.9748H83.7912V32.8186H60.8213Z"/><g transform="translate(0 -32)"><path d="M65.4153 105.957H67.2529V87.5189H65.4153V105.957Z"/><path d="M67.8654 106.572H69.703V87.5189H67.8654V106.572Z"/><path d="M70.3155 106.879H72.1531V87.5189H70.3155V106.879Z"/><path d="M72.7657 106.879H74.6032V87.5189H72.7657V106.879Z"/><path d="M75.2158 106.572H77.0534V87.5189H75.2158V106.572Z"/><path d="M77.6659 105.957H79.5035V87.5189H77.6659V105.957Z"/><path d="M61.4339 108.723V110.567H83.1786V108.723H61.4339Z"/><path d="M61.4339 113.64V115.484H83.1786V113.64H61.4339Z"/><path d="M60.8213 111.181V113.025H83.7912V111.181H60.8213Z"/></g></g></svg><div class="vn" style="font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacing:0">ESCLD</div><p class="vs" data-fr="European Student Council for Law and Diplomacy." style="font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacing:0;font-weight:inherit">European Student Council for Law and Diplomacy.</p></div>
+      <div class="vb">
+        <p class="vk" data-fr="Couleurs">Colours</p>
+        <div class="vc"><button data-h="#192940"><i style="background:#192940"></i><span data-fr="Bleu nuit">Navy</span> #192940</button><button data-h="#1a2e4b"><i style="background:#1a2e4b"></i><span data-fr="Bleu profond">Deep blue</span> #1a2e4b</button><button data-h="#c9a96e"><i style="background:#c9a96e"></i><span data-fr="Or">Gold</span> #c9a96e</button><button data-h="#ead9b8"><i style="background:#ead9b8"></i><span data-fr="Or pâle">Pale gold</span> #ead9b8</button><button data-h="#f7f6f2"><i style="background:#f7f6f2"></i><span data-fr="Papier">Paper</span> #f7f6f2</button><button data-h="#202b3b"><i style="background:#202b3b"></i><span data-fr="Encre">Ink</span> #202b3b</button></div>
+        <div class="vr"><div class="r"><div class="k" data-fr="Logo">Logo</div><div data-fr="Deux colonnes antiques en or pâle, dans un fin cadre doré, sur bleu nuit.">Two classical columns in pale gold, framed by a thin gold line, on night blue.</div></div><div class="r"><div class="k" data-fr="Typo">Type</div><div data-fr="Playfair Display pour les titres, DM Sans pour le texte.">Playfair Display for titles, DM Sans for text.</div></div><div class="r"><div class="k" data-fr="Ton">Voice</div><div data-fr="Institutionnel et précis, comme une note diplomatique.">Institutional and precise, as in a diplomatic note.</div></div></div>
+        <a class="vl" href="https://escld.eu" target="_blank" rel="noopener">escld.eu ↗</a>
+      </div>
+    </article>
+    <article class="vid" id="v-arche">
+      <div class="vh" style="background:radial-gradient(100% 90% at 80% 15%,#22385c,#101e35 55%,#0b1526);color:#f3efe6"><svg class="vlogo" role="img" aria-label="Archè" viewBox="291 415 498 250" aria-hidden="true"><path fill="#F3EFE6" d="M291 665H443.239C443.239 665 443.125 650.38 448.313 633.853C453.502 617.326 461 608.426 461 608.426L352.53 501C352.53 501 321.448 536.637 306.224 577.279C291 617.921 291 665 291 665Z"/><path fill="#C9A96E" d="M789 665H636.761C636.761 665 636.875 650.38 631.687 633.853C626.498 617.326 619 608.426 619 608.426L727.47 501C727.47 501 758.552 536.637 773.776 577.279C789 617.921 789 665 789 665Z"/><path fill="#F3EFE6" d="M557 418.007C557 418.007 591.154 417.099 636.06 435.768C680.966 454.436 705 479.534 705 479.534L598.744 588C598.744 588 589.889 580.792 578.504 575.949C567.12 571.105 557 570.24 557 570.24V418.007Z"/><path fill="#F3EFE6" d="M525 415.007C525 415.007 490.615 414.099 445.406 432.768C400.197 451.436 376 476.534 376 476.534L482.974 585C482.974 585 491.889 577.792 503.35 572.949C514.812 568.105 525 567.24 525 567.24V415.007Z"/></svg><div class="vn" style="font-family:var(--sans);font-weight:700;letter-spacing:-.035em">Archè</div><p class="vs" data-fr="La vie politique de chaque pays, expliquée." style="font-family:var(--sans);font-weight:700;letter-spacing:-.035em;font-weight:inherit">Every country's politics, explained.</p></div>
+      <div class="vb">
+        <p class="vk" data-fr="Couleurs">Colours</p>
+        <div class="vc"><button data-h="#101e35"><i style="background:#101e35"></i><span data-fr="Bleu nuit">Navy</span> #101e35</button><button data-h="#192940"><i style="background:#192940"></i><span data-fr="Bleu nuit 2">Navy 2</span> #192940</button><button data-h="#c9a96e"><i style="background:#c9a96e"></i><span data-fr="Or">Gold</span> #c9a96e</button><button data-h="#8a6a2f"><i style="background:#8a6a2f"></i><span data-fr="Or foncé">Dark gold</span> #8a6a2f</button><button data-h="#f3efe6"><i style="background:#f3efe6"></i><span data-fr="Crème">Cream</span> #f3efe6</button><button data-h="#f7f6f2"><i style="background:#f7f6f2"></i><span data-fr="Papier">Paper</span> #f7f6f2</button></div>
+        <div class="vr"><div class="r"><div class="k" data-fr="Logo">Logo</div><div data-fr="Un hémicycle en trois secteurs, crème et or, comme un parlement vu d'en haut.">A hemicycle in three sectors, cream and gold, like a parliament seen from above.</div></div><div class="r"><div class="k" data-fr="Typo">Type</div><div data-fr="Helvetica Neue, comme Nova : grasse et serrée pour les titres, normale pour le texte.">Helvetica Neue, like Nova: bold and tight for titles, regular for text.</div></div><div class="r"><div class="k" data-fr="Ton">Voice</div><div data-fr="Neutre, daté et sourcé. Aucune opinion, aucun sondage.">Neutral, dated and sourced. No opinions, no polls.</div></div></div>
+        <a class="vl" href="/arche/" target="_blank" rel="noopener">novacorporate.eu/arche ↗</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<hr>
+
 <section class="band" id="use"><div class="wrap">
   <div class="head"><div><p data-fr="Usages" class="eb">In use</p><h2 data-fr="Les mêmes règles, partout.">Same rules, every surface.</h2></div>
   <p data-fr="Le mouvement démarre vite et se pose lentement : <code>cubic-bezier(0.16, 1, 0.3, 1)</code>. Les éléments apparaissent en montant de quelques pixels et en fondu, jamais en rebondissant." class="lead">Motion is slow out, fast in: <code>cubic-bezier(0.16, 1, 0.3, 1)</code>. Things appear by sliding up a few pixels and fading, never by bouncing.</p></div>
@@ -266,8 +321,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 const SW=[["Ink","#0e0e0e","Grounds, text on light","Encre","Fonds, texte sur clair"],["Paper","#f1f0ec","Text on ink, the mark","Papier","Texte sur encre, le logo"],["Light","#f4f3ef","Light page bands","Clair","Bandes claires des pages"],["White","#ffffff","Cards on light","Blanc","Cartes sur clair"],["Soft","#b4b3ae","Secondary text on ink","Doux","Texte secondaire sur encre"],["Mute","#7d7c78","Labels, captions","Discret","Étiquettes, légendes"],["Dim","#3b3b39","Locked, disabled","Éteint","Verrouillé, désactivé"],["Card","#151515","Surfaces on ink","Carte","Surfaces sur encre"]];
 let FR=false;
 const V=[
- {n:"Auralys",d:"Music social network. Lilac light.",f:"Réseau social musical. Lumière lilas.",bg:"radial-gradient(120% 90% at 15% 0%,#a395f4,#8a6fe8 40%,#6c3fcf)",c:["#a395f4","#6c3fcf","#b6a6ff","#ffffff"]},
- {n:"ESCLD",d:"Law and diplomacy. Night blue and gold.",f:"Droit et diplomatie. Bleu nuit et or.",bg:"radial-gradient(90% 80% at 85% 20%,#2a3b5e,#1a2742 55%,#131d33)",c:["#1a2742","#c8a96b","#f3efe6","#8a6a2f"],fg:"#f3efe6"},
+ {n:"Auralys",d:"Music social network. Lilac light.",f:"Réseau social musical. Lumière lilas.",bg:"linear-gradient(45deg,#a1a3f4,#6738aa)",c:["#a1a3f4","#6738aa","#7c3aed","#ffffff"]},
+ {n:"ESCLD",d:"Law and diplomacy. Night blue and gold.",f:"Droit et diplomatie. Bleu nuit et or.",bg:"radial-gradient(90% 80% at 85% 20%,#2a3b5e,#1a2742 55%,#131d33)",c:["#192940","#c9a96e","#ead9b8","#f7f6f2"],fg:"#f3efe6"},
+ {n:"Archè",d:"Every country's politics. Night blue, gold and cream.",f:"La vie politique de chaque pays. Bleu nuit, or et crème.",bg:"radial-gradient(100% 90% at 80% 15%,#22385c,#101e35 55%,#0b1526)",c:["#101e35","#c9a96e","#8a6a2f","#f3efe6"],fg:"#f3efe6"},
  {n:"The Final Shard",d:"Adventure game. Dusk violet, ice and shard pink.",f:"Jeu d'aventure. Violet crépuscule, glace et rose du fragment.",bg:"radial-gradient(110% 90% at 80% 10%,#3a2f6e,#1a1533 52%,#0b0916)",c:["#3a2f6e","#0b0916","#a9c8ff","#ff9be0"],fg:"#e8e3f3"}];
 const $=s=>document.querySelector(s);
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600)};
