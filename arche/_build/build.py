@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "16"
+V = "17"
 
 
 def norm(t):
@@ -273,13 +273,41 @@ def about_url(r, slug):
     return r.url(slug) + "about/"
 
 
+WHO = {
+    "euco": (("Les 27 chefs d'État ou de gouvernement", "The 27 heads of state or government"), ("Fixe le cap et tranche les crises. Ne vote pas les lois.", "Sets the course and settles crises. Does not pass laws.")),
+    "council": (("Un ministre par pays, selon le sujet", "One minister per country, by subject"), ("Vote les lois et le budget avec le Parlement.", "Passes laws and the budget with Parliament.")),
+    "commission": (("27 commissaires indépendants des États", "27 commissioners independent of the states"), ("Propose les lois, gère le budget, fait respecter le droit.", "Proposes laws, runs the budget, enforces the law.")),
+    "ep": (("720 députés élus par les citoyens", "720 members elected by citizens"), ("Vote les lois et le budget avec le Conseil, contrôle la Commission.", "Passes laws and the budget with the Council, oversees the Commission.")),
+}
+
+
 def related(r, slug):
+    """Bloc « Qui fait quoi dans l'UE ? » : les quatre institutions côte à côte, la page en cours signalée."""
     if slug not in EU_FAMILY:
         return ""
-    def nm(k):
-        return r.t(C.COUNTRIES[k]["name"])
-    links = "".join(f'<a class="pill" href="{r.url(k)}">{e(nm(k))}</a>' for k in EU_FAMILY if k != slug)
-    return f'<div class="rel"><span>{r.t(("Voir aussi", "See also"))}</span>{links}</div>'
+    out = []
+    for k, (who, does) in WHO.items():
+        here = k == slug
+        tag = f'<span class="here">{r.t(("Vous êtes ici", "You are here"))}</span>' if here else ""
+        inner = f'{tag}<b>{e(r.t(C.COUNTRIES[k]["name"]))}</b><span class="w1">{e(r.t(who))}</span><span class="w2">{e(r.t(does))}</span>'
+        out.append(f'<div class="cmp4i on">{inner}</div>' if here else f'<a class="cmp4i" href="{r.url(k)}">{inner}</a>')
+    eu = f'<a href="{r.url("eu")}">{r.t(("Voir la fiche Union européenne", "See the European Union profile"))}</a>' if slug != "eu" else ""
+    return (f'<div class="cmp4w"><h3 class="sub">{r.t(("Qui fait quoi dans l'UE ?", "Who does what in the EU?"))}</h3>'
+            f'<p class="cmp4n">{r.t(("Quatre institutions aux noms proches, quatre rôles différents.", "Four institutions with similar names, four different roles."))} {eu}</p>'
+            f'<div class="cmp4">{"".join(out)}</div></div>')
+
+
+def page_switch(r, slug, cur):
+    """Deux pages par institution : la fiche (aujourd'hui) et « about » (histoire et rôle réel)."""
+    if slug not in C.ABOUT:
+        return ""
+    items = [("fiche", r.url(slug), ("La fiche", "The profile"), ("Aujourd'hui : fonctionnement, membres, élections, actualité", "Today: how it works, members, elections, news")),
+             ("about", about_url(r, slug), ("À propos", "About"), ("Hier et en vrai : naissance, traités, rôle réel, débats", "Past and practice: origins, treaties, real role, debates"))]
+    out = []
+    for k, u, h, p in items:
+        inner = f'<b>{r.t(h)}</b><span>{r.t(p)}</span>'
+        out.append(f'<span class="pg-i on" aria-current="page">{inner}</span>' if k == cur else f'<a class="pg-i" href="{u}">{inner}</a>')
+    return f'<nav class="pg" aria-label="{r.t(("Pages de cette institution", "Pages for this institution"))}">{"".join(out)}</nav>'
 
 
 def table_html(r, t):
@@ -312,11 +340,11 @@ def about_page(slug, lang):
   <div class="wrap">
     <p class="crumb"><a href="{home}">Archè</a> / {e(r.t(d.get('region', UI['europe'])))} / <a href="{r.url(slug)}">{e(name)}</a> / {r.t(('À propos', 'About'))}</p>
     <div class="flag" aria-hidden="true">{flag}</div>
-    <p class="kick">{r.t(('Histoire et rôle réel', 'History and real role'))}</p>
     <h1 class="t">{e(name)}</h1>
     <p class="lead">{e(r.t(a['lead']))}</p>
+    {page_switch(r, slug, "about")}
     <dl class="facts">{facts}</dl>
-    <div class="tools"><a class="btn" href="{r.url(slug)}">{r.t(('La fiche : fonctionnement et membres', 'The profile: how it works and who sits'))}</a><button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
+    <div class="tools"><a class="btn w" href="{r.url(slug)}">{r.t(('La fiche : fonctionnement et membres', 'The profile: how it works and who sits'))}</a><button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
     <p class="print-note">{ui(r, 'print_note', u=path, d=date)}</p>
   </div>
 </div>
@@ -331,12 +359,20 @@ def about_page(slug, lang):
         body = ""
         if s.get("intro"):
             body += f'<p class="intro">{e(r.t(s["intro"]))}</p>'
-        if s.get("prose"):
-            body += '<div class="prose">' + "".join(f"<p>{e(r.t(x))}</p>" for x in s["prose"]) + "</div>"
-        if s.get("tl"):
-            body += f'<h3 class="sub">{r.t(("Les dates", "Key dates"))}</h3><ul class="tl">' + "".join(f'<li><b>{e(r.t(y))}</b><span>{e(r.t(t))}</span></li>' for y, t in s["tl"]) + "</ul>"
-        if s.get("cards"):
-            body += cards(r, s["cards"])
+        prose = '<div class="prose">' + "".join(f"<p>{e(r.t(x))}</p>" for x in s["prose"]) + "</div>" if s.get("prose") else ""
+        tl = (f'<div><h3 class="sub">{r.t(("Les dates", "Key dates"))}</h3><ul class="tl">' + "".join(f'<li><b>{e(r.t(y))}</b><span>{e(r.t(t))}</span></li>' for y, t in s["tl"]) + "</ul></div>") if s.get("tl") else ""
+        if prose and tl:
+            # sur ordinateur : les dates à gauche, le récit à droite
+            body += f'<div class="split dates">{tl}{prose}</div>'
+        elif prose and s.get("cards"):
+            # sur ordinateur : le texte à gauche, les encadrés à droite
+            body += f'<div class="split side">{prose}{cards(r, s["cards"], "stackc")}</div>'
+        else:
+            body += prose + tl
+            if s.get("cards"):
+                body += cards(r, s["cards"])
+        if s.get("treaties"):
+            body += '<div class="trt">' + "".join(f'<div class="card"><span class="k">{e(r.t(y))}</span><h3>{e(r.t(n))}</h3><p>{e(r.t(t))}</p></div>' for y, n, t in s["treaties"]) + "</div>"
         if s.get("issues"):
             body += '<div class="grid2">' + "".join(f'<div class="card issue"><h3>{e(r.t(x[0]))}</h3><p>{e(r.t(x[1]))}</p></div>' for x in s["issues"]) + "</div>"
         if s.get("callout"):
@@ -381,13 +417,14 @@ def country_page(slug, d, lang):
     cmp_btn = f'<a class="btn" href="{r.url("compare")}">{ui(r, "compare")}</a>' if slug in C.CMP or slug == "france" else ""
     if d.get("interactive"):
         extra_tools = f'<a class="btn" href="#trouver">{r.t(("Trouver mes élus", "Find my representatives"))}</a><a class="btn" href="#grands-votes">{r.t(("Les grands votes", "Key votes"))}</a>'
-    about_btn = f'<a class="btn" href="{about_url(r, slug)}">{r.t(ABOUT_LABEL)}</a>' if slug in C.ABOUT else ""
+    about_btn = f'<a class="btn w" href="{about_url(r, slug)}">{r.t(ABOUT_LABEL)}</a>' if slug in C.ABOUT else ""
     o.append(f"""<div class="band" id="top">
   <div class="wrap">
     <p class="crumb"><a href="{home}">Archè</a> / {e(r.t(d.get('region', UI['europe'])))} / {e(name)}</p>
     <div class="flag" aria-hidden="true">{flag}</div>
     <h1 class="t">{e(name)}</h1>
     <p class="lead">{e(r.t(d['lead']))}</p>
+    {page_switch(r, slug, "fiche")}
     <dl class="facts">{facts}</dl>
     <div class="tools">{extra_tools}{cmp_btn}{about_btn}<button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
     <p class="print-note">{ui(r, 'print_note', u=path, d=date)}</p>

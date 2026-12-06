@@ -10,7 +10,7 @@ TREATIES = ("Traités de l'UE (EUR-Lex)", "https://eur-lex.europa.eu/collection/
 CVCE = ("CVCE.eu, Université du Luxembourg", "https://www.cvce.eu/")
 
 T_BIRTH = ("Sa naissance", "How it was born")
-T_TREATY = ("Ce que disent les textes", "What the texts say")
+T_TREATY = ("Ce que disent les textes aujourd'hui", "What the texts say today")
 T_REAL = ("Son rôle réel", "Its real role")
 T_MOMENTS = ("Les moments qui l'ont façonné", "The moments that shaped it")
 T_DEBATE = ("Critiques et débats", "Criticism and debate")
@@ -435,3 +435,72 @@ ABOUT["un"] = {
         (("Bibliothèque numérique de l'ONU, résolutions", "UN Digital Library, resolutions"), "https://digitallibrary.un.org/"),
     ],
 }
+
+
+# ------------------------------------------------------------------------------------------------
+# Les traités fondateurs : pour chaque institution, ce que chaque traité a changé pour elle.
+# (année, (nom FR, nom EN), (ce qu'il change FR, EN))
+# ------------------------------------------------------------------------------------------------
+P51 = ("Traité de Paris (CECA)", "Treaty of Paris (ECSC)")
+R57 = ("Traités de Rome (CEE, Euratom)", "Treaties of Rome (EEC, Euratom)")
+F65 = ("Traité de fusion des exécutifs", "Merger Treaty")
+AU86 = ("Acte unique européen", "Single European Act")
+M92 = ("Traité de Maastricht", "Maastricht Treaty")
+A97 = ("Traité d'Amsterdam", "Treaty of Amsterdam")
+N01 = ("Traité de Nice", "Treaty of Nice")
+L07 = ("Traité de Lisbonne", "Treaty of Lisbon")
+FOUND = {
+    "euco": [
+        ("1951", P51, ("Aucune réunion des dirigeants n'est prévue : la Communauté repose sur la Haute Autorité et un Conseil de ministres.", "No leaders' meetings are planned: the Community rests on the High Authority and a Council of ministers.")),
+        ("1957", R57, ("Toujours rien : les premiers sommets des années 1960 et le Conseil européen de 1974 naissent hors des traités.", "Still nothing: the first summits of the 1960s and the 1974 European Council arise outside the treaties.")),
+        ("1986", AU86, ("Première mention : les chefs d'État ou de gouvernement et le président de la Commission se réunissent au moins deux fois par an.", "First mention: heads of state or government and the Commission President meet at least twice a year.")),
+        ("1992", M92, ("Il « donne à l'Union les impulsions nécessaires » et définit les orientations de la nouvelle politique étrangère commune.", "It “provides the Union with the necessary impetus” and sets the direction of the new common foreign policy.")),
+        ("2001", N01, ("La proposition du président de la Commission se fait à la majorité qualifiée ; les sommets se tiendront à Bruxelles.", "The Commission President is nominated by qualified majority; summits are to be held in Brussels.")),
+        ("2007", L07, ("En vigueur en 2009 : il devient une institution de l'Union, avec un président élu pour deux ans et demi (article 15).", "In force in 2009: it becomes an EU institution, with a President elected for two and a half years (Article 15).")),
+    ],
+    "council": [
+        ("1951", P51, ("Création du Conseil spécial de ministres, qui doit donner son accord à certaines décisions de la Haute Autorité.", "Creation of the Special Council of Ministers, whose assent is needed for some High Authority decisions.")),
+        ("1957", R57, ("Le Conseil devient le principal décideur, sur proposition de la Commission ; la majorité qualifiée, avec des voix pondérées, est prévue par étapes.", "The Council becomes the main decision-maker, on Commission proposals; qualified majority with weighted votes is phased in.")),
+        ("1965", F65, ("En vigueur en 1967 : un seul Conseil pour les trois Communautés, et la création du Coreper dans les traités.", "In force in 1967: a single Council for the three Communities, and Coreper written into the treaties.")),
+        ("1986", AU86, ("La majorité qualifiée s'étend au marché intérieur ; le Conseil doit tenir compte du Parlement (procédure de coopération).", "Qualified majority extends to the internal market; the Council must take account of Parliament (cooperation procedure).")),
+        ("1992", M92, ("Codécision avec le Parlement ; politique étrangère et justice restent intergouvernementales, à l'unanimité.", "Co-decision with Parliament; foreign policy and justice stay intergovernmental, by unanimity.")),
+        ("2001", N01, ("Nouvelle pondération des voix et « triple majorité », en vue de l'élargissement de 2004.", "New vote weighting and a “triple majority”, ahead of the 2004 enlargement.")),
+        ("2007", L07, ("Double majorité (55 % des États, 65 % de la population) à partir de 2014, délibérations législatives publiques, Conseil Affaires étrangères présidé par le haut représentant.", "Double majority (55% of states, 65% of the population) from 2014, public legislative deliberations, Foreign Affairs Council chaired by the High Representative.")),
+    ],
+    "commission": [
+        ("1951", P51, ("La Haute Autorité, neuf membres indépendants, prend des décisions obligatoires et dispose de ses propres ressources.", "The High Authority, nine independent members, takes binding decisions and has its own resources.")),
+        ("1957", R57, ("Deux Commissions, pour la CEE et Euratom : moins de pouvoir de décision, mais l'initiative des lois et la garde des traités.", "Two Commissions, for the EEC and Euratom: less decision-making power, but the initiative for laws and guardianship of the treaties.")),
+        ("1965", F65, ("En vigueur en 1967 : une Commission unique remplace la Haute Autorité et les deux Commissions.", "In force in 1967: a single Commission replaces the High Authority and the two Commissions.")),
+        ("1986", AU86, ("Le Conseil lui confie en principe l'exécution des lois, encadrée par des comités d'experts nationaux.", "The Council in principle entrusts it with implementing laws, overseen by committees of national experts.")),
+        ("1992", M92, ("Mandat porté à cinq ans, aligné sur le Parlement, qui doit approuver le collège.", "Term extended to five years, in step with Parliament, which must approve the College.")),
+        ("1997", A97, ("Le Parlement approuve le choix du président, dont l'autorité sur les commissaires est renforcée.", "Parliament approves the choice of President, whose authority over commissioners is strengthened.")),
+        ("2001", N01, ("Un seul commissaire par pays à partir de 2005 ; le président peut demander la démission d'un commissaire.", "One commissioner per country from 2005; the President can ask a commissioner to resign.")),
+        ("2007", L07, ("Le président est élu par le Parlement ; le haut représentant devient vice-président. La réduction prévue du collège est abandonnée en 2009 et 2013.", "The President is elected by Parliament; the High Representative becomes Vice-President. The planned smaller College is dropped in 2009 and 2013.")),
+    ],
+    "ep": [
+        ("1951", P51, ("Une Assemblée commune de délégués nationaux, qui peut renverser la Haute Autorité par une motion de censure.", "A Common Assembly of national delegates, which can dismiss the High Authority by a censure motion.")),
+        ("1957", R57, ("Une Assemblée consultative pour les trois Communautés ; l'élection au suffrage direct est prévue mais pas encore organisée.", "A consultative Assembly for the three Communities; direct election is foreseen but not yet organised.")),
+        ("1970", ("Traités budgétaires de 1970 et 1975", "Budget treaties of 1970 and 1975"), ("Un pouvoir sur une partie du budget, puis le droit de le rejeter ; création de la Cour des comptes.", "Power over part of the budget, then the right to reject it; creation of the Court of Auditors.")),
+        ("1976", ("Acte portant élection au suffrage direct", "Act on direct elections"), ("Les députés seront élus par les citoyens : premier scrutin en juin 1979.", "Members will be elected by citizens: first vote in June 1979.")),
+        ("1986", AU86, ("Procédure de coopération et avis conforme pour les adhésions et les accords d'association.", "Cooperation procedure and assent for accessions and association agreements.")),
+        ("1992", M92, ("Codécision avec le Conseil, approbation de la Commission, médiateur européen et commissions d'enquête.", "Co-decision with the Council, approval of the Commission, the European Ombudsman and committees of inquiry.")),
+        ("1997", A97, ("La codécision est simplifiée et étendue ; le Parlement approuve le choix du président de la Commission.", "Co-decision is simplified and extended; Parliament approves the choice of Commission President.")),
+        ("2007", L07, ("La codécision devient la « procédure législative ordinaire » ; il élit le président de la Commission et vote tout le budget.", "Co-decision becomes the “ordinary legislative procedure”; it elects the Commission President and votes on the whole budget.")),
+    ],
+    "un": [
+        ("1919", ("Pacte de la Société des Nations", "Covenant of the League of Nations"), ("Le prédécesseur : une assemblée et un conseil, mais des décisions à l'unanimité et aucun moyen de contrainte.", "The predecessor: an assembly and a council, but unanimous decisions and no means of enforcement.")),
+        ("1945", ("Charte des Nations unies", "Charter of the United Nations"), ("Le traité fondateur : buts, principes, six organes principaux, interdiction du recours à la force et droit de veto.", "The founding treaty: purposes, principles, six principal organs, the ban on the use of force and the veto.")),
+        ("1945", ("Statut de la Cour internationale de justice", "Statute of the International Court of Justice"), ("Annexé à la Charte : la Cour de La Haye règle les différends entre États qui acceptent sa compétence.", "Annexed to the Charter: the Hague Court settles disputes between states that accept its jurisdiction.")),
+        ("1948", ("Déclaration universelle des droits de l'homme", "Universal Declaration of Human Rights"), ("Pas un traité mais une résolution de l'Assemblée générale, devenue la référence des droits de l'homme.", "Not a treaty but a General Assembly resolution, which became the benchmark for human rights.")),
+        ("1963", ("Amendements à la Charte", "Charter amendments"), ("En vigueur en 1965 : le Conseil de sécurité passe de 11 à 15 membres, et une décision exige 9 voix au lieu de 7.", "In force in 1965: the Security Council grows from 11 to 15 members, and a decision needs 9 votes instead of 7.")),
+        ("1971", ("Dernier amendement de la Charte", "Latest Charter amendment"), ("En vigueur en 1973 : le Conseil économique et social passe à 54 membres. La Charte n'a plus été modifiée depuis.", "In force in 1973: the Economic and Social Council grows to 54 members. The Charter has not been amended since.")),
+    ],
+}
+FOUND_I = {
+    "un": ("Les textes sur lesquels repose l'ONU, et ce qui a changé depuis 1945.", "The texts the UN rests on, and what has changed since 1945."),
+}
+for _k, _lst in FOUND.items():
+    _src = [("Charte des Nations unies", "https://www.un.org/fr/about-us/un-charter/full-text")] if _k == "un" else [("EUR-Lex, les traités", "https://eur-lex.europa.eu/collection/eu-law/treaties/treaties-founding.html"), CVCE]
+    ABOUT[_k]["sections"].insert(1, {"id": "traites", "t": ("Les traités fondateurs", "The founding treaties"),
+                                     "intro": FOUND_I.get(_k, ("Ce que chaque traité européen a changé pour cette institution, de 1951 à aujourd'hui.", "What each European treaty changed for this institution, from 1951 to today.")),
+                                     "treaties": _lst, "src": _src})
