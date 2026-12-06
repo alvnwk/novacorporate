@@ -233,7 +233,7 @@ def chamber(r, ch, idx):
     groups = [[g[0], r.t(g[1]), g[2], g[3]] + ([r.t(g[4])] if len(g) > 4 and g[4] else []) for g in ch["groups"]]
     data = json.dumps({"groups": groups, "rows": ch.get("rows", 8)}, ensure_ascii=False)
     total = sum(g[2] for g in ch["groups"])
-    maj = ui(r, "maj", n=ch.get("maj", total // 2 + 1))
+    maj = e(r.t(ch["maj_t"])) if ch.get("maj_t") else ui(r, "maj", n=ch.get("maj", total // 2 + 1))
     note = f" {e(r.t(ch['note']))}" if ch.get("note") else ""
     return f"""  <div class="card" style="padding:24px{';margin-top:16px' if idx else ''}">
     <h3>{e(r.t(ch['name']))} <span style="font-weight:400;color:var(--mute)">· {total} {ui(r, 'seats')} · {e(r.t(ch['meta']))}</span></h3>
@@ -281,6 +281,7 @@ def country_page(slug, d, lang):
         return e(r.t(SL[key])) if key in SL and d.get("own_titles") else ui(r, uik)
     nav = "".join(f'<a href="#{k}">{e(r.t(v))}</a>' for k, v in secs)
     extra_tools = ""
+    cmp_btn = f'<a class="btn" href="{r.url("compare")}">{ui(r, "compare")}</a>' if slug in C.CMP or slug == "france" else ""
     if d.get("interactive"):
         extra_tools = f'<a class="btn" href="#trouver">{r.t(("Trouver mes élus", "Find my representatives"))}</a><a class="btn" href="#grands-votes">{r.t(("Les grands votes", "Key votes"))}</a>'
     o.append(f"""<div class="band" id="top">
@@ -290,7 +291,7 @@ def country_page(slug, d, lang):
     <h1 class="t">{e(name)}</h1>
     <p class="lead">{e(r.t(d['lead']))}</p>
     <dl class="facts">{facts}</dl>
-    <div class="tools">{extra_tools}<a class="btn" href="{r.url('compare')}">{ui(r, 'compare')}</a><button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
+    <div class="tools">{extra_tools}{cmp_btn}<button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
     <p class="print-note">{ui(r, 'print_note', u=path, d=date)}</p>
   </div>
 </div>
@@ -373,7 +374,7 @@ def country_page(slug, d, lang):
     # Parties
     pa = d.get("parties")
     if pa:
-      pc = "".join(f'<div class="card party"><span class="pos">{e(r.t(x[2]))}</span><h3>{e(r.t(x[0]))} <span style="font-weight:400;color:var(--mute)">{e(x[1])}</span></h3><p>{e(r.t(x[3]))}</p></div>' for x in pa["list"])
+      pc = "".join(f'<div class="card party"><span class="pos">{e(r.t(x[2]))}</span><h3>{e(r.t(x[0]))} <span style="font-weight:400;color:var(--mute)">{e(r.t(x[1]))}</span></h3><p>{e(r.t(x[3]))}</p></div>' for x in pa["list"])
       o.append(f"""<section class="s" id="partis"><div class="wrap">
   <h2 class="t">{L('partis', 'parties')}</h2>
   <p class="intro">{e(r.t(pa['intro']))}</p>
@@ -486,7 +487,7 @@ def compare_page(lang):
     o = [head(r, title, desc, path, alt)]
     o.append(f'<p class="notice" role="note">{ui(r, "notice", d=r.t(C.DATE))}</p>\n\n')
     o.append(header(r, "", alt, r.t(("Comparer", "Compare"))))
-    keys = C.ORDER
+    keys = [k for k in C.ORDER if k in C.CMP]
     home = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
     th = "".join(f'<th data-k="{k}"><a href="{r.url(k)}">{e(r.t(C.CMP[k]["name"]))}</a></th>' for k in keys)
     chips = "".join(f'<button type="button" class="chip" data-k="{k}" data-q="{e(norm(C.CMP[k]["name"][0] + " " + C.CMP[k]["name"][1]))}" aria-pressed="{"true" if k in C.CMP_DEFAULT else "false"}">{e(r.t(C.CMP[k]["name"]))}</button>' for k in sorted(keys, key=lambda k: r.t(C.CMP[k]["name"]).replace("É", "E")))
