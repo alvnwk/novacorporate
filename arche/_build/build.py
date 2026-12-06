@@ -757,7 +757,12 @@ def calendar_page(lang):
     <div><button type="button" class="pill" data-f="t" data-v="all" aria-pressed="true">{r.t(('Toutes les échéances', 'All dates'))}</button><button type="button" class="pill" data-f="t" data-v="el" aria-pressed="false">{r.t(('Élections et référendums', 'Elections and referendums'))}</button></div>
     <div><button type="button" class="pill" data-f="g" data-v="all" aria-pressed="true">{r.t(('Toutes les régions', 'All regions'))}</button>{gbtn}</div>
   </div>
-  <p class="intro" aria-live="polite"><b id="cal-n">{len(items)}</b> {r.t(('échéances affichées. Les dates approximatives (« printemps », « au plus tard »…) sont reprises telles quelles et classées au mieux.', 'dates shown. Approximate dates ("spring", "by"…) are kept as written and placed as closely as possible.'))}</p>
+  <p class="cal-n" aria-live="polite"><b id="cal-n">{len(items)}</b> {r.t(('échéances affichées', 'dates shown'))}</p>
+  <ul class="clean cal-lg">
+    <li><i class="lg-hot" aria-hidden="true"></i>{r.t(('Liseré doré : échéance majeure, signalée comme telle dans la fiche du pays.', 'Gold edge: a major date, flagged as such in the country profile.'))}</li>
+    <li><i class="lg-el" aria-hidden="true">{r.t(('Élection', 'Election'))}</i>{r.t(('Élection ou référendum.', 'Election or referendum.'))}</li>
+    <li>{r.t(('Les dates approximatives (\u00ab\u00a0printemps\u00a0\u00bb, \u00ab\u00a0au plus tard\u00a0\u00bb…) sont reprises telles quelles et placées au mieux.', 'Approximate dates (“spring”, “by”…) are kept as written and placed as closely as possible.'))}</li>
+  </ul>
   {''.join(blocks)}
   <p class="empty cal-empty" hidden>{r.t(('Aucune échéance pour ce filtre.', 'No date for this filter.'))}</p>
   <p class="src">{r.t(("Sources : la section « Dates et actualité » de chaque fiche, où chaque date est sourcée. Mis à jour le ", "Sources: the “Dates and news” section of each profile, where every date is sourced. Updated on "))}{e(r.t(C.HOME_NEWS['updated']))}.</p>

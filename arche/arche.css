@@ -422,3 +422,8 @@ dialog.sugg::backdrop{background:rgba(16,30,53,.55)}
 .evc .tg{font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--navy2);background:var(--goldbg);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
 @media (max-width:900px){.evc a{grid-template-columns:1fr;gap:2px}}
 @media print{.filters,.wmap{display:none}.evc a{break-inside:avoid}}
+.cal-n{font-size:17px;margin:4px 0 8px}.cal-n b{font-weight:700}
+.cal-lg{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--soft);margin-bottom:6px}
+.cal-lg li{display:inline-flex;align-items:center;gap:8px}
+.cal-lg .lg-hot{width:4px;height:18px;border-radius:2px;background:var(--goldf)}
+.cal-lg .lg-el{font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--navy2);background:var(--goldbg);border-radius:999px;padding:2px 8px}
