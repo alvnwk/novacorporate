@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "18"
+V = "19"
 
 
 def norm(t):
@@ -728,7 +728,7 @@ def home_page(lang):
 <main>
 <section class="s" id="pays"><div class="wrap">
   <h2 class="t">{r.t(('Les pays', 'Countries'))}</h2>
-  <p class="intro">{r.t(C.HOME['countries_i'])}</p>
+  <p class="intro full">{r.t(C.HOME['countries_i'])}</p>
   {map_block(r)}
   <div class="seek"><label for="q" class="vh">{r.t(('Rechercher un pays ou une organisation', 'Search for a country or an organisation'))}</label><input type="search" id="q" autocomplete="off" placeholder="{r.t(('Rechercher un pays ou une organisation…', 'Search for a country or an organisation…'))}"></div>
   {''.join(groups)}

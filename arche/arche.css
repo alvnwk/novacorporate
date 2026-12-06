@@ -51,6 +51,7 @@ a{color:inherit}
 section.s{padding:64px 0 8px}
 .s h2{font-size:clamp(28px,3vw,40px);margin:0 0 8px}
 .s .intro{color:var(--soft);font-size:17px;max-width:68ch;margin:0 0 28px}
+.s .intro.full{max-width:none}
 .src{font-size:12.5px;color:var(--mute);margin:16px 0 0}
 .src a{color:var(--gold)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
