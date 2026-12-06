@@ -193,6 +193,10 @@
       if (before) q = q.lt('at', before);
       return must(await q);
     },
+    /* Archè: readers' suggested edits (saas-setup/arche.sql). Admins only. */
+    async listSuggestions() { const c = await sb(); return must(await c.from('arche_suggestions').select('*').order('created_at', { ascending: false }).limit(1000)); },
+    async setSuggestion(id, patch) { const c = await sb(); return must(await c.from('arche_suggestions').update(patch).eq('id', id).select().single()); },
+    async deleteSuggestion(id) { const c = await sb(); must(await c.from('arche_suggestions').delete().eq('id', id)); },
     async logOpen(project, kind, target) { try { const c = await sb(); await c.rpc('log_open', { p_project: project, p_kind: kind, p_target: String(target || '').slice(0, 300) }); } catch (e) { /* the log is optional */ } },
 
     /* Votes (saas-setup/votes.sql). Admins only, except ballot() and cast(). */
@@ -382,6 +386,26 @@
       const all = (demoState().logs || []).slice().sort((a, b) => b.at.localeCompare(a.at) || b.id - a.id);
       return clone(all.filter((l) => !before || l.at < before).slice(0, limit || 300));
     },
+    /* Archè suggestions — same rules as arche.sql */
+    async listSuggestions() {
+      demoAdmin(); const s = demoState();
+      if (!s.arche) {
+        const ago = (h) => new Date(Date.now() - h * 3600000).toISOString();
+        s.arche = [
+          { id: 2, created_at: ago(3), page: '/arche/fr/allemagne/', lang: 'fr', section: 'gouvernent', section_title: 'Qui gouverne', proposal: 'Exemple : le ministre des Finances a changé, la fiche donne encore l’ancien nom.', source: 'https://www.bundesregierung.de/', contact: 'lecteur@demo.local', status: 'new', note: null, updated_at: null, updated_by: null },
+          { id: 1, created_at: ago(30), page: '/arche/oecd/', lang: 'en', section: 'agenda', section_title: 'Dates and news', proposal: 'Example: the next ministerial meeting date has been announced.', source: '', contact: '', status: 'accepted', note: null, updated_at: ago(20), updated_by: s.session },
+        ];
+        demoSave();
+      }
+      return clone(s.arche.slice().sort((a, b) => b.created_at.localeCompare(a.created_at)));
+    },
+    async setSuggestion(id, patch) {
+      demoAdmin(); const s = demoState(); const r = (s.arche || []).find((x) => x.id === id);
+      if (!r) throw new Error('Not found');
+      ['status', 'note'].forEach((k) => { if (k in patch) r[k] = patch[k]; });
+      r.updated_at = new Date().toISOString(); r.updated_by = s.session; demoSave(); return clone(r);
+    },
+    async deleteSuggestion(id) { demoAdmin(); const s = demoState(); s.arche = (s.arche || []).filter((x) => x.id !== id); demoSave(); },
     async logOpen(project, kind, target) { if (demoCan(project)) { demoLog('open_file', project, kind, target); demoSave(); } },
 
     /* Votes — same rules as votes.sql */
@@ -891,7 +915,7 @@
           <div class="menu" hidden>
             <div class="menu-head"><b>${esc(me.full_name || '—')}</b><span>${esc(me.email)}</span></div>
             <a href="/saas/">${icon('home')}Home</a>
-            ${me.is_admin ? `<a href="/saas/admin/">${icon('shield')}Manage access</a><a href="/saas/logs/">${icon('list')}Activity log</a>` : ''}
+            ${me.is_admin ? `<a href="/saas/admin/">${icon('shield')}Manage access</a><a href="/saas/logs/">${icon('list')}Activity log</a><a href="/saas/arche/">${icon('edit')}Archè suggestions</a>` : ''}
             <button type="button" data-action="password">${icon('key')}Change my password</button>
             <hr>
             <button type="button" data-action="logout">${icon('logout')}Sign out</button>

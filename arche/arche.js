@@ -163,5 +163,94 @@
   /* Hémicycles déclarés dans la page : <div data-hemi='{"groups":[...],"rows":8}'> */
   document.querySelectorAll("[data-hemi]").forEach(el => { try { hemi(el, JSON.parse(el.dataset.hemi)); } catch (err) { } });
 
+  /* « Proposer une modification » : un bouton en fin de section, un petit formulaire.
+     Les propositions arrivent dans l'espace privé Nova (/saas/arche/) via la fonction
+     arche_suggest de Supabase (saas-setup/arche.sql) ; rien n'est publié sans relecture.
+     Si l'envoi échoue, le lecteur peut envoyer la même proposition par e-mail. */
+  const SB_URL = "https://xshaiasakylgyzqqhqmk.supabase.co", SB_KEY = "sb_publishable_OuxUyaXxQEuNl9UyX8o_iA_Dil0eEQe", MAIL = "contact@novacorporate.eu";
+  const ST = EN ? {
+    btn: "Suggest an edit", title: "Suggest an edit", sec: "Section", what: "What is wrong or missing, and what do you suggest?",
+    whatPh: "E.g. The minister of finance changed on 12 November: it is now…", src: "Source", srcS: "(a link to an official site or an article, recommended)",
+    mail: "Your email", mailS: "(optional, only to reply to you, never published)", note: "Every suggestion is read and checked before anything is published. Archè stays neutral: only sourced facts are kept.",
+    cancel: "Cancel", send: "Send", sending: "Sending…", short: "Please describe the change in a few words (at least 10 characters).",
+    fail: "Sending did not work. You can send the same suggestion by email:", failL: "open an email", flood: "Too many suggestions right now. Please try again later or write to us:",
+    ok: "Thank you!", okP: "Your suggestion has been sent. It will be checked before anything is published.", close: "Close", sub: "Archè: suggested edit"
+  } : {
+    btn: "Proposer une modification", title: "Proposer une modification", sec: "Section", what: "Qu'est-ce qui est inexact ou manquant, et que proposez-vous ?",
+    whatPh: "Ex. : Le ministre des Finances a changé le 12 novembre : c'est désormais…", src: "Source", srcS: "(un lien vers un site officiel ou un article, conseillé)",
+    mail: "Votre e-mail", mailS: "(facultatif, seulement pour vous répondre, jamais publié)", note: "Chaque proposition est lue et vérifiée avant toute publication. Archè reste neutre : seuls les faits sourcés sont retenus.",
+    cancel: "Annuler", send: "Envoyer", sending: "Envoi…", short: "Décrivez la modification en quelques mots (10 caractères au moins).",
+    fail: "L'envoi n'a pas fonctionné. Vous pouvez envoyer la même proposition par e-mail :", failL: "ouvrir un e-mail", flood: "Trop de propositions en ce moment. Réessayez plus tard ou écrivez-nous :",
+    ok: "Merci !", okP: "Votre proposition a bien été envoyée. Elle sera vérifiée avant toute publication.", close: "Fermer", sub: "Archè : proposition de modification"
+  };
+  const PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+
+  function suggestButtons() {
+    if (!document.getElementById("sources")) return;            // fiches pays et organisations seulement
+    document.querySelectorAll("section.s[id]").forEach(sec => {
+      const w = sec.querySelector(".wrap"), h = sec.querySelector("h2");
+      if (!w || !h) return;
+      const row = document.createElement("div");
+      row.className = "sugg-row";
+      row.innerHTML = `<button type="button" class="sugg-btn" data-sugg="${esc(sec.id)}">${PEN}${ST.btn}</button>`;
+      const srcs = [...w.children].filter(x => x.matches(".src"));
+      const last = srcs[srcs.length - 1];
+      if (last) { last.after(row); row.prepend(last); }      // sources à gauche, bouton à droite
+      else w.appendChild(row);
+    });
+  }
+
+  let dlg = null;
+  function openSuggest(secId) {
+    const sec = document.getElementById(secId);
+    const secTitle = ((sec && sec.querySelector("h2")) || {}).textContent || secId;
+    const page = (document.querySelector("h1") || {}).textContent || document.title;
+    if (!dlg) { dlg = document.createElement("dialog"); dlg.className = "sugg"; document.body.appendChild(dlg); dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); }); }
+    dlg.innerHTML = `<form method="dialog" novalidate>
+      <h2>${ST.title}</h2>
+      <p class="where">${esc(page.trim())} · ${ST.sec} ${EN ? "“" : "« "}${esc(secTitle.trim())}${EN ? "”" : " »"}</p>
+      <label for="sg-what">${ST.what}</label>
+      <textarea id="sg-what" name="what" maxlength="4000" required placeholder="${esc(ST.whatPh)}"></textarea>
+      <label for="sg-src">${ST.src} <small>${ST.srcS}</small></label>
+      <input id="sg-src" name="src" type="url" inputmode="url" maxlength="500" placeholder="https://">
+      <label for="sg-mail">${ST.mail} <small>${ST.mailS}</small></label>
+      <input id="sg-mail" name="mail" type="email" autocomplete="email" maxlength="200">
+      <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="note">${ST.note}</p>
+      <p class="err" role="alert" hidden></p>
+      <div class="acts"><button type="button" class="btn ghost" data-x>${ST.cancel}</button><button type="submit" class="btn">${ST.send}</button></div>
+    </form>`;
+    const f = dlg.querySelector("form"), err = f.querySelector(".err"), go = f.querySelector('[type="submit"]');
+    f.querySelector("[data-x]").onclick = () => dlg.close();
+    f.onsubmit = async ev => {
+      ev.preventDefault();
+      const what = f.what.value.trim(), src = f.src.value.trim(), mail = f.mail.value.trim();
+      if (what.length < 10) { err.textContent = ST.short; err.hidden = false; f.what.focus(); return; }
+      if (f.website.value) { done(); return; }                  // robot : on ne dit rien
+      const body = { p_page: location.pathname, p_lang: EN ? "en" : "fr", p_section: secId, p_section_title: secTitle.trim().slice(0, 200), p_proposal: what, p_source: src, p_contact: mail };
+      const mailto = "mailto:" + MAIL + "?subject=" + encodeURIComponent(ST.sub + " · " + page.trim() + " · " + secTitle.trim()) +
+        "&body=" + encodeURIComponent(location.origin + location.pathname + "#" + secId + "\n\n" + what + (src ? "\n\n" + ST.src + " : " + src : ""));
+      go.disabled = true; go.textContent = ST.sending; err.hidden = true;
+      try {
+        const r = await fetch(SB_URL + "/rest/v1/rpc/arche_suggest", { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + SB_KEY }, body: JSON.stringify(body) });
+        if (r.ok) { done(); return; }
+        const t = await r.text();
+        err.innerHTML = (/too_many/.test(t) ? ST.flood : ST.fail) + ` <a href="${esc(mailto)}">${ST.failL}</a>.`;
+      } catch (e) {
+        err.innerHTML = ST.fail + ` <a href="${esc(mailto)}">${ST.failL}</a>.`;
+      }
+      err.hidden = false; go.disabled = false; go.textContent = ST.send;
+    };
+    function done() {
+      dlg.innerHTML = `<div class="done" role="status"><h2>${ST.ok}</h2><p>${ST.okP}</p><div class="acts"><button type="button" class="btn" data-x>${ST.close}</button></div></div>`;
+      dlg.querySelector("[data-x]").onclick = () => dlg.close();
+      dlg.querySelector("[data-x]").focus();
+    }
+    dlg.showModal();
+    f.what.focus();
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-sugg]"); if (b) { e.preventDefault(); openSuggest(b.dataset.sugg); } });
+  suggestButtons();
+
   window.Arche = { hemi, esc, EN, T };
 })();

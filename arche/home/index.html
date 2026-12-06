@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://novacorporate.eu/img/og/arche-og-en.jpg">
 <meta property="og:url" content="https://novacorporate.eu/arche/home/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/arche/arche.css?v=12">
+<link rel="stylesheet" href="/arche/arche.css?v=13">
 </head>
 <body>
 <p class="notice" role="note"><b>Politics moves fast.</b> Each profile states when it was last checked and its sources. In doubt? Check the source before relying on it.</p>
@@ -68,7 +68,7 @@
   </div>
   <div class="ft-bottom"><span>© 2026 Nova Corporate</span><a href="/">Back to Nova</a><a href="#top">Back to top</a></div>
 </footer>
-<script src="/arche/arche.js?v=12"></script>
+<script src="/arche/arche.js?v=13"></script>
 <script>(function(){var N=4,q=document.getElementById('q'),gs=[].slice.call(document.querySelectorAll('.grp')),em=document.querySelector('.empty');function nz(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}function lab(g){var n=g.querySelectorAll('.country').length-N,b=g.querySelector('.more');b.textContent=g.classList.contains('open')?b.dataset.less:b.dataset.more.replace('%n',n)}gs.forEach(function(g){var b=g.querySelector('.more');b.addEventListener('click',function(){g.classList.toggle('open');lab(g);u()});lab(g)});function u(){var v=nz(q.value.trim()),any=0;gs.forEach(function(g){var t=[].slice.call(g.querySelectorAll('.country')),c=0;t.forEach(function(x,i){var m=v?x.dataset.q.indexOf(v)>-1:(g.classList.contains('open')||i<N);x.hidden=!m;if(m)c++});g.hidden=!!v&&!c;g.querySelector('.more').hidden=!!v||t.length<=N;any+=c});em.hidden=any>0}q.addEventListener('input',u);q.addEventListener('keydown',function(ev){if(ev.key==='Enter'){var s=[].filter.call(document.querySelectorAll('.grp .country'),function(x){return !x.hidden});if(s.length===1)location.href=s[0].href}});u()})()</script>
 </body>
 </html>

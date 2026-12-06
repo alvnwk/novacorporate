@@ -333,3 +333,37 @@ h3.sub{font-size:22px;letter-spacing:-.025em;margin:40px 0 14px}
 .country[hidden],.grp[hidden],.chip[hidden]{display:none}
 .more{margin-top:12px;font:inherit;font-size:14px;font-weight:600;color:var(--gold);background:none;border:1px solid var(--goldf);border-radius:999px;padding:8px 16px;cursor:pointer}
 .empty{color:var(--mute);margin-top:12px}
+
+/* Espacements harmonisés : 16 px entre deux blocs d'une même section, 28 px sous un titre */
+.parties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.party{display:flex;flex-direction:column}
+.party .pos{margin-bottom:6px}
+.s .wrap>.card+.card,.s .wrap>.card+.grid2,.s .wrap>.card+.grid3,.s .wrap>.grid2+.grid2,.s .wrap>.grid3+.grid3,.s .wrap>.grid2+.grid3,.s .wrap>.grid3+.grid2{margin-top:16px}
+.s .t+.tl,.s .t+.lex{margin-top:20px}
+@media(max-width:900px){.parties{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.parties{grid-template-columns:minmax(0,1fr)}}
+
+/* Proposer une modification */
+.sugg-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:16px}
+.sugg-row .src{margin:0;flex:1 1 320px}
+.sugg-btn{margin-left:auto}
+.sugg-btn{font:inherit;font-size:13px;font-weight:500;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:border-color .2s,color .2s}
+.sugg-btn:hover{border-color:var(--goldf);color:var(--gold)}
+.sugg-btn svg{width:14px;height:14px}
+dialog.sugg{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 24px 80px rgba(16,30,53,.35)}
+dialog.sugg::backdrop{background:rgba(16,30,53,.55)}
+.sugg form,.sugg .done{padding:24px 24px 20px}
+.sugg h2{font-size:22px;letter-spacing:-.025em;margin:0 0 4px}
+.sugg .where{font-size:13.5px;color:var(--mute);margin:0 0 18px}
+.sugg label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.sugg label small{font-weight:400;color:var(--mute)}
+.sugg textarea,.sugg input{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);color:var(--ink)}
+.sugg textarea{min-height:130px;resize:vertical}
+.sugg textarea:focus,.sugg input:focus{outline:2px solid var(--goldf);outline-offset:0;border-color:transparent}
+.sugg .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sugg .note{font-size:13px;color:var(--mute);margin:14px 0 0}
+.sugg .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.sugg .err{font-size:14px;color:#a8322b;margin:12px 0 0}
+.sugg .err a{color:var(--gold)}
+.sugg .done p{color:var(--soft);margin:0 0 6px}
+@media print{.sugg-row{display:none!important}}

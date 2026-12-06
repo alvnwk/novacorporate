@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "12"
+V = "13"
 
 
 def norm(t):
@@ -79,8 +79,8 @@ UI = {
     "issues": ("Les enjeux et tensions", "Issues and tensions"),
     "history": ("Repères historiques", "Historical landmarks"),
     "sources": ("Sources", "Sources"),
-    "sources_i": ("Toutes consultées le {d}. Une erreur ou un changement ? Écrivez à contact@novacorporate.eu.",
-                  "All checked on {d}. Spotted an error or a change? Write to contact@novacorporate.eu."),
+    "sources_i": ("Toutes consultées le {d}. Une erreur ou un changement ? Utilisez le bouton « Proposer une modification » en bas de chaque section, ou écrivez à contact@novacorporate.eu.",
+                  "All checked on {d}. Spotted an error or a change? Use the “Suggest an edit” button at the end of each section, or write to contact@novacorporate.eu."),
     "photos": ("Photos : Wikimedia Commons, sous licences libres (crédits sous chaque photo).", "Photos: Wikimedia Commons, under free licences (credits under each photo)."),
     "photo": ("Photo", "Photo"),
     "print": ("Imprimer ou enregistrer en PDF", "Print or save as PDF"),
