@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "17"
+V = "18"
 
 
 def norm(t):
@@ -297,19 +297,6 @@ def related(r, slug):
             f'<div class="cmp4">{"".join(out)}</div></div>')
 
 
-def page_switch(r, slug, cur):
-    """Deux pages par institution : la fiche (aujourd'hui) et « about » (histoire et rôle réel)."""
-    if slug not in C.ABOUT:
-        return ""
-    items = [("fiche", r.url(slug), ("La fiche", "The profile"), ("Aujourd'hui : fonctionnement, membres, élections, actualité", "Today: how it works, members, elections, news")),
-             ("about", about_url(r, slug), ("À propos", "About"), ("Hier et en vrai : naissance, traités, rôle réel, débats", "Past and practice: origins, treaties, real role, debates"))]
-    out = []
-    for k, u, h, p in items:
-        inner = f'<b>{r.t(h)}</b><span>{r.t(p)}</span>'
-        out.append(f'<span class="pg-i on" aria-current="page">{inner}</span>' if k == cur else f'<a class="pg-i" href="{u}">{inner}</a>')
-    return f'<nav class="pg" aria-label="{r.t(("Pages de cette institution", "Pages for this institution"))}">{"".join(out)}</nav>'
-
-
 def table_html(r, t):
     if not t:
         return ""
@@ -342,7 +329,6 @@ def about_page(slug, lang):
     <div class="flag" aria-hidden="true">{flag}</div>
     <h1 class="t">{e(name)}</h1>
     <p class="lead">{e(r.t(a['lead']))}</p>
-    {page_switch(r, slug, "about")}
     <dl class="facts">{facts}</dl>
     <div class="tools"><a class="btn w" href="{r.url(slug)}">{r.t(('La fiche : fonctionnement et membres', 'The profile: how it works and who sits'))}</a><button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
     <p class="print-note">{ui(r, 'print_note', u=path, d=date)}</p>
@@ -424,7 +410,6 @@ def country_page(slug, d, lang):
     <div class="flag" aria-hidden="true">{flag}</div>
     <h1 class="t">{e(name)}</h1>
     <p class="lead">{e(r.t(d['lead']))}</p>
-    {page_switch(r, slug, "fiche")}
     <dl class="facts">{facts}</dl>
     <div class="tools">{extra_tools}{cmp_btn}{about_btn}<button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
     <p class="print-note">{ui(r, 'print_note', u=path, d=date)}</p>
