@@ -14,7 +14,23 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "11"
+V = "12"
+
+
+def norm(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", t)
+    return "".join(c for c in t if unicodedata.category(c) != "Mn").lower()
+
+
+HOME_JS = ("(function(){var N=4,q=document.getElementById('q'),gs=[].slice.call(document.querySelectorAll('.grp')),em=document.querySelector('.empty');"
+           "function nz(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()}"
+           "function lab(g){var n=g.querySelectorAll('.country').length-N,b=g.querySelector('.more');b.textContent=g.classList.contains('open')?b.dataset.less:b.dataset.more.replace('%n',n)}"
+           "gs.forEach(function(g){var b=g.querySelector('.more');b.addEventListener('click',function(){g.classList.toggle('open');lab(g);u()});lab(g)});"
+           "function u(){var v=nz(q.value.trim()),any=0;gs.forEach(function(g){var t=[].slice.call(g.querySelectorAll('.country')),c=0;"
+           "t.forEach(function(x,i){var m=v?x.dataset.q.indexOf(v)>-1:(g.classList.contains('open')||i<N);x.hidden=!m;if(m)c++});"
+           "g.hidden=!!v&&!c;g.querySelector('.more').hidden=!!v||t.length<=N;any+=c});em.hidden=any>0}"
+           "q.addEventListener('input',u);q.addEventListener('keydown',function(ev){if(ev.key==='Enter'){var s=[].filter.call(document.querySelectorAll('.grp .country'),function(x){return !x.hidden});if(s.length===1)location.href=s[0].href}});u()})()")
 PHOTOS = json.loads((HERE / "photos.json").read_text(encoding="utf-8"))
 
 
@@ -473,7 +489,7 @@ def compare_page(lang):
     keys = C.ORDER
     home = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
     th = "".join(f'<th data-k="{k}"><a href="{r.url(k)}">{e(r.t(C.CMP[k]["name"]))}</a></th>' for k in keys)
-    chips = "".join(f'<button type="button" class="chip" data-k="{k}" aria-pressed="{"true" if k in C.CMP_DEFAULT else "false"}">{e(r.t(C.CMP[k]["name"]))}</button>' for k in sorted(keys, key=lambda k: r.t(C.CMP[k]["name"]).replace("É", "E")))
+    chips = "".join(f'<button type="button" class="chip" data-k="{k}" data-q="{e(norm(C.CMP[k]["name"][0] + " " + C.CMP[k]["name"][1]))}" aria-pressed="{"true" if k in C.CMP_DEFAULT else "false"}">{e(r.t(C.CMP[k]["name"]))}</button>' for k in sorted(keys, key=lambda k: r.t(C.CMP[k]["name"]).replace("É", "E")))
     rows = ""
     for rk, rl in C.CMP_ROWS:
         cells = ""
@@ -502,6 +518,7 @@ def compare_page(lang):
 <section class="s"><div class="wrap">
   <h2 class="t">{r.t(('Côte à côte', 'Side by side'))}</h2>
   <p class="intro">{r.t(("Choisissez les pays à afficher. Faites défiler le tableau horizontalement sur téléphone.", "Pick the countries to show. Scroll the table sideways on a phone."))}</p>
+  <div class="seek"><label for="cq" class="vh">{r.t(("Filtrer la liste des pays", "Filter the list of countries"))}</label><input type="search" id="cq" autocomplete="off" placeholder="{r.t(("Filtrer les pays…", "Filter countries…"))}"></div>
   <div class="chips" role="group" aria-label="{r.t(("Pays affichés", "Countries shown"))}">{chips}</div>
   <div class="tblw"><table class="cmp"><thead><tr><th></th>{th}</tr></thead><tbody>{rows}</tbody></table></div>
 </div></section>
@@ -514,7 +531,7 @@ def compare_page(lang):
 </main>
 """)
     o.append(footer(r))
-    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n<script>(function(){{var b=[].slice.call(document.querySelectorAll(".chip"));function u(){{var on={{}};b.forEach(function(x){{on[x.dataset.k]=x.getAttribute("aria-pressed")==="true"}});[].forEach.call(document.querySelectorAll(".cmp [data-k]"),function(c){{c.hidden=!on[c.dataset.k]}})}}b.forEach(function(x){{x.addEventListener("click",function(){{x.setAttribute("aria-pressed",x.getAttribute("aria-pressed")==="true"?"false":"true");u()}})}});u()}})()</script>\n</body>\n</html>\n')
+    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n<script>(function(){{var b=[].slice.call(document.querySelectorAll(".chip"));function u(){{var on={{}};b.forEach(function(x){{on[x.dataset.k]=x.getAttribute("aria-pressed")==="true"}});[].forEach.call(document.querySelectorAll(".cmp [data-k]"),function(c){{c.hidden=!on[c.dataset.k]}})}}b.forEach(function(x){{x.addEventListener("click",function(){{x.setAttribute("aria-pressed",x.getAttribute("aria-pressed")==="true"?"false":"true");u()}})}});var cq=document.getElementById("cq");function f(){{var v=cq.value.trim().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();b.forEach(function(x){{x.hidden=!!v&&x.dataset.q.indexOf(v)<0&&x.getAttribute("aria-pressed")!=="true"}})}}cq.addEventListener("input",f);u()}})()</script>\n</body>\n</html>\n')
     return path, "".join(o)
 
 
@@ -530,14 +547,21 @@ def home_page(lang):
     o.append(header(r, "", alt, ""))
     def dname(k):
         return r.t(C.CMP[k]["name"]) if k in C.CMP else r.t(C.COUNTRIES[k]["name"])
+    def bothnames(k):
+        n = C.CMP[k]["name"] if k in C.CMP else C.COUNTRIES[k]["name"]
+        extra = C.SEARCH_ALIASES.get(k, "")
+        return norm(" ".join([n[0], n[1], extra]))
     def tile(k):
-        return f'<a class="country on" href="{r.url(k)}"><b>{e(dname(k))}</b><span>{r.t(("Lire la fiche", "Read the profile"))}</span></a>'
+        return f'<a class="country on" href="{r.url(k)}" data-q="{e(bothnames(k))}"><b>{e(dname(k))}</b><span>{r.t(("Lire la fiche", "Read the profile"))}</span></a>'
     groups = []
     for gname, keys in C.GROUPS:
         ks = sorted(keys, key=lambda k: dname(k).replace("É", "E").replace("Î", "I"))
-        if gname[0] == "Organisations internationales" and "un" in ks:
-            ks.remove("un"); ks.insert(0, "un")
-        groups.append(f'<h3 class="sub">{e(r.t(gname))} <span style="font-weight:400;color:var(--mute)">· {len(ks)}</span></h3><div class="countries">{"".join(tile(k) for k in ks)}</div>')
+        lead = [k for k in C.GROUP_LEAD.get(gname[1], []) if k in ks]
+        ks = lead + [k for k in ks if k not in lead]
+        more = r.t(("Voir les %n autres", "Show the %n others"))
+        less = r.t(("Réduire la liste", "Show fewer"))
+        groups.append(f'<div class="grp"><h3 class="sub">{e(r.t(gname))} <span style="font-weight:400;color:var(--mute)">· {len(ks)}</span></h3><div class="countries">{"".join(tile(k) for k in ks)}</div>'
+                      f'<button type="button" class="more" hidden data-more="{e(more)}" data-less="{e(less)}"></button></div>')
     facts = "".join(f"<div><dt>{e(r.t(k))}</dt><dd>{e(r.t(v))}<small>{e(r.t(s))}</small></dd></div>" for k, v, s in C.HOME["facts"])
     feats = cards(r, C.HOME["features"])
     o.append(f"""<div class="band" id="top">
@@ -554,7 +578,9 @@ def home_page(lang):
 <section class="s" id="pays"><div class="wrap">
   <h2 class="t">{r.t(('Les pays', 'Countries'))}</h2>
   <p class="intro">{r.t(C.HOME['countries_i'])}</p>
+  <div class="seek"><label for="q" class="vh">{r.t(('Rechercher un pays ou une organisation', 'Search for a country or an organisation'))}</label><input type="search" id="q" autocomplete="off" placeholder="{r.t(('Rechercher un pays ou une organisation…', 'Search for a country or an organisation…'))}"></div>
   {''.join(groups)}
+  <p class="empty" hidden>{r.t(('Aucune fiche ne correspond. Essayez un autre nom, en français ou en anglais.', 'No profile matches. Try another name, in English or French.'))}</p>
 </div></section>
 
 <section class="s"><div class="wrap">
@@ -570,7 +596,7 @@ def home_page(lang):
 
 """)
     o.append(footer(r))
-    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n</body>\n</html>\n')
+    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n<script>{HOME_JS}</script>\n</body>\n</html>\n')
     return path, "".join(o)
 
 

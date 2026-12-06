@@ -106,6 +106,9 @@ GROUPS = [
     (("Moyen-Orient", "Middle East"), ["israel"]),
     (("Organisations internationales", "International organisations"), ["eu"]),
 ]
+GROUP_LEAD = {"Europe": ["france", "germany", "uk", "italy"], "International organisations": ["un", "eu"]}
+SEARCH_ALIASES = {"uk": "Grande-Bretagne Angleterre Britain England", "usa": "USA Amerique America", "eu": "UE EU Bruxelles Brussels", "czechia": "Republique tcheque Czech Republic",
+                  "netherlands": "Hollande Holland", "north-macedonia": "Macedonia Macedoine", "bosnia": "Bosnie Bosnia", "belarus": "Bielorussie Belarus Bielorussia", "un": "ONU UN United Nations Nations unies"}
 CMP_DEFAULT = ["france", "germany", "uk", "spain", "italy", "eu"]
 
 CMP_ROWS = [
