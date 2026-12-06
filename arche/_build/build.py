@@ -305,7 +305,7 @@ def country_page(slug, d, lang):
     # Agenda
     a = d["agenda"]
     nxt = "".join(f'<li{" class=\"hot\"" if x.get("hot") else ""}><b>{e(r.t(x["d"]))}</b><span><strong>{e(r.t(x["h"]))}</strong>{e(r.t(x["p"]))}</span></li>' for x in a["next"])
-    news = "".join(f'<div class="card"><time>{e(r.t(x["d"]))}</time><h3>{e(r.t(x["h"]))}</h3><p>{e(r.t(x["p"]))}</p></div>' for x in a["news"])
+    news = "".join(f'<div class="card"><time>{e(r.t(x["d"]))}</time><h3>{e(r.t(x["h"]))}</h3><p>{e(r.t(x["p"]))}</p></div>' for x in by_recent(a["news"]))
     o.append(f"""<section class="s" id="agenda"><div class="wrap">
   <h2 class="t">{L('agenda', 'agenda')}</h2>
   <p class="intro">{ui(r, 'agenda_i')}</p>
@@ -552,7 +552,11 @@ def news_block(r):
         return (f'<li><a href="{r.url(key)}#agenda"><span class="nd">{e(r.t(it["d"]))}</span>'
                 f'<span class="nc">{e(r.t(d["name"]))}</span><b>{e(r.t(it["h"]))}</b>'
                 f'{f"<small>{e(first)}</small>" if first else ""}</a></li>')
-    rec = "".join(item(k, t, "recent") for k, t in N["recent"])
+    def recent_key(kt):
+        d = C.COUNTRIES[kt[0]]["agenda"]["news"]
+        it = next((x for x in d if x["h"][1] == kt[1]), None)
+        return news_key(it["d"]) if it else (0, 0, 0)
+    rec = "".join(item(k, t, "recent") for k, t in sorted(N["recent"], key=recent_key, reverse=True))
     nxt = "".join(item(k, t, "next") for k, t in N["next"])
     return f"""<section class="s" id="actualites"><div class="wrap">
   <h2 class="t">{r.t(('Actualités récentes et à venir', 'Recent and upcoming news'))}</h2>
@@ -685,6 +689,18 @@ def _france_items(lang):
         un = lambda s: html.unescape(_re.sub(r"<[^>]+>", "", s))
         out.append({"d": (un(d), un(d)), "h": (un(h), un(h)), "p": (un(p), un(p)), "hot": bool(hot)})
     return out
+
+
+def news_key(d):
+    """Clé de tri d'une actualité passée : pour une période, c'est le dernier jour qui compte."""
+    s = d[1] if isinstance(d, tuple) else d
+    s = _re.sub(r"(\d{1,2})(?:st|nd|rd|th|er)?\s*(?:-|–|to|and|à|au|et)\s*(\d{1,2})", r"\2", s)
+    s = _re.sub(r"\b([A-Za-zéû]+)\s*(?:-|–|to|and|et|à)\s*([A-Za-zéû]+)(\s+\d{4})", r"\2\3", s)
+    return date_key(s) or (0, 0, 0)
+
+
+def by_recent(items):
+    return sorted(items, key=lambda x: news_key(x["d"]), reverse=True)
 
 
 def calendar_items(r):
