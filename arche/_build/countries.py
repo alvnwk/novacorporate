@@ -148,6 +148,7 @@ SLUGS = {
     "algeria": ("algerie", "algeria"),
     "morocco": ("maroc", "morocco"),
     "compare": ("comparer", "compare"),
+    "calendar": ("calendrier", "calendar"),
 }
 
 COUNTRIES = {"germany": DE, "uk": UK, "spain": ES, "italy": IT, "eu": EU, "usa": US, "israel": IL, "russia": RU, "netherlands": NL, "belgium": BE, "poland": PL, "portugal": PT, "sweden": SE, "austria": AT, "greece": GR, "denmark": DK, "finland": FI, "ireland": IE, "czechia": CZ, "hungary": HU, "romania": RO, "switzerland": CH, "norway": NO, "bulgaria": BG, "croatia": HR, "cyprus": CY, "estonia": EE, "latvia": LV, "lithuania": LT, "luxembourg": LU, "malta": MT, "slovakia": SK, "slovenia": SI, "iceland": IS, "ukraine": UA, "moldova": MD, "belarus": BY, "serbia": RS, "bosnia": BA, "montenegro": ME, "north-macedonia": MK, "albania": AL, "kosovo": XK, "andorra": AD, "monaco": MC, "san-marino": SM, "liechtenstein": LI, "vatican": VA, "turkey": TR, "georgia": GE, "armenia": AM, "azerbaijan": AZ, "un": UN, "nato": NATO, "coe": COE, "osce": OSCE, "icc": ICC, "g7": G7, "g20": G20, "imf": IMF, "wb": WB, "wto": WTO, "oecd": OECD, "china": CN, "japan": JP, "canada": CA, "mexico": MX, "algeria": DZ, "morocco": MA}

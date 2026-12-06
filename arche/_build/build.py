@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "13"
+V = "14"
 
 
 def norm(t):
@@ -160,7 +160,7 @@ def footer(r, extra_links=""):
     return f"""<footer class="ft">
   <div class="ft-top">
     <div class="ft-brand">{LOGO}<p>{ui(r, 'ft')}</p></div>
-    <div class="ft-col"><p class="eyebrow">Archè</p><a href="{home}">{ui(r, 'all')}</a><a href="{cmp}">{r.t(('Comparer', 'Compare'))}</a>{extra_links}<a href="{arche_nova}">{r.t(('Le projet', 'About the project'))}</a></div>
+    <div class="ft-col"><p class="eyebrow">Archè</p><a href="{home}">{ui(r, 'all')}</a><a href="{cmp}">{r.t(('Comparer', 'Compare'))}</a><a href="{r.url('calendar')}">{r.t(('Calendrier des élections', 'Election calendar'))}</a>{extra_links}<a href="{arche_nova}">{r.t(('Le projet', 'About the project'))}</a></div>
     <div class="ft-col"><p class="eyebrow">Nova</p><a href="{nova}">{ui(r, 'home')}</a><a href="{ventures}">{ui(r, 'projects')}</a><a href="{'/fr/escld.html' if r.lang == 'fr' else '/escld.html'}">ESCLD</a></div>
     <div class="ft-col"><p class="eyebrow">Contact</p><a href="mailto:contact@novacorporate.eu">contact@novacorporate.eu</a></div>
   </div>
@@ -599,7 +599,7 @@ def home_page(lang):
     <h1 class="t">{r.t(('Comprendre qui gouverne, et comment.', 'Understand who governs, and how.'))}</h1>
     <p class="lead">{r.t(C.HOME['lead'])}</p>
     <dl class="facts">{facts}</dl>
-    <div class="tools"><a class="btn" href="#pays">{r.t(('Choisir un pays', 'Choose a country'))}</a><a class="btn" href="{r.url('compare')}">{r.t(('Comparer les pays', 'Compare countries'))}</a><a class="btn" href="{r.url('france')}#trouver">{r.t(('Trouver mes élus (France)', 'Find my representatives (France)'))}</a></div>
+    <div class="tools"><a class="btn" href="#pays">{r.t(('Choisir un pays', 'Choose a country'))}</a><a class="btn" href="{r.url('compare')}">{r.t(('Comparer les pays', 'Compare countries'))}</a><a class="btn" href="{r.url('calendar')}">{r.t(('Calendrier des élections', 'Election calendar'))}</a><a class="btn" href="{r.url('france')}#trouver">{r.t(('Trouver mes élus (France)', 'Find my representatives (France)'))}</a></div>
   </div>
 </div>
 
@@ -607,6 +607,7 @@ def home_page(lang):
 <section class="s" id="pays"><div class="wrap">
   <h2 class="t">{r.t(('Les pays', 'Countries'))}</h2>
   <p class="intro">{r.t(C.HOME['countries_i'])}</p>
+  {map_block(r)}
   <div class="seek"><label for="q" class="vh">{r.t(('Rechercher un pays ou une organisation', 'Search for a country or an organisation'))}</label><input type="search" id="q" autocomplete="off" placeholder="{r.t(('Rechercher un pays ou une organisation…', 'Search for a country or an organisation…'))}"></div>
   {''.join(groups)}
   <p class="empty" hidden>{r.t(('Aucune fiche ne correspond. Essayez un autre nom, en français ou en anglais.', 'No profile matches. Try another name, in English or French.'))}</p>
@@ -627,8 +628,213 @@ def home_page(lang):
 
 """)
     o.append(footer(r))
-    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n<script>{HOME_JS}</script>\n</body>\n</html>\n')
+    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n<script>{HOME_JS}</script>\n<script>{MAP_JS}</script>\n</body>\n</html>\n')
     return path, "".join(o)
+
+
+# ---------------------------------------------------------------------------
+# Calendrier des élections et des grandes échéances (/arche/calendar/, /arche/fr/calendrier/)
+# Il reprend les « Prochaines échéances » de chaque fiche : rien n'est saisi deux fois.
+# ---------------------------------------------------------------------------
+import re as _re
+
+TODAY = (2026, 12, 6)
+_MONTHS = {m: i + 1 for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"])}
+_MONTHS.update({m: i + 1 for i, m in enumerate(["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"])})
+_SEASON = {"early": (2, 0), "début": (2, 0), "spring": (4, 0), "printemps": (4, 0), "mid": (6, 30), "summer": (7, 0), "été": (7, 0), "second half": (9, 0),
+           "second semestre": (9, 0), "autumn": (10, 0), "automne": (10, 0), "late": (11, 0), "fin": (11, 0)}
+_ELEC = _re.compile(r"election|élection|referendum|référendum|primar|run-off|round|tour\b|caucus|présidentielle|législatives|européennes|sénatoriales|régionales|municipales|départementales|\bpolls\b|scrutin|vote populaire|votation|popular vote", _re.I)
+
+
+def date_key(s):
+    """Clé de tri (année, mois, jour) d'une date écrite en toutes lettres ; None si elle n'est pas datée."""
+    t = s.lower().strip()
+    if _re.match(r"^(until|every|ongoing|not set|then|to come|chaque|tous les|en cours|non fixée|ensuite|à venir|jusqu)", t):
+        return None
+    after = t.startswith(("après ", "after "))
+    t = _re.sub(r"^(by|au plus tard (le |en )?|avant (le )?|d'ici (le |à )?|après |after )", "", t).strip()
+    years = _re.findall(r"\b(20\d\d)\b", t)
+    if not years:
+        return None
+    if "winter" in t or "hiver" in t:
+        return (int(years[0]), 12, 22)
+    y = int(years[0])
+    day = _re.match(r"^(\d{1,2})(er)?\b", t)
+    month = next((v for k, v in sorted(_MONTHS.items(), key=lambda kv: -len(kv[0])) if _re.search(r"\b" + k + r"\b", t)), None)
+    if month:
+        if day:
+            return (y, month, int(day.group(1)))
+        for k, (_, dd) in _SEASON.items():
+            if t.startswith(k):
+                return (y, month, 5 if k in ("early", "début") else 25 if k in ("late", "fin") else 15)
+        return (y, month, 29 if after else 0)
+    for k, (m, dd) in _SEASON.items():
+        if t.startswith(k):
+            return (y, m, dd)
+    return (y, 13, 0)
+
+
+def _france_items(lang):
+    """La fiche France est écrite à la main : on lit ses échéances (FR) ou FRANCE_EN (EN)."""
+    if lang == "en":
+        return [dict(x, d=(x["d"], x["d"]), h=(x["h"], x["h"]), p=(x.get("p", ""),) * 2) for x in C.FRANCE_EN["agenda"]["next"]]
+    page = (ROOT / "fr" / "france" / "index.html").read_text(encoding="utf-8")
+    sec = page.split('id="agenda"', 1)[1].split("</ol>", 1)[0]
+    out = []
+    for hot, d, h, p in _re.findall(r'<li( class="hot")?><b>(.*?)</b><span><strong>(.*?)</strong>(.*?)</span></li>', sec):
+        un = lambda s: html.unescape(_re.sub(r"<[^>]+>", "", s))
+        out.append({"d": (un(d), un(d)), "h": (un(h), un(h)), "p": (un(p), un(p)), "hot": bool(hot)})
+    return out
+
+
+def calendar_items(r):
+    group_of = {k: g for g, ks in C.GROUPS for k in ks}
+    src = [("france", C.FRANCE_EN, _france_items(r.lang))]
+    src += [(k, d, (d.get("agenda") or {}).get("next", [])) for k, d in C.COUNTRIES.items()]
+    items = []
+    for k, d, lst in src:
+        for it in lst:
+            key = date_key(r.t(it["d"])) or date_key(it["d"][1] if isinstance(it["d"], tuple) else it["d"])
+            if not key:
+                continue
+            if (key[2] and key < TODAY) or (key[1] <= 12 and key[:2] < TODAY[:2]):
+                continue
+            txt = r.t(it.get("p", ("", ""))) or ""
+            items.append({"k": k, "key": key, "d": r.t(it["d"]), "h": r.t(it["h"]), "p": txt, "hot": it.get("hot", False),
+                          "el": bool(_ELEC.search(r.t(it["h"]) + " " + (it["h"][1] if isinstance(it["h"], tuple) else ""))),
+                          "g": group_of.get(k, C.GROUPS[0][0]), "name": r.t(d["name"]), "flag": d.get("flag", [])})
+    items.sort(key=lambda x: (x["key"], x["name"]))
+    return items
+
+
+CAL_JS = ("(function(){var f=document.querySelectorAll('[data-f]'),it=[].slice.call(document.querySelectorAll('.evc li')),ys=[].slice.call(document.querySelectorAll('.cal-y')),"
+          "em=document.querySelector('.cal-empty'),st={t:'all',g:'all'};function u(){var n=0;it.forEach(function(x){var ok=(st.t==='all'||x.dataset.el==='1')&&(st.g==='all'||x.dataset.g===st.g);x.hidden=!ok;if(ok)n++});"
+          "ys.forEach(function(y){y.hidden=!y.querySelector('li:not([hidden])')});em.hidden=n>0;document.getElementById('cal-n').textContent=n}"
+          "[].forEach.call(f,function(b){b.addEventListener('click',function(){var g=b.dataset.f;[].forEach.call(document.querySelectorAll('[data-f=\"'+g+'\"]'),function(o){o.setAttribute('aria-pressed','false')});"
+          "b.setAttribute('aria-pressed','true');st[g]=b.dataset.v;u()})});u()})()")
+
+
+def calendar_page(lang):
+    r = R(lang)
+    path = r.url("calendar")
+    alt = r.other("calendar")
+    title = r.t(("Calendrier des élections et des grandes échéances · Archè", "Calendar of elections and key dates · Archè"))
+    desc = r.t(("Toutes les élections et les grandes échéances politiques à venir dans les pays et les organisations d'Archè, par date, avec leur source.",
+                "Every upcoming election and key political date in the countries and organisations covered by Archè, by date, with its source."))
+    items = calendar_items(r)
+    o = [head(r, title, desc, path, alt)]
+    o.append(f'<p class="notice" role="note">{ui(r, "notice", d=r.t(C.HOME_NEWS["updated"]))}</p>\n\n')
+    o.append(header(r, "", alt, r.t(("Calendrier", "Calendar"))))
+    home = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
+    years = {}
+    for x in items:
+        years.setdefault(x["key"][0], []).append(x)
+    blocks = []
+    for y, xs in years.items():
+        lis = []
+        for x in xs:
+            flag = "".join(f'<span style="background:{c}"></span>' for c in x["flag"][:3])
+            first = x["p"].split(". ")[0].rstrip(".") + "." if x["p"] else ""
+            tag = f'<em class="tg">{r.t(("Élection", "Election"))}</em>' if x["el"] else ""
+            lis.append(f'<li data-el="{1 if x["el"] else 0}" data-g="{e(x["g"][1])}"{" class=hot" if x["hot"] else ""}><a href="{r.url(x["k"])}#agenda">'
+                       f'<span class="cd">{e(x["d"])}</span><span class="cc"><i class="fl" aria-hidden="true">{flag}</i>{e(x["name"])}</span>'
+                       f'<span class="ch"><b>{e(x["h"])}</b>{tag}{f"<small>{e(first)}</small>" if first else ""}</span></a></li>')
+        blocks.append(f'<div class="cal-y"><h3 class="sub">{y}</h3><ul class="clean evc">{"".join(lis)}</ul></div>')
+    gbtn = "".join(f'<button type="button" class="pill" data-f="g" data-v="{e(g[1])}" aria-pressed="false">{e(r.t(g))}</button>' for g, ks in C.GROUPS)
+    n_el = sum(1 for x in items if x["el"])
+    o.append(f"""<div class="band" id="top">
+  <div class="wrap">
+    <p class="crumb"><a href="{home}">Archè</a> / {r.t(('Calendrier', 'Calendar'))}</p>
+    <h1 class="t">{r.t(('Calendrier des élections et des grandes échéances', 'Calendar of elections and key dates'))}</h1>
+    <p class="lead">{r.t((f"{len(items)} échéances à venir, dont {n_el} élections ou référendums, réunies à partir des fiches de chaque pays et organisation. Chaque date renvoie à la fiche, où elle est sourcée.", f"{len(items)} upcoming dates, including {n_el} elections or referendums, gathered from each country and organisation profile. Each date links to the profile, where it is sourced."))}</p>
+    <div class="tools"><button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
+    <p class="print-note">{ui(r, 'print_note', u=path, d=r.t(C.HOME_NEWS['updated']))}</p>
+  </div>
+</div>
+<main>
+<section class="s"><div class="wrap">
+  <div class="filters" role="group" aria-label="{r.t(('Filtrer le calendrier', 'Filter the calendar'))}">
+    <div><button type="button" class="pill" data-f="t" data-v="all" aria-pressed="true">{r.t(('Toutes les échéances', 'All dates'))}</button><button type="button" class="pill" data-f="t" data-v="el" aria-pressed="false">{r.t(('Élections et référendums', 'Elections and referendums'))}</button></div>
+    <div><button type="button" class="pill" data-f="g" data-v="all" aria-pressed="true">{r.t(('Toutes les régions', 'All regions'))}</button>{gbtn}</div>
+  </div>
+  <p class="intro" aria-live="polite"><b id="cal-n">{len(items)}</b> {r.t(('échéances affichées. Les dates approximatives (« printemps », « au plus tard »…) sont reprises telles quelles et classées au mieux.', 'dates shown. Approximate dates ("spring", "by"…) are kept as written and placed as closely as possible.'))}</p>
+  {''.join(blocks)}
+  <p class="empty cal-empty" hidden>{r.t(('Aucune échéance pour ce filtre.', 'No date for this filter.'))}</p>
+  <p class="src">{r.t(("Sources : la section « Dates et actualité » de chaque fiche, où chaque date est sourcée. Mis à jour le ", "Sources: the “Dates and news” section of each profile, where every date is sourced. Updated on "))}{e(r.t(C.HOME_NEWS['updated']))}.</p>
+</div></section>
+</main>
+""")
+    o.append(footer(r))
+    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n<script>{CAL_JS}</script>\n</body>\n</html>\n')
+    return path, "".join(o)
+
+
+# ---------------------------------------------------------------------------
+# Carte du monde cliquable (accueil). Fond : worldmap.json (voir mapgen.py).
+# ---------------------------------------------------------------------------
+MAP_NAMES = {"France": "france", "Germany": "germany", "United Kingdom": "uk", "Spain": "spain", "Italy": "italy", "United States of America": "usa", "Israel": "israel",
+             "Russia": "russia", "Netherlands": "netherlands", "Belgium": "belgium", "Poland": "poland", "Portugal": "portugal", "Sweden": "sweden", "Austria": "austria",
+             "Greece": "greece", "Denmark": "denmark", "Finland": "finland", "Ireland": "ireland", "Czechia": "czechia", "Hungary": "hungary", "Romania": "romania",
+             "Switzerland": "switzerland", "Norway": "norway", "Bulgaria": "bulgaria", "Croatia": "croatia", "Cyprus": "cyprus", "Estonia": "estonia", "Latvia": "latvia",
+             "Lithuania": "lithuania", "Luxembourg": "luxembourg", "Slovakia": "slovakia", "Slovenia": "slovenia", "Iceland": "iceland", "Ukraine": "ukraine",
+             "Moldova": "moldova", "Belarus": "belarus", "Serbia": "serbia", "Bosnia and Herz.": "bosnia", "Montenegro": "montenegro", "Macedonia": "north-macedonia",
+             "Albania": "albania", "Kosovo": "kosovo", "Turkey": "turkey", "Georgia": "georgia", "Armenia": "armenia", "Azerbaijan": "azerbaijan", "Canada": "canada",
+             "Mexico": "mexico", "China": "china", "Japan": "japan", "Algeria": "algeria", "Morocco": "morocco"}
+MAP_MICRO = {"andorra": (1.52, 42.51), "monaco": (7.42, 43.74), "san-marino": (12.46, 43.94), "liechtenstein": (9.55, 47.14), "vatican": (12.45, 41.90), "malta": (14.40, 35.92)}
+
+
+def map_svg():
+    from mapgen import point
+    M = json.loads((HERE / "worldmap.json").read_text(encoding="utf-8"))
+    keys = set(MAP_NAMES.values()) | set(MAP_MICRO)
+    missing = [k for k in C.ORDER if k in C.COUNTRIES or k == "france"]
+    missing = [k for k in missing if not (C.COUNTRIES.get(k, {}).get("region") or ("", ""))[1].startswith(("International", "Institutions"))]
+    missing = [k for k in missing if k not in keys]
+    if missing:
+        raise SystemExit(f"Carte : pays sans forme : {missing}")
+    paths = []
+    for c in M["countries"]:
+        k = MAP_NAMES.get(c["n"])
+        if k:
+            paths.append(f'<path class="on" data-k="{k}" d="{c["d"]}"/>')
+        else:
+            paths.append(f'<path d="{c["d"]}"/>')
+    dots = "".join(f'<circle class="on" data-k="{k}" cx="{point(*ll)[0]:.1f}" cy="{point(*ll)[1]:.1f}" r="2.2"/>' for k, ll in MAP_MICRO.items())
+    x0, y1 = point(-25, 34); x1, _ = point(46, 34); _, y0 = point(10, 71.5)
+    x0 = point(-25, 71.5)[0]
+    eu = f"{x0:.0f} {y0:.0f} {x1 - x0:.0f} {y1 - y0:.0f}"
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {M["w"]:.0f} {M["h"]}" data-world="0 0 {M["w"]:.0f} {M["h"]}" data-europe="{eu}">'
+           f'<g class="land">{"".join(paths)}</g><g class="micro">{dots}</g></svg>')
+    (ROOT / "map.svg").write_text(svg + "\n", encoding="utf-8")
+    print("écrit arche/map.svg", round(len(svg) / 1024), "Ko")
+
+
+MAP_JS = ("(function(){var b=document.querySelector('.wmap'),box=b.querySelector('.wmap-c'),tip=b.querySelector('.wmap-tip'),D=JSON.parse(document.getElementById('mapdata').textContent);"
+          "fetch(box.dataset.src).then(function(r){return r.text()}).then(function(t){box.innerHTML=t;var s=box.querySelector('svg');s.setAttribute('role','img');s.setAttribute('aria-label',b.dataset.label);"
+          "[].forEach.call(s.querySelectorAll('[data-k]'),function(p){if(!D[p.dataset.k]){p.removeAttribute('class');return}});"
+          "function hide(){tip.hidden=true;[].forEach.call(s.querySelectorAll('.hv'),function(x){x.classList.remove('hv')})}"
+          "function show(ev,k){hide();var d=D[k];if(!d)return;[].forEach.call(s.querySelectorAll('[data-k=\"'+k+'\"]'),function(x){x.classList.add('hv')});"
+          "tip.innerHTML='<b></b><span></span>';tip.firstChild.textContent=d[0];tip.lastChild.textContent=b.dataset.read;tip.hidden=false;var R=b.getBoundingClientRect();"
+          "tip.style.left=Math.min(ev.clientX-R.left+14,R.width-tip.offsetWidth-6)+'px';tip.style.top=(ev.clientY-R.top+14)+'px'}"
+          "s.addEventListener('mousemove',function(ev){var k=ev.target.dataset&&ev.target.dataset.k;if(k)show(ev,k);else hide()});s.addEventListener('mouseleave',hide);"
+          "s.addEventListener('click',function(ev){var k=ev.target.dataset&&ev.target.dataset.k;if(k&&D[k])location.href=D[k][1]});"
+          "[].forEach.call(b.querySelectorAll('[data-view]'),function(v){v.addEventListener('click',function(){s.setAttribute('viewBox',s.dataset[v.dataset.view]);"
+          "b.classList.toggle('eu',v.dataset.view==='europe');[].forEach.call(b.querySelectorAll('[data-view]'),function(o){o.setAttribute('aria-pressed',o===v?'true':'false')})})})})})()")
+
+
+def map_block(r):
+    keys = set(MAP_NAMES.values()) | set(MAP_MICRO)
+    def nm(k):
+        return r.t(C.CMP[k]["name"]) if k in C.CMP else r.t(C.COUNTRIES[k]["name"])
+    data = json.dumps({k: [nm(k), r.url(k)] for k in sorted(keys)}, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<div class="wmap" data-label="{e(r.t(('Carte du monde des pays couverts par Archè', 'World map of the countries covered by Archè')))}" data-read="{e(r.t(('Lire la fiche', 'Read the profile')))}">
+    <div class="wmap-bar"><span class="wmap-lg"><i></i>{r.t(('Pays couverts : cliquez pour ouvrir la fiche', 'Countries covered: click to open the profile'))}</span>
+      <span class="wmap-v"><button type="button" class="pill" data-view="world" aria-pressed="true">{r.t(('Monde', 'World'))}</button><button type="button" class="pill" data-view="europe" aria-pressed="false">Europe</button></span></div>
+    <div class="wmap-c" data-src="/arche/map.svg?v={V}"></div>
+    <div class="wmap-tip" hidden></div>
+    <p class="src">{r.t(("Fond de carte : Natural Earth (domaine public), frontières internationalement reconnues par l'ONU. Le Sahara occidental, territoire au statut non réglé, est représenté à part. Les micro-États sont figurés par un point.", "Base map: Natural Earth (public domain), borders as recognised by the UN. Western Sahara, a territory whose status is unresolved, is shown separately. Microstates are shown as dots."))}</p>
+    <script type="application/json" id="mapdata">{data}</script>
+  </div>"""
 
 
 def write(path, text):
@@ -646,6 +852,8 @@ def main():
     for lang in ("fr", "en"):
         write(*compare_page(lang))
         write(*home_page(lang))
+        write(*calendar_page(lang))
+    map_svg()
     def stub(src, dst, lang="en"):
         f = ROOT.parent / src.strip("/") / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
