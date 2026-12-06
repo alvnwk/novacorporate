@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "15"
+V = "16"
 
 
 def norm(t):
@@ -262,6 +262,103 @@ def election(r, el):
     </div>"""
 
 
+# ---------------------------------------------------------------------------
+# Liens entre institutions de l'UE, tableaux, et pages « about » (/<fiche>/about/)
+# ---------------------------------------------------------------------------
+EU_FAMILY = ["eu", "euco", "council", "commission", "ep"]
+ABOUT_LABEL = ("À propos : histoire et rôle réel", "About: history and real role")
+
+
+def about_url(r, slug):
+    return r.url(slug) + "about/"
+
+
+def related(r, slug):
+    if slug not in EU_FAMILY:
+        return ""
+    def nm(k):
+        return r.t(C.COUNTRIES[k]["name"])
+    links = "".join(f'<a class="pill" href="{r.url(k)}">{e(nm(k))}</a>' for k in EU_FAMILY if k != slug)
+    return f'<div class="rel"><span>{r.t(("Voir aussi", "See also"))}</span>{links}</div>'
+
+
+def table_html(r, t):
+    if not t:
+        return ""
+    th = "".join(f"<th>{e(r.t(x))}</th>" for x in t["head"])
+    rows = "".join("<tr>" + "".join(f"<td>{e(r.t(c))}</td>" for c in row) + "</tr>" for row in t["rows"])
+    return f'<h3 class="sub">{e(r.t(t["h"]))}</h3><div class="tblw"><table class="tbl"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+
+def about_page(slug, lang):
+    r = R(lang)
+    a = C.ABOUT[slug]
+    d = C.COUNTRIES[slug]
+    path = about_url(r, slug)
+    alt = about_url(R("en" if lang == "fr" else "fr"), slug)
+    name = r.t(d["name"])
+    date = r.t(a.get("date", C.DATE))
+    title = r.t(("{n} : histoire et rôle réel · Archè", "{n}: history and real role · Archè")).format(n=name)
+    desc = r.t(a["lead"])
+    o = [head(r, title, desc, path, alt)]
+    o.append(f'<p class="notice" role="note">{ui(r, "notice", d=date)}</p>\n\n')
+    o.append(header(r, name, alt, r.t(("À propos", "About"))))
+    home = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
+    flag = "".join(f'<span style="background:{c}"></span>' for c in d["flag"])
+    facts = "".join(f"<div><dt>{e(r.t(k))}</dt><dd>{e(r.t(v))}<small>{e(r.t(s))}</small></dd></div>" for k, v, s in a["facts"])
+    secs = [(s["id"], s["t"]) for s in a["sections"]] + [("idees-recues", ("Idées reçues", "Misconceptions")), ("sources", ("Sources", "Sources"))]
+    nav = "".join(f'<a href="#{k}">{e(r.t(v))}</a>' for k, v in secs)
+    o.append(f"""<div class="band" id="top">
+  <div class="wrap">
+    <p class="crumb"><a href="{home}">Archè</a> / {e(r.t(d.get('region', UI['europe'])))} / <a href="{r.url(slug)}">{e(name)}</a> / {r.t(('À propos', 'About'))}</p>
+    <div class="flag" aria-hidden="true">{flag}</div>
+    <p class="kick">{r.t(('Histoire et rôle réel', 'History and real role'))}</p>
+    <h1 class="t">{e(name)}</h1>
+    <p class="lead">{e(r.t(a['lead']))}</p>
+    <dl class="facts">{facts}</dl>
+    <div class="tools"><a class="btn" href="{r.url(slug)}">{r.t(('La fiche : fonctionnement et membres', 'The profile: how it works and who sits'))}</a><button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
+    <p class="print-note">{ui(r, 'print_note', u=path, d=date)}</p>
+  </div>
+</div>
+
+<nav class="secnav" aria-label="Sections">
+  <div class="wrap">{nav}</div>
+</nav>
+
+<main>
+""")
+    for s in a["sections"]:
+        body = ""
+        if s.get("intro"):
+            body += f'<p class="intro">{e(r.t(s["intro"]))}</p>'
+        if s.get("prose"):
+            body += '<div class="prose">' + "".join(f"<p>{e(r.t(x))}</p>" for x in s["prose"]) + "</div>"
+        if s.get("tl"):
+            body += f'<h3 class="sub">{r.t(("Les dates", "Key dates"))}</h3><ul class="tl">' + "".join(f'<li><b>{e(r.t(y))}</b><span>{e(r.t(t))}</span></li>' for y, t in s["tl"]) + "</ul>"
+        if s.get("cards"):
+            body += cards(r, s["cards"])
+        if s.get("issues"):
+            body += '<div class="grid2">' + "".join(f'<div class="card issue"><h3>{e(r.t(x[0]))}</h3><p>{e(r.t(x[1]))}</p></div>' for x in s["issues"]) + "</div>"
+        if s.get("callout"):
+            body += f'<div class="callout"><b>{r.t(("À retenir.", "Key point."))}</b> {e(r.t(s["callout"]))}</div>'
+        body += src(r, s.get("src"))
+        o.append(f'<section class="s" id="{s["id"]}"><div class="wrap">\n  <h2 class="t">{e(r.t(s["t"]))}</h2>\n  {body}\n</div></section>\n')
+    myths = "".join(f'<div class="card myth"><span class="k">{r.t(("Idée reçue", "Misconception"))}</span><h3>{e(r.t(m))}</h3><p><b>{r.t(("En réalité.", "In fact."))}</b> {e(r.t(t))}</p></div>' for m, t in a["myths"])
+    o.append(f'<section class="s" id="idees-recues"><div class="wrap">\n  <h2 class="t">{r.t(("Idées reçues", "Misconceptions"))}</h2>\n  <div class="grid3">{myths}</div>\n  {related(r, slug)}\n</div></section>\n')
+    sl = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(r.t(t))}</a></li>' for t, u in a["sources"])
+    o.append(f"""<section class="s" id="sources"><div class="wrap">
+  <h2 class="t">{ui(r, 'sources')}</h2>
+  <p class="intro">{ui(r, 'sources_i', d=date)}</p>
+  <ul class="clean sources">{sl}</ul>
+</div></section>
+</main>
+
+""")
+    o.append(footer(r, f'<a href="{r.url(slug)}">{e(name)}</a>'))
+    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n</body>\n</html>\n')
+    return path, "".join(o)
+
+
 def country_page(slug, d, lang):
     r = R(lang)
     path = r.url(slug)
@@ -284,6 +381,7 @@ def country_page(slug, d, lang):
     cmp_btn = f'<a class="btn" href="{r.url("compare")}">{ui(r, "compare")}</a>' if slug in C.CMP or slug == "france" else ""
     if d.get("interactive"):
         extra_tools = f'<a class="btn" href="#trouver">{r.t(("Trouver mes élus", "Find my representatives"))}</a><a class="btn" href="#grands-votes">{r.t(("Les grands votes", "Key votes"))}</a>'
+    about_btn = f'<a class="btn" href="{about_url(r, slug)}">{r.t(ABOUT_LABEL)}</a>' if slug in C.ABOUT else ""
     o.append(f"""<div class="band" id="top">
   <div class="wrap">
     <p class="crumb"><a href="{home}">Archè</a> / {e(r.t(d.get('region', UI['europe'])))} / {e(name)}</p>
@@ -291,7 +389,7 @@ def country_page(slug, d, lang):
     <h1 class="t">{e(name)}</h1>
     <p class="lead">{e(r.t(d['lead']))}</p>
     <dl class="facts">{facts}</dl>
-    <div class="tools">{extra_tools}{cmp_btn}<button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
+    <div class="tools">{extra_tools}{cmp_btn}{about_btn}<button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
     <p class="print-note">{ui(r, 'print_note', u=path, d=date)}</p>
   </div>
 </div>
@@ -328,6 +426,7 @@ def country_page(slug, d, lang):
   <p class="intro">{e(r.t(g['intro']))}</p>
   {cards(r, g['cards'])}
   {f'<div class="callout"><b>{r.t(("À retenir.", "Key point."))}</b> {e(r.t(g["callout"]))}</div>' if g.get('callout') else ''}
+  {related(r, slug)}
   {src(r, g.get('src'))}
 </div></section>
 """)
@@ -339,11 +438,7 @@ def country_page(slug, d, lang):
     if w.get("list"):
         items = "".join(f'<div class="g"><b>{e(r.t(n))}</b><span>{e(r.t(role))}{(" · " + e(r.t(pt))) if pt else ""}</span></div>' for n, role, pt in w["list"])
         govlist = f'<h3 class="sub">{e(r.t(w.get("list_h", UI["ministers"])))}</h3><p style="color:var(--soft);margin:-6px 0 8px">{e(r.t(w.get("list_i", "")))}</p><div class="gov">{items}</div>'
-    tbl = ""
-    if w.get("table"):
-        th = "".join(f"<th>{e(r.t(x))}</th>" for x in w["table"]["head"])
-        rows = "".join("<tr>" + "".join(f"<td>{e(r.t(c))}</td>" for c in row) + "</tr>" for row in w["table"]["rows"])
-        tbl = f'<h3 class="sub">{e(r.t(w["table"]["h"]))}</h3><div class="tblw"><table class="tbl"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
+    tbl = table_html(r, w.get("table"))
     o.append(f"""<section class="s" id="gouvernent"><div class="wrap">
   <h2 class="t">{L('gouvernent', 'gov')}</h2>
   <p class="intro">{e(r.t(w['intro']))}</p>
@@ -368,6 +463,7 @@ def country_page(slug, d, lang):
   <h2 class="t">{L('parlement', 'parl')}</h2>
   <p class="intro">{e(r.t(p.get('intro', UI['parl_i'])))}</p>
 {chs}
+  {table_html(r, p.get('table'))}
   {cards(r, p['cards']) if p.get('cards') else ''}
 </div></section>
 """)
@@ -706,7 +802,7 @@ def by_recent(items):
 def calendar_items(r):
     group_of = {k: g for g, ks in C.GROUPS for k in ks}
     src = [("france", C.FRANCE_EN, _france_items(r.lang))]
-    src += [(k, d, (d.get("agenda") or {}).get("next", [])) for k, d in C.COUNTRIES.items()]
+    src += [(k, d, (d.get("agenda") or {}).get("next", [])) for k, d in C.COUNTRIES.items() if not d.get("no_cal")]
     items = []
     for k, d, lst in src:
         for it in lst:
@@ -869,6 +965,9 @@ def main():
     for slug, d in C.COUNTRIES.items():
         for lang in ("fr", "en"):
             write(*country_page(slug, d, lang))
+    for slug in C.ABOUT:
+        for lang in ("fr", "en"):
+            write(*about_page(slug, lang))
     # France (EN and FR) is hand-written: arche/france/index.html and arche/fr/france/index.html
     for lang in ("fr", "en"):
         write(*compare_page(lang))
