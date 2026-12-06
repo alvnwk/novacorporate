@@ -1,0 +1,138 @@
+"""Archè · Saint-Marin / San Marino. Vérifié le 6 décembre 2026."""
+from common import D6, SECTIONS, ISSUES_I
+
+SM = {
+    "name": ("Saint-Marin", "San Marino"),
+    "date": D6,
+    "desc": ("La vie politique saint-marinaise en clair : la plus ancienne république du monde, deux capitaines-régents qui changent tous les six mois, Grand Conseil général de 60 membres, élections de 2024, partis et enjeux. Archè, une création Nova Civic.",
+             "San Marino politics explained: the world's oldest republic, two Captains Regent who change every six months, the 60-member Great and General Council, the 2024 election, parties and issues. Archè, a Nova Civic creation."),
+    "flag": ["#f3efe6", "#5eb6e4", "#5eb6e4"],
+    "lead": ("Enclavée en Italie, Saint-Marin revendique le titre de plus ancienne république du monde, fondée selon la tradition en 301. Elle a deux chefs d'État à la fois, les capitaines-régents, élus pour six mois seulement. Depuis 2024, une coalition menée par la Démocratie chrétienne gouverne, et le pays attend l'entrée en vigueur de son accord d'association avec l'Union européenne.",
+             "Surrounded by Italy, San Marino claims to be the world's oldest republic, founded by tradition in 301. It has two heads of state at once, the Captains Regent, elected for just six months. Since 2024, a coalition led by the Christian Democrats has governed, and the country awaits the entry into force of its association agreement with the European Union."),
+    "facts": [
+        (("Régime", "System"), ("République parlementaire", "Parliamentary republic"), ("Deux chefs d'État", "Two heads of state")),
+        (("Constitution", "Constitution"), ("Statuts de 1600", "1600 Statutes"), ("Déclaration des droits de 1974", "1974 Declaration of Rights")),
+        (("Chefs de l'État", "Heads of state"), ("Gerardo Giovagnoli et William Casali", "Gerardo Giovagnoli and William Casali"), ("Capitaines-régents depuis le 1er octobre 2026", "Captains Regent since 1 October 2026")),
+        (("Affaires étrangères", "Foreign affairs"), ("Luca Beccari", "Luca Beccari"), ("Secrétaire d'État depuis 2020", "Secretary of State since 2020")),
+        (("Parlement", "Parliament"), ("Grand Conseil général, 60 membres", "Great and General Council, 60 members"), ("Élu pour 5 ans", "Elected for 5 years")),
+        (("Prochaines élections", "Next election"), ("Générales d'ici 2029", "General by 2029"), ("Régence renouvelée le 1er avril 2027", "Regency renewed on 1 April 2027")),
+        (("Capitale", "Capital"), ("Saint-Marin", "City of San Marino"), ("Sur le mont Titano", "On Mount Titano")),
+        (("Dans le monde", "In the world"), ("ONU depuis 1992", "UN since 1992"), ("Utilise l'euro par accord avec l'UE", "Uses the euro by agreement with the EU")),
+    ],
+    "sections": SECTIONS,
+    "agenda": {
+        "next": [
+            {"d": ("1er avril 2027", "1 April 2027"), "h": ("Nouveaux capitaines-régents", "New Captains Regent"), "p": ("Le Grand Conseil élit deux nouveaux chefs d'État pour six mois.", "The Council elects two new heads of state for six months."), "hot": True},
+            {"d": ("2027", "2027"), "h": ("Accord d'association avec l'UE", "EU association agreement"), "p": ("Négocié depuis 2015, il doit encore être signé et ratifié.", "Negotiated since 2015, it still has to be signed and ratified.")},
+            {"d": ("Au plus tard 2029", "By 2029"), "h": ("Élections générales", "General election"), "p": ("Les 60 sièges sont renouvelés.", "All 60 seats are up for election.")},
+        ],
+        "next_src": [("Grand Conseil général", "https://www.consigliograndeegenerale.sm/")],
+        "news": [
+            {"d": ("1er octobre 2026", "1 October 2026"), "h": ("Nouvelle régence", "New regency"), "p": ("Gerardo Giovagnoli (PSD) et William Casali (PDCS) entrent en fonction.", "Gerardo Giovagnoli (PSD) and William Casali (PDCS) take office.")},
+            {"d": ("Juillet 2024", "July 2024"), "h": ("Nouveau gouvernement", "New government"), "p": ("Coalition de la Démocratie chrétienne, de Libera-PS, du PSD et d'Alliance réformiste.", "Coalition of the Christian Democrats, Libera-PS, the PSD and Reformist Alliance.")},
+            {"d": ("9 juin 2024", "9 June 2024"), "h": ("Élections générales", "General election"), "p": ("La Démocratie chrétienne arrive en tête avec 34,1 %.", "The Christian Democrats come first with 34.1%.")},
+        ],
+        "src": [("Wikipédia, élections saint-marinaises de 2024", "https://en.wikipedia.org/wiki/2024_San_Marino_general_election")],
+    },
+    "regime": {
+        "intro": ("Saint-Marin n'a pas de Constitution écrite unique : ses règles reposent sur les Statuts de 1600 et une Déclaration des droits de 1974.", "San Marino has no single written constitution: its rules rest on the 1600 Statutes and a 1974 Declaration of Rights."),
+        "cards": [
+            {"k": ("Les capitaines-régents", "The Captains Regent"), "h": ("Deux, pour six mois", "Two, for six months"), "p": ("Élus par le Grand Conseil le 1er avril et le 1er octobre ; ils ne peuvent revenir avant trois ans.", "Elected by the Council on 1 April and 1 October; they cannot return for three years.")},
+            {"k": ("Le Congrès d'État", "The Congress of State"), "h": ("Le gouvernement", "The government"), "p": ("Des secrétaires d'État, sans Premier ministre.", "Secretaries of State, with no prime minister.")},
+            {"k": ("Le Grand Conseil général", "The Great and General Council"), "h": ("60 membres", "60 members"), "p": ("Élu pour 5 ans ; il élit la régence et le gouvernement.", "Elected for 5 years; it elects the regency and the government.")},
+            {"k": ("Le prime majoritaire", "Majority bonus"), "h": ("Gouvernement stable", "Stable government"), "p": ("Si aucune coalition n'a la majorité, un second tour lui donne 35 sièges.", "If no coalition has a majority, a run-off gives it 35 seats.")},
+            {"k": ("Les castelli", "The castelli"), "h": ("Neuf communes", "Nine municipalities"), "p": ("Chacune élit son capitaine.", "Each elects its own captain.")},
+            {"k": ("Le syndicat de la régence", "Review of the regency"), "h": ("Contrôle a posteriori", "After-the-fact review"), "p": ("Les citoyens peuvent contester les actes des régents après leur mandat.", "Citizens can challenge the regents' acts after their term.")},
+        ],
+        "callout": ("L'investiture des capitaines-régents, deux fois par an, est l'une des plus anciennes cérémonies politiques d'Europe.", "The investiture of the Captains Regent, twice a year, is one of Europe's oldest political ceremonies."),
+        "src": [("Grand Conseil général", "https://www.consigliograndeegenerale.sm/"), ("Gouvernement de Saint-Marin", "https://www.gov.sm/")],
+    },
+    "gov": {
+        "intro": ("Les plus hautes fonctions au 6 décembre 2026, puis le gouvernement.", "The highest offices on 6 December 2026, then the government."),
+        "people": [
+            {"role": ("Capitaine-régent", "Captain Regent"), "name": "Gerardo Giovagnoli",
+             "text": ("Élu pour le semestre d'octobre 2026 à avril 2027.", "Elected for the semester from October 2026 to April 2027."),
+             "facts": [(("Depuis le", "Since"), ("1er octobre 2026", "1 October 2026")), (("Parti", "Party"), ("PSD", "PSD"))]},
+            {"role": ("Capitaine-régent", "Captain Regent"), "name": "William Casali",
+             "text": ("Élu pour le même semestre.", "Elected for the same semester."),
+             "facts": [(("Depuis le", "Since"), ("1er octobre 2026", "1 October 2026")), (("Parti", "Party"), ("PDCS", "PDCS"))]},
+            {"role": ("Secrétaire d'État aux Affaires étrangères", "Secretary of State for Foreign Affairs"), "name": "Luca Beccari", "photo": "Luca Beccari",
+             "text": ("Figure centrale du gouvernement, il a négocié l'accord d'association avec l'UE.", "A central figure in the government, he negotiated the EU association agreement."),
+             "facts": [(("En fonction depuis", "In office since"), ("Janvier 2020", "January 2020")), (("Parti", "Party"), ("PDCS", "PDCS"))]},
+        ],
+        "list_h": ("La coalition", "The coalition"),
+        "list_i": ("Quatre partis gouvernent ensemble depuis 2024.", "Four parties have governed together since 2024."),
+        "list": [
+            ("PDCS", ("Démocratie chrétienne, 22 sièges", "Christian Democrats, 22 seats"), "PDCS"),
+            ("Libera-PS", ("Centre gauche, 10 sièges", "Centre-left, 10 seats"), "Libera-PS"),
+            ("PSD", ("Socialistes et démocrates, 8 sièges", "Socialists and Democrats, 8 seats"), "PSD"),
+            ("AR", ("Alliance réformiste, 4 sièges", "Reformist Alliance, 4 seats"), "AR"),
+        ],
+        "table": {"h": ("Les dernières régences", "Recent regencies"), "head": [("Capitaines-régents", "Captains Regent"), ("Partis", "Parties"), ("Période", "Period")],
+                  "rows": [["Gerardo Giovagnoli, William Casali", "PSD, PDCS", ("octobre 2026 - avril 2027", "October 2026 - April 2027")]]},
+        "src": [("Gouvernement de Saint-Marin", "https://www.gov.sm/"), ("Wikipédia, capitaines-régents", "https://en.wikipedia.org/wiki/Captains_Regent")],
+    },
+    "parl": {
+        "chambers": [
+            {"name": ("Grand Conseil général", "Great and General Council"), "meta": ("31e législature, élue le 9 juin 2024", "31st legislature, elected on 9 June 2024"), "rows": 4, "maj": 31,
+             "groups": [["PDCS", ("Démocratie chrétienne", "Christian Democrats"), 22, "#5eb6e4"], ["AR", ("Alliance réformiste", "Reformist Alliance"), 4, "#2a68b1"], ["PSD", ("Socialistes et démocrates", "Socialists and Democrats"), 8, "#e74c3c"],
+                        ["Lib", ("Libera-PS", "Libera-PS"), 10, "#e30514"], ["RETE", ("Mouvement RETE", "RETE Movement"), 3, "#7fb539"], ["DML", ("Domani Motus Liberi", "Domani Motus Liberi"), 5, "#f39c12"], ["RF", ("République future", "Future Republic"), 8, "#1f3d7a"]],
+             "note": ("Gouvernement : 44 sièges ; opposition : 16.", "Government: 44 seats; opposition: 16."),
+             "src": [("Grand Conseil général", "https://www.consigliograndeegenerale.sm/"), ("Wikipédia, Grand Conseil général", "https://en.wikipedia.org/wiki/Grand_and_General_Council")]},
+        ],
+    },
+    "parties": {
+        "intro": ("Les partis se regroupent en coalitions avant le scrutin.", "Parties form coalitions before the vote."),
+        "list": [
+            (("Parti démocrate-chrétien saint-marinais", "Sammarinese Christian Democratic Party"), "PDCS", ("Centre droit", "Centre-right"), ("Parti dominant depuis l'après-guerre.", "The dominant party since the post-war period.")),
+            ("Libera-PS", "Libera-PS", ("Centre gauche", "Centre-left"), ("Alliance de Libera et du Parti socialiste.", "Alliance of Libera and the Socialist Party.")),
+            (("Parti des socialistes et démocrates", "Party of Socialists and Democrats"), "PSD", ("Centre gauche", "Centre-left"), ("Héritier de l'ancien Parti communiste.", "Successor of the former Communist Party.")),
+            (("République future", "Future Republic"), "RF", ("Centre", "Centre"), ("Principal parti d'opposition.", "Main opposition party.")),
+            (("Mouvement RETE", "RETE Movement"), "RETE", ("Populiste", "Populist"), ("A beaucoup reculé en 2024.", "Fell back sharply in 2024.")),
+        ],
+        "src": [("Grand Conseil général", "https://www.consigliograndeegenerale.sm/")],
+    },
+    "elections": {
+        "intro": ("Les dernières élections générales.", "The latest general election."),
+        "list": [
+            {"k": ("Élections générales, 9 juin 2024", "General election, 9 June 2024"), "h": ("La Démocratie chrétienne en tête", "Christian Democrats first"),
+             "p": ("Participation : 50,7 %. Résultats en voix :", "Turnout: 50.7%. Vote share:"),
+             "bars": [("PDCS", 34.14), ("Libera-PS", 15.75), ("PSD", 12.19), (("République future", "Future Republic"), 11.98), ("Domani Motus Liberi", 8.47), (("Alliance réformiste", "Reformist Alliance"), 6.98), ("RETE", 5.07)],
+             "aria": ("Résultats des élections générales", "General election results"),
+             "src": [("Wikipédia", "https://en.wikipedia.org/wiki/2024_San_Marino_general_election")]},
+        ],
+        "systems": [
+            {"k": ("Grand Conseil", "Council"), "h": ("Proportionnelle", "Proportional representation"), "p": ("Circonscription unique, seuil de 5 %.", "A single constituency, 5% threshold.")},
+            {"k": ("Prime", "Bonus"), "h": ("35 sièges", "35 seats"), "p": ("Pour la coalition gagnante si un second tour est nécessaire.", "For the winning coalition if a run-off is needed.")},
+            {"k": ("Qui vote", "Who votes"), "h": ("Dès 18 ans", "From 18"), "p": ("Beaucoup d'électeurs vivent à l'étranger.", "Many voters live abroad.")},
+        ],
+    },
+    "issues": {
+        "intro": ISSUES_I,
+        "list": [
+            (("L'accord avec l'UE", "The EU agreement"), ("Il donnera accès au marché unique.", "It will give access to the single market.")),
+            (("Les finances publiques", "Public finances"), ("Dette et sauvetage des banques après 2017.", "Debt and bank rescues after 2017.")),
+            (("La fiscalité", "Taxation"), ("Débat sur la réforme de l'impôt sur le revenu.", "Debate over income tax reform.")),
+            (("Les relations avec l'Italie", "Relations with Italy"), ("Travailleurs frontaliers et accords fiscaux.", "Cross-border workers and tax agreements.")),
+        ],
+        "src": [("Gouvernement de Saint-Marin", "https://www.gov.sm/")],
+    },
+    "history": [
+        ("301", ("Fondation légendaire par saint Marin.", "Legendary founding by Saint Marinus.")),
+        ("1243", ("Premiers capitaines-régents.", "First Captains Regent.")),
+        ("1600", ("Adoption des Statuts.", "Statutes adopted.")),
+        ("1862", ("Traité d'amitié avec l'Italie.", "Friendship treaty with Italy.")),
+        ("1992", ("Entrée à l'ONU.", "Joins the UN.")),
+        ("2024", ("Élections générales et nouvelle coalition.", "General election and new coalition.")),
+    ],
+    "lexicon": [
+        (("Capitani Reggenti", "Capitani Reggenti"), ("Les deux chefs d'État.", "The two heads of state.")),
+        (("Consiglio Grande e Generale", "Consiglio Grande e Generale"), ("Le Parlement.", "The parliament.")),
+        (("Congresso di Stato", "Congresso di Stato"), ("Le gouvernement.", "The government.")),
+    ],
+    "sources": [
+        (("Grand Conseil général", "Great and General Council"), "https://www.consigliograndeegenerale.sm/"),
+        (("Gouvernement de Saint-Marin", "Government of San Marino"), "https://www.gov.sm/"),
+        (("Wikipédia : élections de 2024", "Wikipedia: 2024 general election"), "https://en.wikipedia.org/wiki/2024_San_Marino_general_election"),
+    ],
+}

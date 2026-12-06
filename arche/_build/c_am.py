@@ -1,0 +1,137 @@
+"""Archè · Arménie / Armenia. Vérifié le 6 décembre 2026."""
+from common import D6, SECTIONS, ISSUES_I
+
+AM = {
+    "name": ("Arménie", "Armenia"),
+    "date": D6,
+    "desc": ("La vie politique arménienne en clair : république parlementaire, Premier ministre Nikol Pachinian, président Vahagn Khatchatourian, Assemblée nationale, législatives du 7 juin 2026, paix avec l'Azerbaïdjan et éloignement de la Russie. Archè, une création Nova Civic.",
+             "Armenian politics explained: parliamentary republic, Prime Minister Nikol Pashinyan, President Vahagn Khachaturyan, the National Assembly, the 7 June 2026 election, peace with Azerbaijan and the shift away from Russia. Archè, a Nova Civic creation."),
+    "flag": ["#d90012", "#0033a0", "#f2a800"],
+    "lead": ("Arrivé au pouvoir par la « révolution de velours » de 2018, Nikol Pachinian a remporté un troisième scrutin législatif le 7 juin 2026, face au parti pro-russe Arménie forte du milliardaire Samvel Karapetian. Après la perte du Haut-Karabagh en 2023, il mise sur un accord de paix avec l'Azerbaïdjan et sur un rapprochement avec l'Union européenne.",
+             "Brought to power by the 2018 \"Velvet Revolution\", Nikol Pashinyan won a third parliamentary election on 7 June 2026, against billionaire Samvel Karapetyan's pro-Russian Strong Armenia. After losing Nagorno-Karabakh in 2023, he is betting on a peace deal with Azerbaijan and closer ties with the European Union."),
+    "facts": [
+        (("Régime", "System"), ("République parlementaire", "Parliamentary republic"), ("Depuis la réforme de 2015", "Since the 2015 reform")),
+        (("Constitution", "Constitution"), ("5 juillet 1995", "5 July 1995"), ("Révisée en 2005 et 2015", "Revised in 2005 and 2015")),
+        (("Chef de l'État", "Head of state"), ("Vahagn Khatchatourian", "Vahagn Khachaturyan"), ("Président depuis le 13 mars 2022", "President since 13 March 2022")),
+        (("Premier ministre", "Prime Minister"), ("Nikol Pachinian (Contrat civil)", "Nikol Pashinyan (Civil Contract)"), ("Depuis le 8 mai 2018", "Since 8 May 2018")),
+        (("Parlement", "Parliament"), ("Assemblée nationale, 105 sièges", "National Assembly, 105 seats"), ("Élue le 7 juin 2026", "Elected on 7 June 2026")),
+        (("Prochaines élections", "Next election"), ("Présidentielle par le Parlement en 2029", "Presidential by parliament in 2029"), ("Législatives en 2031", "Parliamentary in 2031")),
+        (("Capitale", "Capital"), ("Erevan", "Yerevan"), ("Siège des institutions", "Seat of the institutions")),
+        (("Dans le monde", "In the world"), ("Participation à l'OTSC gelée depuis 2024", "CSTO participation frozen since 2024"), ("Loi de 2025 en faveur d'une candidature à l'UE", "2025 law backing an EU bid")),
+    ],
+    "sections": SECTIONS,
+    "agenda": {
+        "next": [
+            {"d": ("2027", "2027"), "h": ("Référendum constitutionnel prévu", "Planned constitutional referendum"), "p": ("Le gouvernement prépare une nouvelle Constitution ; Bakou exige le retrait de la référence au Karabagh avant de signer la paix.", "The government is preparing a new constitution; Baku demands removal of the Karabakh reference before signing peace."), "hot": True},
+            {"d": ("2027", "2027"), "h": ("Accord de paix avec l'Azerbaïdjan", "Peace deal with Azerbaijan"), "p": ("Paraphé à Washington en août 2025, il attend sa signature définitive.", "Initialled in Washington in August 2025, it awaits final signature.")},
+            {"d": ("2029", "2029"), "h": ("Élection présidentielle", "Presidential election"), "p": ("Le président est élu par l'Assemblée nationale pour sept ans.", "The president is elected by the National Assembly for seven years.")},
+        ],
+        "next_src": [("Commission électorale centrale", "https://www.elections.am/")],
+        "news": [
+            {"d": ("3 août 2026", "3 August 2026"), "h": ("Nouveau président de l'Assemblée", "New Speaker"), "p": ("Ruben Rubinian succède à Alen Simonian.", "Ruben Rubinyan succeeds Alen Simonyan.")},
+            {"d": ("7 juin 2026", "7 June 2026"), "h": ("Troisième victoire de Pachinian", "Third Pashinyan win"), "p": ("Contrat civil obtient 49,9 % et 64 sièges ; des ingérences russes ont été signalées pendant la campagne.", "Civil Contract wins 49.9% and 64 seats; Russian interference was reported during the campaign.")},
+            {"d": ("8 août 2025", "8 August 2025"), "h": ("Déclaration de Washington", "Washington declaration"), "p": ("Pachinian et Aliyev s'engagent vers la paix sous l'égide des États-Unis.", "Pashinyan and Aliyev commit to peace under US auspices.")},
+        ],
+        "src": [("Wikipédia, législatives arméniennes de 2026", "https://en.wikipedia.org/wiki/2026_Armenian_parliamentary_election")],
+    },
+    "regime": {
+        "intro": ("La réforme constitutionnelle de 2015 a fait de l'Arménie une république parlementaire, en vigueur depuis 2018.", "The 2015 constitutional reform made Armenia a parliamentary republic, in force since 2018."),
+        "cards": [
+            {"k": ("Le président", "The president"), "h": ("Élu par le Parlement", "Elected by parliament"), "p": ("Pour un mandat unique de 7 ans ; rôle surtout protocolaire.", "For a single 7-year term; a mostly ceremonial role.")},
+            {"k": ("Le Premier ministre", "The prime minister"), "h": ("Chef de l'exécutif", "Head of the executive"), "p": ("Issu de la majorité parlementaire.", "From the parliamentary majority.")},
+            {"k": ("L'Assemblée nationale", "The National Assembly"), "h": ("101 sièges au moins", "At least 101 seats"), "p": ("Des sièges s'ajoutent pour garantir une majorité stable et une opposition d'au moins un tiers.", "Seats are added to guarantee a stable majority and an opposition of at least one third.")},
+            {"k": ("La majorité stable", "Stable majority"), "h": ("Prime au vainqueur", "Winner's bonus"), "p": ("Si aucun parti n'a la majorité, un second tour peut être organisé.", "If no party has a majority, a run-off can be held.")},
+            {"k": ("Les minorités", "Minorities"), "h": ("Quatre sièges", "Four seats"), "p": ("Pour les Yézidis, Russes, Assyriens et Kurdes.", "For Yazidis, Russians, Assyrians and Kurds.")},
+            {"k": ("L'Église", "The Church"), "h": ("Église apostolique arménienne", "Armenian Apostolic Church"), "p": ("En conflit ouvert avec le gouvernement depuis 2025.", "In open conflict with the government since 2025.")},
+        ],
+        "callout": ("En 2025, des responsables de l'Église apostolique et Samvel Karapetian ont été arrêtés, accusés de complot ; l'opposition parle de persécution politique.", "In 2025, Apostolic Church officials and Samvel Karapetyan were arrested on conspiracy charges; the opposition speaks of political persecution."),
+        "src": [("Constitution de l'Arménie", "https://www.president.am/en/constitution-2015/"), ("Assemblée nationale", "http://www.parliament.am/")],
+    },
+    "gov": {
+        "intro": ("Les plus hautes fonctions au 6 décembre 2026, puis le gouvernement.", "The highest offices on 6 December 2026, then the government."),
+        "people": [
+            {"role": ("Premier ministre", "Prime Minister"), "name": "Nikol Pachinian", "photo": "Nikol Pashinyan",
+             "text": ("Ancien journaliste et opposant, il a mené la révolution de 2018 et gagné les élections de 2018, 2021 et 2026.", "A former journalist and opposition figure, he led the 2018 revolution and won the 2018, 2021 and 2026 elections."),
+             "facts": [(("En fonction depuis", "In office since"), ("8 mai 2018", "8 May 2018")), (("Parti", "Party"), ("Contrat civil", "Civil Contract")), (("Né en", "Born"), ("1975", "1975"))]},
+            {"role": ("Président de la République", "President of the Republic"), "name": "Vahagn Khatchatourian", "photo": "Vahagn Khachaturyan",
+             "text": ("Économiste, ancien ministre de l'Industrie, élu par le Parlement en 2022.", "An economist and former industry minister, elected by parliament in 2022."),
+             "facts": [(("En fonction depuis", "In office since"), ("13 mars 2022", "13 March 2022")), (("Né en", "Born"), ("1959", "1959"))]},
+            {"role": ("Président de l'Assemblée nationale", "President of the National Assembly"), "name": "Ruben Rubinian", "photo": "Ruben Rubinyan",
+             "text": ("Ancien vice-président de l'Assemblée, élu à sa tête en 2026.", "Former deputy speaker, elected to head the Assembly in 2026."),
+             "facts": [(("En fonction depuis", "In office since"), ("3 août 2026", "3 August 2026")), (("Parti", "Party"), ("Contrat civil", "Civil Contract")), (("Né en", "Born"), ("1990", "1990"))]},
+        ],
+        "list_h": ("Le gouvernement", "The government"),
+        "list_i": ("Un gouvernement Contrat civil.", "A Civil Contract government."),
+        "list": [
+            ("Nikol Pachinian", ("Premier ministre", "Prime Minister"), ("Contrat civil", "Civil Contract")),
+            ("Ararat Mirzoyan", ("Affaires étrangères", "Foreign Affairs"), ("Contrat civil", "Civil Contract")),
+        ],
+        "table": {"h": ("Les Premiers ministres depuis 2018", "Prime Ministers since 2018"), "head": [("Premier ministre", "Prime Minister"), ("Parti", "Party"), ("Période", "Period")],
+                  "rows": [["Serge Sarkissian", ("Parti républicain", "Republican Party"), "2018"], ["Nikol Pachinian", ("Contrat civil", "Civil Contract"), ("depuis 2018", "since 2018")]]},
+        "src": [("Gouvernement arménien", "https://www.gov.am/en/"), ("Wikipédia, Nikol Pachinian", "https://en.wikipedia.org/wiki/Nikol_Pashinyan")],
+    },
+    "parl": {
+        "chambers": [
+            {"name": ("Assemblée nationale", "National Assembly"), "meta": ("9e législature, élue le 7 juin 2026", "9th convocation, elected on 7 June 2026"), "rows": 5, "maj": 53,
+             "groups": [["CC", ("Contrat civil", "Civil Contract"), 62, "#f39c12"], ["IndG", ("Indépendants (majorité)", "Independents (majority)"), 2, "#d5c7a1"],                         ["ARF", ("Alliance Arménie (dont FRA)", "Armenia Alliance (incl. ARF)"), 12, "#8b0000"], ["SA", ("Arménie forte", "Strong Armenia"), 29, "#1f4e9c"]],
+             "note": ("La majorité compte 64 sièges, dont 2 indépendants ; l'opposition 41. Les groupes d'opposition comprennent quelques indépendants et petits partis alliés.", "The majority has 64 seats, including 2 independents; the opposition 41. Opposition groups include a few independents and small allied parties."),
+             "src": [("Assemblée nationale", "http://www.parliament.am/"), ("Wikipédia, Assemblée nationale", "https://en.wikipedia.org/wiki/National_Assembly_(Armenia)")]},
+        ],
+    },
+    "parties": {
+        "intro": ("Le clivage oppose le camp de Pachinian à une opposition plus proche de Moscou.", "The divide sets Pashinyan's camp against an opposition closer to Moscow."),
+        "list": [
+            (("Contrat civil", "Civil Contract"), "CC", ("Centre libéral", "Liberal centre"), ("Le parti de Nikol Pachinian, au pouvoir depuis 2018.", "Nikol Pashinyan's party, in power since 2018.")),
+            (("Arménie forte", "Strong Armenia"), "", ("Populiste pro-russe", "Pro-Russian populist"), ("Fondé par le milliardaire russo-arménien Samvel Karapetian.", "Founded by Russian-Armenian billionaire Samvel Karapetyan.")),
+            (("Alliance Arménie", "Armenia Alliance"), "", ("Nationaliste", "Nationalist"), ("Menée par l'ancien président Robert Kotcharian.", "Led by former president Robert Kocharyan.")),
+            (("Fédération révolutionnaire arménienne", "Armenian Revolutionary Federation"), "FRA", ("Nationaliste de gauche", "Left-wing nationalist"), ("Le plus vieux parti arménien.", "The oldest Armenian party.")),
+        ],
+        "src": [("Commission électorale centrale", "https://www.elections.am/")],
+    },
+    "elections": {
+        "intro": ("Les législatives de juin 2026.", "The June 2026 parliamentary election."),
+        "list": [
+            {"k": ("Législatives, 7 juin 2026", "Parliamentary election, 7 June 2026"), "h": ("Majorité pour Contrat civil", "Majority for Civil Contract"),
+             "p": ("Participation : 58,8 %. Résultats en voix :", "Turnout: 58.8%. Vote share:"),
+             "bars": [(("Contrat civil", "Civil Contract"), 49.89), (("Arménie forte", "Strong Armenia"), 23.34), (("Alliance Arménie", "Armenia Alliance"), 9.95)],
+             "stack": [(("Contrat civil", "Civil Contract"), 64, "#f39c12"), (("Arménie forte", "Strong Armenia"), 29, "#1f4e9c"), (("Alliance Arménie", "Armenia Alliance"), 12, "#8b0000")],
+             "aria": ("Sièges à l'Assemblée nationale", "Seats in the National Assembly"),
+             "src": [("Wikipédia", "https://en.wikipedia.org/wiki/2026_Armenian_parliamentary_election")]},
+        ],
+        "systems": [
+            {"k": ("Assemblée", "Assembly"), "h": ("Proportionnelle", "Proportional representation"), "p": ("Seuil de 4 % pour les partis, 8 à 10 % pour les alliances.", "4% threshold for parties, 8-10% for alliances.")},
+            {"k": ("Prime", "Bonus"), "h": ("Majorité stable", "Stable majority"), "p": ("Sièges en plus pour le vainqueur si nécessaire.", "Extra seats for the winner if needed.")},
+            {"k": ("Qui vote", "Who votes"), "h": ("Dès 18 ans", "From 18"), "p": ("La diaspora ne vote pas depuis l'étranger.", "The diaspora cannot vote from abroad.")},
+        ],
+    },
+    "issues": {
+        "intro": ISSUES_I,
+        "list": [
+            (("La paix avec l'Azerbaïdjan", "Peace with Azerbaijan"), ("Délimitation de la frontière et corridor de transit vers le Nakhitchevan.", "Border delimitation and a transit corridor to Nakhchivan.")),
+            (("La Russie", "Russia"), ("Éloignement de Moscou, base militaire russe toujours présente à Gyumri.", "Distancing from Moscow, with a Russian military base still at Gyumri.")),
+            (("Les réfugiés du Karabagh", "Karabakh refugees"), ("Plus de 100 000 personnes arrivées en 2023.", "More than 100,000 people arrived in 2023.")),
+            (("L'État et l'Église", "State and Church"), ("Conflit entre le gouvernement et le catholicos.", "Conflict between the government and the Catholicos.")),
+        ],
+        "src": [("Gouvernement arménien", "https://www.gov.am/en/")],
+    },
+    "history": [
+        ("301", ("Premier royaume à adopter le christianisme.", "First kingdom to adopt Christianity.")),
+        ("1915", ("Génocide arménien.", "Armenian genocide.")),
+        ("1991", ("Indépendance.", "Independence.")),
+        ("1994", ("Fin de la première guerre du Haut-Karabagh.", "End of the first Nagorno-Karabakh war.")),
+        ("2018", ("Révolution de velours.", "Velvet Revolution.")),
+        ("2020", ("Deuxième guerre du Haut-Karabagh.", "Second Nagorno-Karabakh war.")),
+        ("2023", ("Perte du Haut-Karabagh et exode de sa population.", "Loss of Nagorno-Karabakh and exodus of its population.")),
+        ("2026", ("Troisième victoire de Pachinian.", "Pashinyan's third win.")),
+    ],
+    "lexicon": [
+        (("Azgayin Zhoghov", "Azgayin Zhoghov"), ("L'Assemblée nationale.", "The National Assembly.")),
+        (("OTSC", "CSTO"), ("L'alliance militaire menée par la Russie.", "The Russian-led military alliance.")),
+        (("Haut-Karabagh", "Nagorno-Karabakh"), ("Région peuplée d'Arméniens reprise par l'Azerbaïdjan en 2023.", "An Armenian-populated region retaken by Azerbaijan in 2023.")),
+    ],
+    "sources": [
+        (("Assemblée nationale", "National Assembly"), "http://www.parliament.am/"),
+        (("Commission électorale centrale", "Central Electoral Commission"), "https://www.elections.am/"),
+        (("Wikipédia : législatives de 2026", "Wikipedia: 2026 parliamentary election"), "https://en.wikipedia.org/wiki/2026_Armenian_parliamentary_election"),
+    ],
+}

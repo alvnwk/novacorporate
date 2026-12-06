@@ -187,14 +187,14 @@ def person(r, p, lead=False):
     cr = ""
     if ph and ph.get("thumb"):
         thumb = ph["thumb"].split("?")[0]
-        fig = f'<figure><img src="{e(thumb)}" alt="{e(r.t(("Portrait de ", "Portrait of ")) + p["name"])}" loading="lazy" width="{ph.get("w", 400)}" height="{ph.get("h", 500)}"></figure>'
+        fig = f'<figure><img src="{e(thumb)}" alt="{e(r.t(("Portrait de ", "Portrait of ")) + r.t(p["name"]))}" loading="lazy" width="{ph.get("w", 400)}" height="{ph.get("h", 500)}"></figure>'
         cr = f'<small class="cr">{ui(r, "photo")} : <a href="{e(ph["page"])}" target="_blank" rel="noopener">{e(ph.get("artist") or "Wikimedia Commons")}</a>, {e(ph.get("lic", ""))}, via Wikimedia Commons.</small>' if r.lang == "fr" else f'<small class="cr">{ui(r, "photo")}: <a href="{e(ph["page"])}" target="_blank" rel="noopener">{e(ph.get("artist") or "Wikimedia Commons")}</a>, {e(ph.get("lic", ""))}, via Wikimedia Commons.</small>'
     dl = ""
     if p.get("facts"):
         dl = "<dl>" + "".join(f"<div><dt>{e(r.t(k))}</dt><dd>{e(r.t(v))}</dd></div>" for k, v in p["facts"]) + "</dl>"
     return f"""    <article class="person{' lead2' if lead else ''}">
       {fig}
-      <div class="b"><span class="k">{e(r.t(p['role']))}</span><h3>{e(p['name'])}</h3>
+      <div class="b"><span class="k">{e(r.t(p['role']))}</span><h3>{e(r.t(p['name']))}</h3>
         <p>{e(r.t(p['text']))}</p>{dl}
         {cr}</div>
     </article>
@@ -336,7 +336,7 @@ def country_page(slug, d, lang):
     extra = "".join(f'<div class="card{" wide" if x.get("wide") else ""}"><span class="k">{e(r.t(x["k"]))}</span><b style="font-size:20px;letter-spacing:-.025em">{e(r.t(x["name"]))}</b><p style="margin-top:6px">{e(r.t(x["p"]))}</p></div>' for x in w.get("extra", []))
     govlist = ""
     if w.get("list"):
-        items = "".join(f'<div class="g"><b>{e(n)}</b><span>{e(r.t(role))}{(" · " + e(r.t(pt))) if pt else ""}</span></div>' for n, role, pt in w["list"])
+        items = "".join(f'<div class="g"><b>{e(r.t(n))}</b><span>{e(r.t(role))}{(" · " + e(r.t(pt))) if pt else ""}</span></div>' for n, role, pt in w["list"])
         govlist = f'<h3 class="sub">{e(r.t(w.get("list_h", UI["ministers"])))}</h3><p style="color:var(--soft);margin:-6px 0 8px">{e(r.t(w.get("list_i", "")))}</p><div class="gov">{items}</div>'
     tbl = ""
     if w.get("table"):

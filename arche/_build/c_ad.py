@@ -1,0 +1,136 @@
+"""Archè · Andorre / Andorra. Vérifié le 6 décembre 2026."""
+from common import D6, SECTIONS, ISSUES_I
+
+AD = {
+    "name": ("Andorre", "Andorra"),
+    "date": D6,
+    "desc": ("La vie politique andorrane en clair : une coprincipauté parlementaire avec deux coprinces, le président français et l'évêque d'Urgell, chef du gouvernement Xavier Espot, Conseil général de 28 membres, élections de 2023 et 2027. Archè, une création Nova Civic.",
+             "Andorran politics explained: a parliamentary co-principality with two co-princes, the French president and the Bishop of Urgell, Head of Government Xavier Espot, the 28-member General Council, the 2023 and 2027 elections. Archè, a Nova Civic creation."),
+    "flag": ["#10069f", "#fedf00", "#d50032"],
+    "lead": ("Andorre a deux chefs d'État qui n'y vivent pas : le président de la République française et l'évêque espagnol d'Urgell. Depuis la Constitution de 1993, le pouvoir réel appartient au Conseil général et au gouvernement. Xavier Espot dirige le pays depuis 2019 ; limité à deux mandats, il ne pourra pas se représenter aux élections prévues au plus tard en juin 2027.",
+             "Andorra has two heads of state who do not live there: the President of the French Republic and the Spanish Bishop of Urgell. Since the 1993 Constitution, real power lies with the General Council and the government. Xavier Espot has led the country since 2019; limited to two terms, he cannot run again in the election due by June 2027."),
+    "facts": [
+        (("Régime", "System"), ("Coprincipauté parlementaire", "Parliamentary co-principality"), ("Deux coprinces", "Two co-princes")),
+        (("Constitution", "Constitution"), ("14 mars 1993", "14 March 1993"), ("Approuvée par référendum", "Approved by referendum")),
+        (("Chefs de l'État", "Heads of state"), ("Emmanuel Macron et Josep-Lluís Serrano Pentinat", "Emmanuel Macron and Josep-Lluís Serrano Pentinat"), ("Coprinces", "Co-princes")),
+        (("Chef du gouvernement", "Head of government"), ("Xavier Espot Zamora (DA)", "Xavier Espot Zamora (DA)"), ("Depuis le 16 mai 2019", "Since 16 May 2019")),
+        (("Parlement", "Parliament"), ("Conseil général, 28 membres", "General Council, 28 members"), ("Une seule chambre", "A single chamber")),
+        (("Prochaines élections", "Next election"), ("Législatives d'ici juin 2027", "Parliamentary by June 2027"), ("Communales en 2027", "Local in 2027")),
+        (("Capitale", "Capital"), ("Andorre-la-Vieille", "Andorra la Vella"), ("Sept paroisses", "Seven parishes")),
+        (("Dans le monde", "In the world"), ("ONU depuis 1993", "UN since 1993"), ("Accord d'association avec l'UE en cours", "EU association agreement pending")),
+    ],
+    "sections": SECTIONS,
+    "agenda": {
+        "next": [
+            {"d": ("Au plus tard 5 juin 2027", "By 5 June 2027"), "h": ("Élections au Conseil général", "General Council election"), "p": ("Xavier Espot, limité à deux mandats, ne peut pas se représenter comme chef du gouvernement.", "Xavier Espot, limited to two terms, cannot run again as head of government."), "hot": True},
+            {"d": ("2027", "2027"), "h": ("Élections communales", "Local elections"), "p": ("Renouvellement des conseils des sept paroisses.", "Renewal of the councils of the seven parishes.")},
+            {"d": ("En cours", "Ongoing"), "h": ("Accord d'association avec l'UE", "EU association agreement"), "p": ("Négocié depuis 2015, il doit être ratifié et approuvé par référendum.", "Negotiated since 2015, it must be ratified and approved by referendum.")},
+        ],
+        "next_src": [("Conseil général", "https://www.consellgeneral.ad/")],
+        "news": [
+            {"d": ("2025", "2025"), "h": ("Nouveau coprince épiscopal", "New episcopal co-prince"), "p": ("Josep-Lluís Serrano Pentinat succède à Joan-Enric Vives comme évêque d'Urgell.", "Josep-Lluís Serrano Pentinat succeeds Joan-Enric Vives as Bishop of Urgell.")},
+            {"d": ("2 avril 2023", "2 April 2023"), "h": ("Quatrième victoire des Démocrates", "Fourth win for the Democrats"), "p": ("La liste DA-CC obtient la majorité absolue avec 16 sièges.", "The DA-CC list wins an absolute majority with 16 seats.")},
+            {"d": ("2023", "2023"), "h": ("Concòrdia s'impose dans l'opposition", "Concòrdia leads the opposition"), "p": ("Le nouveau parti dépasse les sociaux-démocrates.", "The new party overtakes the Social Democrats.")},
+        ],
+        "src": [("Wikipédia, législatives andorranes de 2027", "https://en.wikipedia.org/wiki/2027_Andorran_parliamentary_election")],
+    },
+    "regime": {
+        "intro": ("Héritée d'un accord médiéval de 1278, la coprincipauté est devenue une démocratie parlementaire moderne en 1993.", "Inherited from a medieval agreement of 1278, the co-principality became a modern parliamentary democracy in 1993."),
+        "cards": [
+            {"k": ("Les coprinces", "The co-princes"), "h": ("Paris et Urgell", "Paris and Urgell"), "p": ("Rôle surtout symbolique ; ils signent les lois et les traités.", "A mostly symbolic role; they sign laws and treaties.")},
+            {"k": ("Le chef du gouvernement", "The head of government"), "h": ("Élu par le Conseil", "Elected by the Council"), "p": ("Deux mandats complets au plus.", "Two full terms at most.")},
+            {"k": ("Le Conseil général", "The General Council"), "h": ("28 conseillers", "28 councillors"), "p": ("14 élus sur une liste nationale, 14 par les paroisses (deux chacune).", "14 elected on a national list, 14 by the parishes (two each).")},
+            {"k": ("Les paroisses", "The parishes"), "h": ("Sept communes", "Seven parishes"), "p": ("Des communes aux pouvoirs étendus.", "Municipalities with broad powers.")},
+            {"k": ("La citoyenneté", "Citizenship"), "h": ("Une minorité d'électeurs", "A minority of voters"), "p": ("Moins de la moitié des habitants a la nationalité andorrane.", "Fewer than half of residents hold Andorran nationality.")},
+            {"k": ("La défense", "Defence"), "h": ("Pas d'armée", "No army"), "p": ("La France et l'Espagne assurent sa défense.", "France and Spain ensure its defence.")},
+        ],
+        "callout": ("Le Conseil des terres, ancêtre du Conseil général, siège depuis 1419 à la Casa de la Vall.", "The Council of the Land, forerunner of the General Council, has sat since 1419 at Casa de la Vall."),
+        "src": [("Constitution d'Andorre", "https://www.consellgeneral.ad/"), ("Gouvernement d'Andorre", "https://www.govern.ad/")],
+    },
+    "gov": {
+        "intro": ("Les plus hautes fonctions au 6 décembre 2026, puis le gouvernement.", "The highest offices on 6 December 2026, then the government."),
+        "people": [
+            {"role": ("Chef du gouvernement", "Head of Government"), "name": "Xavier Espot Zamora", "photo": "Xavier Espot Zamora",
+             "text": ("Ancien juge et ministre de la Justice, président des Démocrates pour Andorre.", "A former judge and justice minister, leader of Democrats for Andorra."),
+             "facts": [(("En fonction depuis", "In office since"), ("16 mai 2019", "16 May 2019")), (("Parti", "Party"), ("Démocrates pour Andorre", "Democrats for Andorra")), (("Né en", "Born"), ("1979", "1979"))]},
+            {"role": ("Syndic général (président du Conseil)", "General Syndic (Speaker)"), "name": "Carles Enseñat Reig", "photo": "Carles Enseñat Reig",
+             "text": ("Élu à la tête du Conseil général en 2023.", "Elected to head the General Council in 2023."),
+             "facts": [(("En fonction depuis", "In office since"), ("26 avril 2023", "26 April 2023")), (("Parti", "Party"), ("DA", "DA"))]},
+        ],
+        "list_h": ("Les institutions", "The institutions"),
+        "list_i": ("Les coprinces et le gouvernement.", "The co-princes and the government."),
+        "list": [
+            ("Emmanuel Macron", ("Coprince, président de la République française", "Co-prince, President of the French Republic"), ""),
+            ("Josep-Lluís Serrano Pentinat", ("Coprince, évêque d'Urgell", "Co-prince, Bishop of Urgell"), ""),
+            ("Xavier Espot Zamora", ("Chef du gouvernement", "Head of Government"), "DA"),
+        ],
+        "table": {"h": ("Les chefs du gouvernement depuis 2005", "Heads of government since 2005"), "head": [("Chef du gouvernement", "Head of government"), ("Parti", "Party"), ("Période", "Period")],
+                  "rows": [["Albert Pintat", ("Libéral", "Liberal"), "2005 - 2009"], ["Jaume Bartumeu", ("Social-démocrate", "Social Democrat"), "2009 - 2011"], ["Antoni Martí", "DA", "2011 - 2019"], ["Xavier Espot Zamora", "DA", ("depuis 2019", "since 2019")]]},
+        "src": [("Gouvernement d'Andorre", "https://www.govern.ad/"), ("Wikipédia, Xavier Espot Zamora", "https://en.wikipedia.org/wiki/Xavier_Espot_Zamora")],
+    },
+    "parl": {
+        "chambers": [
+            {"name": ("Conseil général", "General Council"), "meta": ("Élu le 2 avril 2023", "Elected on 2 April 2023"), "rows": 3, "maj": 15,
+             "groups": [["DA", ("Démocrates pour Andorre", "Democrats for Andorra"), 13, "#f39200"], ["CC", ("Citoyens engagés", "Committed Citizens"), 3, "#7fb539"], ["Ind", ("Indépendant (majorité)", "Independent (majority)"), 1, "#a7adb8"],
+                        ["AE", ("Andorra Endavant", "Andorra Endavant"), 3, "#1f4e9c"], ["PS", ("Sociaux-démocrates", "Social Democrats"), 3, "#e30613"], ["Con", ("Concòrdia", "Concòrdia"), 5, "#00a0b0"]],
+             "note": ("Majorité : 17 sièges ; opposition : 11.", "Majority: 17 seats; opposition: 11."),
+             "src": [("Conseil général", "https://www.consellgeneral.ad/"), ("Wikipédia, Conseil général", "https://en.wikipedia.org/wiki/General_Council_(Andorra)")]},
+        ],
+    },
+    "parties": {
+        "intro": ("Un petit système multipartite dominé par le centre droit depuis 2011.", "A small multi-party system dominated by the centre-right since 2011."),
+        "list": [
+            (("Démocrates pour Andorre", "Democrats for Andorra"), "DA", ("Centre droit", "Centre-right"), ("Au pouvoir depuis 2011.", "In power since 2011.")),
+            (("Concòrdia", "Concòrdia"), "", ("Centre gauche", "Centre-left"), ("Principal parti d'opposition depuis 2023, mené par Cerni Escalé.", "Main opposition party since 2023, led by Cerni Escalé.")),
+            (("Parti social-démocrate", "Social Democratic Party"), "PS", ("Centre gauche", "Centre-left"), ("A gouverné de 2009 à 2011.", "Governed from 2009 to 2011.")),
+            (("Andorra Endavant", "Andorra Endavant"), "AE", ("Droite", "Right"), ("Nouveau parti conservateur.", "A new conservative party.")),
+            (("Citoyens engagés", "Committed Citizens"), "CC", ("Centre", "Centre"), ("Allié local des Démocrates.", "Local ally of the Democrats.")),
+        ],
+        "src": [("Conseil général", "https://www.consellgeneral.ad/")],
+    },
+    "elections": {
+        "intro": ("Les dernières élections au Conseil général.", "The latest General Council election."),
+        "list": [
+            {"k": ("Conseil général, 2 avril 2023", "General Council, 2 April 2023"), "h": ("Majorité absolue pour DA-CC", "Absolute majority for DA-CC"),
+             "p": ("Résultats de la liste nationale :", "National list results:"),
+             "bars": [("DA-CC", 32.66), ("Concòrdia", 21.43), ("PS-SDP", 21.05), ("Andorra Endavant", 16.00), (("Action pour Andorre", "Action for Andorra"), 4.20)],
+             "stack": [("DA-CC", 16, "#f39200"), ("Concòrdia", 5, "#00a0b0"), ("PS-SDP", 3, "#e30613"), ("Andorra Endavant", 3, "#1f4e9c"), (("Action pour Andorre", "Action for Andorra"), 1, "#a7adb8")],
+             "aria": ("Sièges au Conseil général", "Seats in the General Council"),
+             "src": [("Wikipédia", "https://en.wikipedia.org/wiki/2023_Andorran_parliamentary_election")]},
+        ],
+        "systems": [
+            {"k": ("Liste nationale", "National list"), "h": ("14 sièges", "14 seats"), "p": ("À la proportionnelle.", "By proportional representation.")},
+            {"k": ("Paroisses", "Parishes"), "h": ("14 sièges", "14 seats"), "p": ("Deux par paroisse, à la majorité.", "Two per parish, by majority vote.")},
+            {"k": ("Qui vote", "Who votes"), "h": ("Les Andorrans", "Andorran citizens"), "p": ("Environ 30 000 électeurs pour 85 000 habitants.", "About 30,000 voters for 85,000 inhabitants.")},
+        ],
+    },
+    "issues": {
+        "intro": ISSUES_I,
+        "list": [
+            (("L'accord avec l'UE", "The EU agreement"), ("Il ouvrirait le marché unique, mais inquiète sur l'immigration et la fiscalité.", "It would open the single market, but raises concerns about immigration and taxes.")),
+            (("Le logement", "Housing"), ("Loyers en forte hausse et manque de logements.", "Sharply rising rents and a housing shortage.")),
+            (("La succession d'Espot", "Succeeding Espot"), ("DA doit trouver un nouveau chef pour 2027.", "DA must find a new leader for 2027.")),
+            (("Le tourisme", "Tourism"), ("Ski et commerce attirent des millions de visiteurs.", "Skiing and shopping draw millions of visitors.")),
+        ],
+        "src": [("Gouvernement d'Andorre", "https://www.govern.ad/")],
+    },
+    "history": [
+        ("1278", ("Premier paréage entre l'évêque d'Urgell et le comte de Foix.", "First pareage between the Bishop of Urgell and the Count of Foix.")),
+        ("1419", ("Création du Conseil des terres.", "Council of the Land created.")),
+        ("1607", ("Le roi de France hérite du titre de coprince.", "The King of France inherits the co-prince title.")),
+        ("1993", ("Constitution et entrée à l'ONU.", "Constitution and UN membership.")),
+        ("2011", ("Les Démocrates arrivent au pouvoir.", "The Democrats come to power.")),
+        ("2019", ("Xavier Espot chef du gouvernement.", "Xavier Espot becomes head of government.")),
+        ("2023", ("Quatrième victoire de DA.", "Fourth DA win.")),
+    ],
+    "lexicon": [
+        (("Consell General", "Consell General"), ("Le Parlement.", "The parliament.")),
+        (("Síndic general", "Síndic general"), ("Le président du Parlement.", "The Speaker.")),
+        (("Paréage", "Pareage"), ("Accord médiéval de partage de souveraineté.", "Medieval agreement sharing sovereignty.")),
+    ],
+    "sources": [
+        (("Conseil général", "General Council"), "https://www.consellgeneral.ad/"),
+        (("Gouvernement d'Andorre", "Government of Andorra"), "https://www.govern.ad/"),
+        (("Wikipédia : législatives andorranes de 2023", "Wikipedia: 2023 Andorran parliamentary election"), "https://en.wikipedia.org/wiki/2023_Andorran_parliamentary_election"),
+    ],
+}
