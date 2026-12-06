@@ -1049,4 +1049,100 @@
     <lastmod>2026-12-06</lastmod>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/g7/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/g7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/g7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/g7/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/g7/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/g7/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/g7/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/g7/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/g20/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/g20/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/g20/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/g20/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/g20/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/g20/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/g20/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/g20/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/imf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/imf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/fmi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/imf/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/fmi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/imf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/fmi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/imf/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/world-bank/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/world-bank/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/banque-mondiale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/world-bank/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/banque-mondiale/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/world-bank/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/banque-mondiale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/world-bank/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/wto/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/wto/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/omc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/wto/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/omc/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/wto/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/omc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/wto/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/oecd/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/oecd/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/ocde/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/oecd/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/ocde/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/oecd/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/ocde/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/oecd/"/>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
 </urlset>

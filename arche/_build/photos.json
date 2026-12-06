@@ -1800,5 +1800,45 @@
   "artist": "DFAT/ Christian Bonzon",
   "date": "2019-02-25",
   "page": "https://commons.wikimedia.org/wiki/File:Nazhat_Shameem_2019.jpg"
+ },
+ "Kristalina Georgieva": {
+  "file": "Kristalina_Georgieva_Headshot.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Kristalina_Georgieva_Headshot.jpg/500px-Kristalina_Georgieva_Headshot.jpg",
+  "w": 500,
+  "h": 667,
+  "lic": "CC BY-SA 4.0",
+  "artist": "World Bank Group/ Grant Ellis",
+  "date": "2019-02-24",
+  "page": "https://commons.wikimedia.org/wiki/File:Kristalina_Georgieva_Headshot.jpg"
+ },
+ "Ajay Banga": {
+  "file": "Ajay_Banga_portrait.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Ajay_Banga_portrait.jpg/500px-Ajay_Banga_portrait.jpg",
+  "w": 500,
+  "h": 679,
+  "lic": "CC BY 2.0",
+  "artist": "Lula Oficial",
+  "date": "2024-07-24",
+  "page": "https://commons.wikimedia.org/wiki/File:Ajay_Banga_portrait.jpg"
+ },
+ "Ngozi Okonjo-Iweala": {
+  "file": "Ngozi_Okonjo-Iweala_takes_over_as_new_WTO_Director-General,_1_March_2021_(50993534756)_(cropped).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Ngozi_Okonjo-Iweala_takes_over_as_new_WTO_Director-General%2C_1_March_2021_%2850993534756%29_%28cropped%29.jpg/500px-Ngozi_Okonjo-Iweala_takes_over_as_new_WTO_Director-General%2C_1_March_2021_%2850993534756%29_%28cropped%29.jpg",
+  "w": 500,
+  "h": 666,
+  "lic": "CC BY-SA 2.0",
+  "artist": "World Trade Organization",
+  "date": "2021-03-01",
+  "page": "https://commons.wikimedia.org/wiki/File:Ngozi_Okonjo-Iweala_takes_over_as_new_WTO_Director-General,_1_March_2021_(50993534756)_(cropped).jpg"
+ },
+ "Mathias Cormann": {
+  "file": "Mathias_Cormann_2021_OECD_portrait.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Mathias_Cormann_2021_OECD_portrait.jpg/500px-Mathias_Cormann_2021_OECD_portrait.jpg",
+  "w": 500,
+  "h": 654,
+  "lic": "CC BY 4.0",
+  "artist": "OECD 2025, Welcome remarks and keynote speeches, https://www.oecd-events.org/e/responsible-mineral-supply-chain-2025/en/",
+  "date": "c. 2021",
+  "page": "https://commons.wikimedia.org/wiki/File:Mathias_Cormann_2021_OECD_portrait.jpg"
  }
 }

@@ -1,0 +1,130 @@
+"""Archè · G20. Vérifié le 6 décembre 2026."""
+from common import D6, ISSUES_I
+from c_un import ORG
+from c_g7 import S
+
+G20 = {
+    "name": ("G20", "G20"),
+    "date": D6,
+    "region": ORG,
+    "own_titles": True,
+    "desc": ("Le G20 en clair : 19 pays, l'UE et l'Union africaine, le sommet de Miami de décembre 2026 sans l'Afrique du Sud, la présidence britannique de 2027 et les grands dossiers. Archè, une création Nova Civic.",
+             "The G20 explained: 19 countries, the EU and the African Union, the December 2026 Miami summit without South Africa, the 2027 UK presidency and the big issues. Archè, a Nova Civic creation."),
+    "flag": ["#2b4c7e", "#e8b23a", "#2b4c7e"],
+    "lead": ("Les grandes économies avancées et émergentes réunies autour d'une même table : environ 85 % du PIB mondial et les deux tiers de la population de la planète. Né des crises financières, le G20 est devenu le principal forum de coordination économique mondiale, mais il peine à s'accorder dès que la géopolitique s'invite.",
+             "The major advanced and emerging economies around one table: about 85% of world GDP and two thirds of the planet's population. Born of financial crises, the G20 became the main forum for global economic coordination, but struggles to agree whenever geopolitics intrudes."),
+    "facts": [
+        (("Nature", "Nature"), ("Forum informel", "Informal forum"), ("Sans traité ni secrétariat permanent", "No treaty, no permanent secretariat")),
+        (("Membres", "Members"), ("19 pays, l'UE et l'UA", "19 countries, the EU and the AU"), ("L'Union africaine est membre depuis 2023", "The African Union has been a member since 2023")),
+        (("Présidence 2026", "2026 presidency"), ("États-Unis", "United States"), ("Sommet de Miami, 14 et 15 décembre 2026", "Miami summit, 14 and 15 December 2026")),
+        (("Présidence 2027", "2027 presidency"), ("Royaume-Uni", "United Kingdom"), ("Sommet de Manchester, 27 et 28 novembre 2027", "Manchester summit, 27 and 28 November 2027")),
+        (("Décisions", "Decisions"), ("Par consensus", "By consensus"), ("Déclarations non contraignantes", "Non-binding statements")),
+        (("Création", "Founded"), ("1999", "1999"), ("Sommets des dirigeants depuis 2008", "Leaders' summits since 2008")),
+        (("Poids", "Weight"), ("Environ 85 % du PIB mondial", "About 85% of world GDP"), ("Et 75 % du commerce international", "And 75% of world trade")),
+        (("Membre exclu en 2026", "Member left out in 2026"), ("L'Afrique du Sud", "South Africa"), ("Non invitée au sommet de Miami", "Not invited to the Miami summit")),
+    ],
+    "sections": S(("Les membres", "The members"), None, ("Sommets", "Summits")),
+    "agenda": {
+        "next": [
+            {"d": ("14-15 décembre 2026", "14-15 December 2026"), "h": ("Sommet de Miami", "Miami summit"), "p": ("Au Trump National Doral, propriété du président américain. L'Afrique du Sud n'est pas invitée ; la Pologne figure parmi les pays invités.", "At Trump National Doral, a property of the US President. South Africa is not invited; Poland is among the guest countries."), "hot": True},
+            {"d": ("27-28 novembre 2027", "27-28 November 2027"), "h": ("Sommet de Manchester", "Manchester summit"), "p": ("Sous la présidence d'Andy Burnham, ancien maire du Grand Manchester.", "Under Andy Burnham, the former Mayor of Greater Manchester.")},
+            {"d": ("2028", "2028"), "h": ("Présidence de la Corée du Sud", "South Korea's presidency"), "p": ("Séoul accueillera le sommet suivant.", "Seoul will host the following summit.")},
+        ],
+        "next_src": [("Wikipédia, sommet de Miami", "https://en.wikipedia.org/wiki/2026_G20_Miami_summit"), ("Wikipédia, liste des sommets", "https://en.wikipedia.org/wiki/List_of_G20_summits")],
+        "news": [
+            {"d": ("23 septembre 2026", "23 September 2026"), "h": ("Manchester choisie pour 2027", "Manchester chosen for 2027"), "p": ("Le gouvernement britannique confirme que la ville du Premier ministre accueillera les dirigeants.", "The British government confirms that the Prime Minister's home city will host the leaders.")},
+            {"d": ("27 novembre 2025", "27 November 2025"), "h": ("L'Afrique du Sud écartée", "South Africa shut out"), "p": ("Donald Trump annonce qu'elle ne sera pas invitée en 2026, invoquant le sort des Afrikaners et un différend sur la passation de la présidence.", "Donald Trump says it will not be invited in 2026, citing the treatment of Afrikaners and a dispute over the handover of the presidency.")},
+            {"d": ("Novembre 2025", "November 2025"), "h": ("Sommet de Johannesburg, sans les États-Unis", "Johannesburg summit, without the United States"), "p": ("Premier sommet du G20 en Afrique, boycotté par Washington.", "The first G20 summit in Africa, boycotted by Washington.")},
+        ],
+        "src": [("Wikipédia, sommet de Miami", "https://en.wikipedia.org/wiki/2026_G20_Miami_summit")],
+    },
+    "regime": {
+        "intro": ("Comme le G7, le G20 n'est pas une organisation : c'est une suite de réunions préparées par la présidence de l'année.", "Like the G7, the G20 is not an organisation: it is a series of meetings prepared by that year's presidency."),
+        "cards": [
+            {"k": ("Le sommet", "The summit"), "h": ("Une fois par an", "Once a year"), "p": ("Les chefs d'État et de gouvernement adoptent en principe une déclaration commune.", "Heads of state and government normally adopt a joint declaration.")},
+            {"k": ("Le volet finances", "The finance track"), "h": ("L'origine du G20", "Where the G20 began"), "p": ("Ministres des Finances et banquiers centraux, réunis depuis 1999 ; ils travaillent avec le FMI et la Banque mondiale.", "Finance ministers and central bankers, meeting since 1999; they work with the IMF and the World Bank.")},
+            {"k": ("Le volet sherpas", "The sherpa track"), "h": ("Tous les autres sujets", "Everything else"), "p": ("Climat, santé, développement, numérique : des groupes de travail préparent les textes.", "Climate, health, development, digital: working groups prepare the texts.")},
+            {"k": ("La troïka", "The troika"), "h": ("Continuité", "Continuity"), "p": ("Les présidences précédente, actuelle et suivante coordonnent l'agenda.", "The previous, current and next presidencies coordinate the agenda.")},
+            {"k": ("Les invités", "Guests"), "h": ("Au choix de l'hôte", "At the host's choice"), "p": ("L'Espagne est invitée permanente ; en 2026, seize pays dont la Pologne, les Pays-Bas et le Nigeria.", "Spain is a permanent guest; in 2026, sixteen countries including Poland, the Netherlands and Nigeria.")},
+            {"k": ("Les organisations", "Organisations"), "h": ("Associées", "Associated"), "p": ("ONU, FMI, Banque mondiale, OMC et OCDE participent aux travaux.", "The UN, IMF, World Bank, WTO and OECD take part in the work.")},
+        ],
+        "callout": ("Le G20 rassemble à la fois les membres du G7 et de grands émergents comme la Chine, l'Inde, le Brésil ou l'Arabie saoudite, ainsi que la Russie.", "The G20 brings together G7 members and major emerging economies such as China, India, Brazil and Saudi Arabia, as well as Russia."),
+        "src": [("Wikipédia, G20", "https://en.wikipedia.org/wiki/G20")],
+    },
+    "gov": {
+        "intro": ("La présidence en exercice et la suivante au 6 décembre 2026.", "The current and next presidencies on 6 December 2026."),
+        "people": [
+            {"role": ("Président des États-Unis, présidence 2026", "President of the United States, 2026 presidency"), "name": "Donald Trump", "photo": "Donald Trump",
+             "text": ("Il accueille le sommet dans son propre golf de Doral, en Floride, et en a exclu l'Afrique du Sud.", "He is hosting the summit at his own Doral golf resort in Florida, and has excluded South Africa."),
+             "facts": [(("Sommet", "Summit"), ("14 et 15 décembre 2026", "14 and 15 December 2026"))]},
+            {"role": ("Premier ministre britannique, présidence 2027", "UK Prime Minister, 2027 presidency"), "name": "Andy Burnham", "photo": "Andy Burnham",
+             "text": ("Premier ministre depuis juillet 2026. Il accueillera le sommet dans sa ville de Manchester.", "Prime Minister since July 2026. He will host the summit in his home city of Manchester."),
+             "facts": [(("Sommet", "Summit"), ("27 et 28 novembre 2027", "27 and 28 November 2027"))]},
+        ],
+        "list_h": ("Les membres", "The members"),
+        "list_i": ("Les 19 pays et deux unions régionales.", "The 19 countries and two regional unions."),
+        "list": [
+            (("Afrique du Sud", "South Africa"), ("Afrique", "Africa"), ""), (("Allemagne", "Germany"), ("Europe", "Europe"), ""), (("Arabie saoudite", "Saudi Arabia"), ("Moyen-Orient", "Middle East"), ""),
+            (("Argentine", "Argentina"), ("Amériques", "Americas"), ""), (("Australie", "Australia"), ("Asie-Pacifique", "Asia-Pacific"), ""), (("Brésil", "Brazil"), ("Amériques", "Americas"), ""),
+            ("Canada", ("Amériques", "Americas"), ""), (("Chine", "China"), ("Asie-Pacifique", "Asia-Pacific"), ""), (("Corée du Sud", "South Korea"), ("Asie-Pacifique", "Asia-Pacific"), ""),
+            (("États-Unis", "United States"), ("Amériques", "Americas"), ""), ("France", ("Europe", "Europe"), ""), (("Inde", "India"), ("Asie-Pacifique", "Asia-Pacific"), ""),
+            (("Indonésie", "Indonesia"), ("Asie-Pacifique", "Asia-Pacific"), ""), (("Italie", "Italy"), ("Europe", "Europe"), ""), (("Japon", "Japan"), ("Asie-Pacifique", "Asia-Pacific"), ""),
+            (("Mexique", "Mexico"), ("Amériques", "Americas"), ""), (("Royaume-Uni", "United Kingdom"), ("Europe", "Europe"), ""), (("Russie", "Russia"), ("Europe", "Europe"), ""),
+            (("Turquie", "Türkiye"), ("Moyen-Orient", "Middle East"), ""), (("Union européenne", "European Union"), ("Union régionale", "Regional union"), ""), (("Union africaine", "African Union"), ("Union régionale", "Regional union"), ""),
+        ],
+        "src": [("Wikipédia, G20", "https://en.wikipedia.org/wiki/G20")],
+    },
+    "parl": {
+        "intro": ("Chaque point est un membre. Survolez-le (ou touchez-le sur téléphone) pour voir sa région.", "Each dot is a member. Hover over it (or tap it on a phone) to see its region."),
+        "chambers": [{
+            "name": ("Table du G20", "The G20 table"), "meta": ("19 pays et deux unions", "19 countries and two unions"), "rows": 3,
+            "maj_t": ("Pas de vote : les déclarations demandent l'accord de tous.", "No votes: declarations need everyone's agreement."),
+            "groups": [["AM", ("Amériques", "Americas"), 5, "#f2b705"], ["EU", ("Europe", "Europe"), 5, "#1971c2"], ["ME", ("Moyen-Orient", "Middle East"), 2, "#9c36b5"],
+                       ["AP", ("Asie-Pacifique", "Asia-Pacific"), 6, "#e8590c"], ["AF", ("Afrique", "Africa"), 1, "#2f9e44"], ["UN", ("Unions régionales (UE, UA)", "Regional unions (EU, AU)"), 2, "#868e96"]],
+            "note": ("Plusieurs pays de l'UE y siègent aussi à titre national : l'Allemagne, la France et l'Italie.", "Several EU countries also sit in their own right: France, Germany and Italy."),
+        }],
+    },
+    "elections": {
+        "intro": ("Le G20 n'a pas d'élections : la présidence tourne entre cinq groupes régionaux de pays.", "The G20 has no elections: the presidency rotates among five regional groups of countries."),
+        "list": [
+            {"k": ("Sommet de Johannesburg, novembre 2025", "Johannesburg summit, November 2025"), "h": ("Une déclaration sans Washington", "A declaration without Washington"),
+             "p": ("Premier sommet organisé en Afrique. Les États-Unis l'ont boycotté, et la passation de la présidence à Washington a tourné au différend diplomatique.",
+                   "The first summit held in Africa. The United States boycotted it, and the handover of the presidency to Washington turned into a diplomatic row."),
+             "src": [("Wikipédia, sommet de Miami", "https://en.wikipedia.org/wiki/2026_G20_Miami_summit")]},
+            {"k": ("Sommet de Washington, novembre 2008", "Washington summit, November 2008"), "h": ("Naissance du G20 des dirigeants", "Birth of the leaders' G20"),
+             "p": ("Face à la crise financière, George W. Bush réunit pour la première fois les chefs d'État, et non plus seulement les ministres des Finances.",
+                   "Faced with the financial crisis, George W. Bush brings together heads of state for the first time, not just finance ministers."),
+             "src": [("Wikipédia, G20", "https://en.wikipedia.org/wiki/G20")]},
+        ],
+    },
+    "issues": {
+        "intro": ISSUES_I,
+        "list": [
+            (("Un G20 divisé", "A divided G20"), ("Ukraine, Moyen-Orient, exclusion de l'Afrique du Sud : chaque sommet bute sur le consensus.", "Ukraine, the Middle East, South Africa's exclusion: every summit struggles to reach consensus.")),
+            (("La dette des pays pauvres", "Poor countries' debt"), ("Le cadre commun de restructuration lancé en 2020 avance lentement.", "The Common Framework for debt restructuring launched in 2020 is moving slowly.")),
+            (("Le choc énergétique", "The energy shock"), ("La fermeture du détroit d'Ormuz en 2026 a fait flamber les prix et l'inflation dans le monde entier.", "The closure of the Strait of Hormuz in 2026 sent prices and inflation soaring worldwide.")),
+            (("La place du Sud global", "The place of the Global South"), ("L'entrée de l'Union africaine en 2023 a renforcé le poids des pays du Sud.", "The African Union's entry in 2023 increased the weight of Global South countries.")),
+        ],
+        "src": [("Wikipédia, G20", "https://en.wikipedia.org/wiki/G20")],
+    },
+    "history": [
+        ("1999", ("Après la crise asiatique, première réunion des ministres des Finances à Berlin.", "After the Asian crisis, first meeting of finance ministers in Berlin.")),
+        ("2008", ("Premier sommet des dirigeants à Washington, en pleine crise financière.", "First leaders' summit in Washington, in the middle of the financial crisis.")),
+        ("2009", ("À Pittsburgh, le G20 se proclame premier forum de la coopération économique.", "In Pittsburgh, the G20 declares itself the premier forum for economic co-operation.")),
+        ("2021", ("Accord sur un impôt minimum mondial de 15 % sur les multinationales.", "Agreement on a 15% global minimum tax on multinationals.")),
+        ("2023", ("L'Union africaine devient membre au sommet de New Delhi.", "The African Union becomes a member at the New Delhi summit.")),
+        ("2025", ("Premier sommet en Afrique, à Johannesburg.", "First summit in Africa, in Johannesburg.")),
+        ("2026", ("Sommet de Miami sous présidence américaine.", "Miami summit under the US presidency.")),
+    ],
+    "lexicon": [
+        (("Troïka", "Troika"), ("Les présidences précédente, actuelle et suivante.", "The previous, current and next presidencies.")),
+        (("Sherpa", "Sherpa"), ("Représentant personnel d'un dirigeant qui négocie les textes.", "A leader's personal representative who negotiates the texts.")),
+        (("Invité permanent", "Permanent guest"), ("Pays convié à chaque sommet sans être membre, comme l'Espagne.", "A country invited to every summit without being a member, like Spain.")),
+    ],
+    "sources": [
+        (("G20, site officiel", "G20, official site"), "https://www.g20.org/"),
+        (("Wikipédia : G20", "Wikipedia: G20"), "https://en.wikipedia.org/wiki/G20"),
+        (("Wikipédia : sommet de Miami 2026", "Wikipedia: 2026 Miami summit"), "https://en.wikipedia.org/wiki/2026_G20_Miami_summit"),
+        (("Wikipédia : liste des sommets", "Wikipedia: list of summits"), "https://en.wikipedia.org/wiki/List_of_G20_summits"),
+    ],
+}

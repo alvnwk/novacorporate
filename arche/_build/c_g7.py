@@ -1,0 +1,136 @@
+"""Archè · G7. Vérifié le 6 décembre 2026."""
+from common import D6, ISSUES_I
+from c_un import ORG
+
+S = lambda *k: [x for x in [("agenda", ("Dates et actualité", "Dates and news")), ("regime", ("Le fonctionnement", "How it works")), ("gouvernent", ("Qui dirige", "Who leads")),
+                ("parlement", k[0] if k else None), ("partis", k[1] if len(k) > 1 else None), ("elections", k[2] if len(k) > 2 else None),
+                ("enjeux", ("Enjeux", "Issues")), ("histoire", ("Histoire", "History")), ("lexique", ("Lexique", "Glossary")), ("sources", ("Sources", "Sources"))] if x[1]]
+
+G7 = {
+    "name": ("G7", "G7"),
+    "date": D6,
+    "region": ORG,
+    "own_titles": True,
+    "desc": ("Le G7 en clair : sept démocraties industrialisées et l'UE, une présidence tournante, le sommet d'Évian de 2026, la présidence américaine de 2027 et les grands dossiers. Archè, une création Nova Civic.",
+             "The G7 explained: seven industrialised democracies and the EU, a rotating presidency, the 2026 Évian summit, the 2027 US presidency and the big issues. Archè, a Nova Civic creation."),
+    "flag": ["#1f3a5f", "#ffffff", "#1f3a5f"],
+    "lead": ("Un club, pas une organisation : sans traité, sans siège ni secrétariat, sept grandes démocraties industrialisées et l'Union européenne se retrouvent chaque année pour coordonner leurs positions. Le G7 ne décide rien pour les autres, mais ses engagements pèsent sur l'économie mondiale.",
+             "A club, not an organisation: with no treaty, headquarters or secretariat, seven large industrialised democracies and the European Union meet every year to coordinate their positions. The G7 decides nothing for others, but its commitments carry weight in the world economy."),
+    "facts": [
+        (("Nature", "Nature"), ("Forum informel", "Informal forum"), ("Sans traité ni secrétariat permanent", "No treaty, no permanent secretariat")),
+        (("Membres", "Members"), ("7 pays et l'UE", "7 countries and the EU"), ("Allemagne, Canada, États-Unis, France, Italie, Japon, Royaume-Uni", "Canada, France, Germany, Italy, Japan, United Kingdom, United States")),
+        (("Présidence 2026", "2026 presidency"), ("France", "France"), ("Sommet d'Évian, 15 au 17 juin 2026", "Évian summit, 15 to 17 June 2026")),
+        (("Présidence 2027", "2027 presidency"), ("États-Unis", "United States"), ("À partir du 1er janvier 2027", "From 1 January 2027")),
+        (("Décisions", "Decisions"), ("Par consensus", "By consensus"), ("Déclarations politiques, non contraignantes", "Political, non-binding statements")),
+        (("Premier sommet", "First summit"), ("Rambouillet, 1975", "Rambouillet, 1975"), ("À six, sans le Canada", "With six members, before Canada")),
+        (("Poids", "Weight"), ("Environ 10 % de la population mondiale", "About 10% of the world's population"), ("Et près de 45 % du PIB mondial", "And close to 45% of world GDP")),
+        (("Ancien membre", "Former member"), ("La Russie", "Russia"), ("G8 de 1997 à 2014, suspendue après l'annexion de la Crimée", "G8 from 1997 to 2014, suspended after annexing Crimea")),
+    ],
+    "sections": S(("Les membres", "The members"), None, ("Sommets", "Summits")),
+    "agenda": {
+        "next": [
+            {"d": ("1er janvier 2027", "1 January 2027"), "h": ("Les États-Unis prennent la présidence", "The United States takes the presidency"), "p": ("Le pays qui préside fixe les priorités, invite qui il veut et accueille le sommet des dirigeants.", "The presiding country sets priorities, invites whomever it wishes and hosts the leaders' summit."), "hot": True},
+            {"d": ("2027", "2027"), "h": ("53e sommet du G7, aux États-Unis", "53rd G7 summit, in the United States"), "p": ("Lieu et dates restent à annoncer par la Maison-Blanche.", "Venue and dates are still to be announced by the White House.")},
+            {"d": ("2028", "2028"), "h": ("Présidence du Royaume-Uni", "UK presidency"), "p": ("La présidence suit un ordre fixe : France, États-Unis, Royaume-Uni, Allemagne, Japon, Italie, Canada.", "The presidency follows a fixed order: France, United States, United Kingdom, Germany, Japan, Italy, Canada.")},
+        ],
+        "next_src": [("Wikipédia, G7", "https://en.wikipedia.org/wiki/G7")],
+        "news": [
+            {"d": ("17 juin 2026", "17 June 2026"), "h": ("Accord États-Unis–Iran signé à Versailles", "US–Iran deal signed at Versailles"), "p": ("Au dîner offert par Emmanuel Macron après le sommet, Donald Trump signe un protocole d'accord visant à mettre fin à la guerre avec l'Iran et à rouvrir le détroit d'Ormuz.", "At the dinner hosted by Emmanuel Macron after the summit, Donald Trump signs a memorandum aimed at ending the war with Iran and reopening the Strait of Hormuz.")},
+            {"d": ("15-17 juin 2026", "15-17 June 2026"), "h": ("Sommet d'Évian", "Évian summit"), "p": ("Déclarations sur l'Ukraine, le Moyen-Orient, les minerais critiques et les déséquilibres économiques. Le Brésil, l'Inde, le Kenya et la Corée du Sud étaient associés aux travaux.", "Statements on Ukraine, the Middle East, critical minerals and economic imbalances. Brazil, India, Kenya and South Korea were involved in the work.")},
+            {"d": ("Juin 2026", "June 2026"), "h": ("Alliance sur les minerais critiques", "Critical minerals alliance"), "p": ("Objectif : ramener sous 60 % d'ici 2030 la dépendance à un fournisseur unique pour les terres rares et les aimants, une mesure qui vise implicitement la Chine.", "Goal: cut dependence on any single supplier of rare earths and magnets below 60% by 2030, a measure implicitly aimed at China.")},
+            {"d": ("Juin 2025", "June 2025"), "h": ("Sommet de Kananaskis", "Kananaskis summit"), "p": ("Sous présidence canadienne, sans déclaration finale commune, signe des désaccords avec Washington.", "Under the Canadian presidency, with no joint final communiqué, a sign of disagreements with Washington.")},
+        ],
+        "src": [("Wikipédia, sommet d'Évian", "https://en.wikipedia.org/wiki/52nd_G7_summit"), ("Élysée, G7 Évian", "https://www.elysee.fr/en/G7evian")],
+    },
+    "regime": {
+        "intro": ("Le G7 fonctionne par réunions, pas par institutions : un sommet annuel des dirigeants, préparé toute l'année par des émissaires et des ministres.", "The G7 works through meetings, not institutions: an annual leaders' summit, prepared all year by envoys and ministers."),
+        "cards": [
+            {"k": ("La présidence", "The presidency"), "h": ("Un an, par rotation", "One year, by rotation"), "p": ("Elle fixe l'ordre du jour, invite des pays et des organisations, et organise le sommet.", "Sets the agenda, invites countries and organisations, and organises the summit.")},
+            {"k": ("Le sommet", "The summit"), "h": ("Les dirigeants", "The leaders"), "p": ("Deux ou trois jours de discussions, souvent conclus par une déclaration commune ou des déclarations thématiques.", "Two or three days of talks, often ending with a joint communiqué or thematic statements.")},
+            {"k": ("Les sherpas", "Sherpas"), "h": ("Les émissaires", "The envoys"), "p": ("Un conseiller par dirigeant négocie les textes pendant des mois avant le sommet.", "One adviser per leader negotiates the texts for months before the summit.")},
+            {"k": ("Les réunions ministérielles", "Ministerial meetings"), "h": ("Finances, Affaires étrangères…", "Finance, foreign affairs…"), "p": ("Les ministres des Finances et les banquiers centraux se réunissent depuis 1987.", "Finance ministers and central bankers have met since 1987.")},
+            {"k": ("L'Union européenne", "The European Union"), "h": ("Un membre « non énuméré »", "A “non-enumerated” member"), "p": ("Représentée par les présidents de la Commission et du Conseil européen, sans assurer la présidence.", "Represented by the Presidents of the Commission and the European Council, without holding the presidency.")},
+            {"k": ("Les invités", "Guests"), "h": ("Au choix de l'hôte", "At the host's choice"), "p": ("Pays émergents, Ukraine, organisations internationales : la liste change chaque année.", "Emerging countries, Ukraine, international organisations: the list changes every year.")},
+        ],
+        "callout": ("Le G7 n'a aucun pouvoir juridique : ses décisions n'engagent que politiquement les gouvernements qui les signent.", "The G7 has no legal powers: its decisions bind only politically the governments that sign them."),
+        "src": [("Wikipédia, G7", "https://en.wikipedia.org/wiki/G7")],
+    },
+    "gov": {
+        "intro": ("Les dirigeants qui siègent au G7 au 6 décembre 2026.", "The leaders sitting in the G7 on 6 December 2026."),
+        "people": [
+            {"role": ("Président de la République, présidence 2026", "President of France, 2026 presidency"), "name": "Emmanuel Macron", "photo": "_macron",
+             "text": ("Il a accueilli le sommet d'Évian en juin, son dernier en tant que président en exercice du G7 : son mandat s'achève en 2027.", "He hosted the Évian summit in June, his last as G7 president: his term ends in 2027."),
+             "facts": [(("Présidence", "Presidency"), ("Jusqu'au 31 décembre 2026", "Until 31 December 2026"))]},
+            {"role": ("Président des États-Unis, présidence 2027", "President of the United States, 2027 presidency"), "name": "Donald Trump", "photo": "Donald Trump",
+             "text": ("Il présidera le G7 en 2027, en plus du G20 qu'il accueille à Miami en décembre 2026.", "He will chair the G7 in 2027, on top of the G20 he hosts in Miami in December 2026."),
+             "facts": [(("Présidence", "Presidency"), ("À partir du 1er janvier 2027", "From 1 January 2027"))]},
+        ],
+        "list_h": ("Les dirigeants du G7", "The G7 leaders"),
+        "list_i": ("Chefs d'État ou de gouvernement au 6 décembre 2026.", "Heads of state or government on 6 December 2026."),
+        "list": [
+            ("Friedrich Merz", ("Chancelier", "Chancellor"), ("Allemagne", "Germany")),
+            ("Mark Carney", ("Premier ministre", "Prime Minister"), "Canada"),
+            ("Donald Trump", ("Président", "President"), ("États-Unis", "United States")),
+            ("Emmanuel Macron", ("Président", "President"), "France"),
+            ("Giorgia Meloni", ("Présidente du Conseil", "Prime Minister"), ("Italie", "Italy")),
+            ("Sanae Takaichi", ("Première ministre", "Prime Minister"), ("Japon", "Japan")),
+            ("Andy Burnham", ("Premier ministre", "Prime Minister"), ("Royaume-Uni", "United Kingdom")),
+            ("Ursula von der Leyen", ("Présidente de la Commission", "Commission President"), ("Union européenne", "European Union")),
+            ("António Costa", ("Président du Conseil européen", "European Council President"), ("Union européenne", "European Union")),
+        ],
+        "callout": ("Andy Burnham a remplacé Keir Starmer à la tête du gouvernement britannique en juillet 2026 : c'est Keir Starmer qui siégeait à Évian.", "Andy Burnham replaced Keir Starmer as British Prime Minister in July 2026: Keir Starmer attended the Évian summit."),
+        "src": [("Wikipédia, sommet d'Évian, participants", "https://en.wikipedia.org/wiki/52nd_G7_summit")],
+    },
+    "parl": {
+        "intro": ("Chaque point est un membre. Survolez-le (ou touchez-le sur téléphone) pour voir lequel.", "Each dot is a member. Hover over it (or tap it on a phone) to see which one."),
+        "chambers": [{
+            "name": ("Table du G7", "The G7 table"), "meta": ("sept pays et l'UE", "seven countries and the EU"), "rows": 2,
+            "maj_t": ("Pas de vote : les textes sont adoptés par consensus, ou ne le sont pas.", "No votes: texts are adopted by consensus, or not at all."),
+            "groups": [["CA", "Canada", 1, "#d52b1e"], ["US", ("États-Unis", "United States"), 1, "#3c3b6e"], ["UK", ("Royaume-Uni", "United Kingdom"), 1, "#012169"], ["FR", "France", 1, "#0055a4"],
+                       ["DE", ("Allemagne", "Germany"), 1, "#222222"], ["IT", ("Italie", "Italy"), 1, "#009246"], ["JP", ("Japon", "Japan"), 1, "#bc002d"], ["UE", ("Union européenne", "European Union"), 1, "#ffcc00"]],
+            "note": ("L'UE participe à toutes les réunions mais ne compte pas parmi les « sept ».", "The EU attends every meeting but is not counted among the “seven”."),
+        }],
+    },
+    "elections": {
+        "intro": ("Personne n'est élu au G7 : on y entre en devenant chef d'État ou de gouvernement d'un pays membre.", "Nobody is elected to the G7: you join by becoming head of state or government of a member country."),
+        "list": [
+            {"k": ("52e sommet, Évian, juin 2026", "52nd summit, Évian, June 2026"), "h": ("Évian, deuxième fois", "Évian, for the second time"),
+             "p": ("Première ville française à accueillir deux sommets, après le G8 de 2003. Le sommet a été décalé d'un jour pour ne pas tomber le jour de l'anniversaire de Donald Trump.",
+                   "The first French town to host two summits, after the 2003 G8. The summit was moved by a day so as not to fall on Donald Trump's birthday."),
+             "src": [("Wikipédia, 52e sommet", "https://en.wikipedia.org/wiki/52nd_G7_summit")]},
+            {"k": ("Exclusion de la Russie, 2014", "Russia's exclusion, 2014"), "h": ("Du G8 au G7", "From G8 to G7"),
+             "p": ("Après l'annexion de la Crimée, les sept autres membres ont boycotté le sommet de Sotchi et repris le format à sept.",
+                   "After the annexation of Crimea, the other seven members boycotted the Sochi summit and returned to meeting as seven."),
+             "src": [("Wikipédia, G8", "https://en.wikipedia.org/wiki/Group_of_Eight")]},
+        ],
+    },
+    "issues": {
+        "intro": ISSUES_I,
+        "list": [
+            (("L'unité avec Washington", "Unity with Washington"), ("Droits de douane, Groenland, Ukraine : les désaccords avec l'administration Trump rendent les déclarations communes plus rares et plus courtes.", "Tariffs, Greenland, Ukraine: disagreements with the Trump administration make joint statements rarer and shorter.")),
+            (("L'énergie et le Moyen-Orient", "Energy and the Middle East"), ("La guerre avec l'Iran et la fermeture du détroit d'Ormuz en 2026 ont provoqué une crise des carburants mondiale.", "The war with Iran and the closure of the Strait of Hormuz in 2026 triggered a global fuel crisis.")),
+            (("La Chine", "China"), ("Minerais critiques, surcapacités industrielles, contrôles à l'exportation : le G7 cherche à réduire ses dépendances.", "Critical minerals, industrial overcapacity, export controls: the G7 is trying to reduce its dependencies.")),
+            (("La représentativité", "Representativeness"), ("Les pays émergents du G20 et des BRICS pèsent de plus en plus lourd dans l'économie mondiale.", "Emerging economies in the G20 and BRICS weigh more and more in the world economy.")),
+        ],
+        "src": [("Wikipédia, G7", "https://en.wikipedia.org/wiki/G7")],
+    },
+    "history": [
+        ("1975", ("Valéry Giscard d'Estaing réunit six pays à Rambouillet après le choc pétrolier.", "Valéry Giscard d'Estaing gathers six countries at Rambouillet after the oil shock.")),
+        ("1976", ("Le Canada rejoint le groupe : naissance du G7.", "Canada joins: the G7 is born.")),
+        ("1977", ("La Communauté européenne est invitée à tous les sommets.", "The European Community is invited to every summit.")),
+        ("1997", ("La Russie devient membre : le G8.", "Russia becomes a member: the G8.")),
+        ("2008", ("La crise financière fait émerger le G20 comme forum principal.", "The financial crisis makes the G20 the main forum.")),
+        ("2014", ("Suspension de la Russie après l'annexion de la Crimée.", "Russia is suspended after annexing Crimea.")),
+        ("2026", ("Sommet d'Évian sous présidence française.", "Évian summit under the French presidency.")),
+    ],
+    "lexicon": [
+        (("Sherpa", "Sherpa"), ("Représentant personnel d'un dirigeant chargé de préparer le sommet.", "A leader's personal representative who prepares the summit.")),
+        (("Communiqué", "Communiqué"), ("Déclaration finale adoptée par tous les dirigeants.", "The final statement adopted by all leaders.")),
+        (("Outreach", "Outreach"), ("Sessions élargies avec des pays et organisations invités.", "Wider sessions with invited countries and organisations.")),
+    ],
+    "sources": [
+        (("Élysée, présidence française du G7", "Élysée, French G7 presidency"), "https://www.elysee.fr/en/G7evian"),
+        (("Wikipédia : G7", "Wikipedia: G7"), "https://en.wikipedia.org/wiki/G7"),
+        (("Wikipédia : 52e sommet du G7", "Wikipedia: 52nd G7 summit"), "https://en.wikipedia.org/wiki/52nd_G7_summit"),
+    ],
+}
