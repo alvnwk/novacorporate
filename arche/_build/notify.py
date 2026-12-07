@@ -3,6 +3,7 @@
 
   python3 arche/_build/notify.py news      actualité politique mondiale (Wikipédia, « Current events »)
   python3 arche/_build/notify.py agenda    rappels du calendrier : échéances d'aujourd'hui et de demain
+  python3 arche/_build/notify.py verify    le dimanche : fiches à revérifier (arche/verification.json)
   ajouter --dry pour tout afficher sans rien envoyer.
 
 Le sujet ntfy privé est lu dans la variable d'environnement NTFY_TOPIC (secret GitHub).
@@ -233,6 +234,37 @@ def agenda():
              click=SITE + r.url(x["k"]) + "#agenda", priority=4 if (x["el"] or x["hot"]) else 3)
 
 
+def verify():
+    """Fiches dont la date de vérification a plus de 7 jours (en retard) ou 5 à 7 jours (bientôt).
+    Mêmes règles que l'onglet « To re-check » de l'espace Archè du SaaS (saas/assets/arche-admin.js)."""
+    pages = json.loads((HERE.parent / "verification.json").read_text(encoding="utf-8"))["pages"]
+    today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1)).date()
+    late, soon = [], []
+    for p in pages:
+        age = (today - dt.date.fromisoformat(p["date"])).days
+        name = p["name"][0] + (" (à propos)" if p.get("about") else "")
+        if age > 7:
+            late.append((age, name))
+        elif age >= 5:
+            soon.append((age, name))
+    late.sort(key=lambda x: (-x[0], B.norm(x[1]))); soon.sort(key=lambda x: (-x[0], B.norm(x[1])))
+    click = SITE + "/saas/arche/#recheck"
+    if not late and not soon:
+        send("✅ Archè · tout est à jour", f"Les {len(pages)} fiches ont été vérifiées il y a moins de 5 jours.", click=click, tags=["white_check_mark"], priority=2)
+        return
+    def lines(xs, n=12):
+        out = [f"• {name} : vérifiée il y a {age} jours" for age, name in xs[:n]]
+        return out + ([f"… et {len(xs) - n} autres"] if len(xs) > n else [])
+    msg = []
+    if late:
+        msg += [f"En retard ({len(late)}) :"] + lines(late)
+    if soon:
+        msg += ([""] if msg else []) + [f"Bientôt ({len(soon)}) :"] + lines(soon, 8)
+    title = f"🔎 Archè · {len(late)} fiche{'s' if len(late) > 1 else ''} à revérifier" if late else f"🔎 Archè · {len(soon)} fiche{'s' if len(soon) > 1 else ''} à revérifier bientôt"
+    print(f"{len(late)} en retard, {len(soon)} bientôt.")
+    send(title, "\n".join(msg), click=click, tags=["mag"], priority=4 if late else 3)
+
+
 if __name__ == "__main__":
     mode = next((a for a in sys.argv[1:] if not a.startswith("--")), "news")
-    {"news": news, "agenda": agenda}[mode]()
+    {"news": news, "agenda": agenda, "verify": verify}[mode]()
