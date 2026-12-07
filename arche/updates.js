@@ -8,11 +8,10 @@
   var H = new Intl.DateTimeFormat(L, { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" });
   var T = FR ? { fr: "Version française", en: "Version anglaise", at: " à ", load: "Chargement…", fail: "Impossible de charger les modifications.",
                  none: "Aucune modification de contenu à afficher.", cut: function (n) { return n + " ligne" + (n > 1 ? "s" : "") + " de plus non affichée" + (n > 1 ? "s" : "") + "."; },
-                 gh: "Voir sur GitHub ↗", bin: "Fichier binaire modifié" }
+                 bin: "Fichier binaire modifié" }
              : { fr: "French version", en: "English version", at: " at ", load: "Loading…", fail: "Could not load the changes.",
                  none: "No content change to show.", cut: function (n) { return n + " more line" + (n > 1 ? "s" : "") + " not shown."; },
-                 gh: "View on GitHub ↗", bin: "Binary file changed" };
-  var REPO = "https://github.com/alvnwk/novacorporate/commit/";
+                 bin: "Binary file changed" };
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function hh(d) { var t = H.format(d); return FR ? t.replace(":", " h ") : t; }
   function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
@@ -81,7 +80,6 @@
       var hd = el("div", "dv-h");
       hd.appendChild(el("b", null, paths.length > 1 ? (p.indexOf("/arche/fr/") === 0 ? T.fr : T.en) : ""));
       hd.appendChild(el("span", "dv-t", cap(D.format(d)) + T.at + hh(d)));
-      var gh = el("a", "dv-gh", T.gh); gh.href = REPO + x.c; gh.target = "_blank"; gh.rel = "noopener"; hd.appendChild(gh);
       sec.appendChild(hd);
       if (x.m) sec.appendChild(el("p", "dv-m", x.m));
       if (!x.f.length) sec.appendChild(el("p", "dv-m", T.none));

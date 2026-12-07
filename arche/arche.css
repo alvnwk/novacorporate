@@ -479,7 +479,6 @@ a.cmp4i:hover{border-color:var(--goldf)}
 .dv-h{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
 .dv-h b{color:var(--ink)}
 .dv-t{color:var(--soft)}
-.dv-gh{margin-left:auto;color:var(--gold);font-size:13px;text-decoration:none}
 .dv-m{margin:6px 0 0;color:var(--mute);font-size:13.5px}
 .df{margin-top:12px;border:1px solid #d0d7de;border-radius:10px;overflow:hidden;background:#fff}
 .df-p{margin:0;padding:8px 12px;background:#f6f8fa;border-bottom:1px solid #d0d7de;font:600 12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1f2328;word-break:break-all}
