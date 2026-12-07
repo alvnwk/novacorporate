@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "22"
+V = "23"
 
 
 def norm(t):
@@ -101,6 +101,11 @@ UI = {
 def ui(r, k, **kw):
     s = r.t(UI[k])
     return s.format(**kw) if kw else s
+
+
+def upd_link(r, anchor):
+    """Lien du bandeau vers la page « Dernières modifications », ouverte sur la page en cours."""
+    return f' <a href="{r.url("updates")}#{anchor}">{r.t(("Voir les dernières modifications", "See the latest changes"))}</a>'
 
 
 HAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v10.5l-1.8-1.8a1.6 1.6 0 0 0-2.3 2.3l4.6 4.6c.9.9 2 1.4 3.3 1.4H15a5 5 0 0 0 5-5v-3.5a1.5 1.5 0 0 0-3 0V11a1.5 1.5 0 0 0-3 0v-.5a1.5 1.5 0 0 0-3 0V3a1 1 0 0 0-2 0z"/></svg>'
@@ -316,7 +321,7 @@ def about_page(slug, lang):
     title = r.t(("{n} : histoire et rôle réel · Archè", "{n}: history and real role · Archè")).format(n=name)
     desc = r.t(a["lead"])
     o = [head(r, title, desc, path, alt)]
-    o.append(f'<p class="notice" role="note">{ui(r, "notice", d=date)}</p>\n\n')
+    o.append(f'<p class="notice" role="note">{ui(r, "notice", d=date)}{upd_link(r, slug + "-about")}</p>\n\n')
     o.append(header(r, name, alt, r.t(("À propos", "About"))))
     home = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
     flag = "".join(f'<span style="background:{c}"></span>' for c in d["flag"])
@@ -389,7 +394,7 @@ def country_page(slug, d, lang):
     date = r.t(d.get("date", C.DATE))
     title = r.t(("{n} : la vie politique expliquée · Archè", "{n}: politics explained · Archè")).format(n=name)
     o = [head(r, title, r.t(d["desc"]), path, alt)]
-    o.append(f'<p class="notice" role="note">{ui(r, "notice", d=date)}</p>\n\n')
+    o.append(f'<p class="notice" role="note">{ui(r, "notice", d=date)}{upd_link(r, slug)}</p>\n\n')
     o.append(header(r, name, alt, name))
     flag = "".join(f'<span style="background:{c}"></span>' for c in d["flag"])
     facts = "".join(f"<div><dt>{e(r.t(k))}</dt><dd>{e(r.t(v))}<small>{e(r.t(s))}</small></dd></div>" for k, v, s in d["facts"])
@@ -603,7 +608,7 @@ def compare_page(lang):
     desc = r.t(("Régime, chef de l'État, gouvernement, parlement et prochaines élections, côte à côte, pour tous les pays d'Archè.",
                 "System, head of state, government, parliament and next elections, side by side, for every country in Archè."))
     o = [head(r, title, desc, path, alt)]
-    o.append(f'<p class="notice" role="note">{ui(r, "notice", d=r.t(C.DATE))}</p>\n\n')
+    o.append(f'<p class="notice" role="note">{ui(r, "notice", d=r.t(C.DATE))}{upd_link(r, "compare")}</p>\n\n')
     o.append(header(r, "", alt, r.t(("Comparer", "Compare"))))
     keys = [k for k in C.ORDER if k in C.CMP]
     home = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
@@ -694,7 +699,7 @@ def home_page(lang):
     desc = r.t(("Archè explique la vie politique de chaque pays : régime, institutions, partis, élections et enjeux, avec des sources officielles. Une création Nova Civic.",
                 "Archè explains each country's politics: system, institutions, parties, elections and issues, with official sources. A Nova Civic creation."))
     o = [head(r, title, desc, path, alt)]
-    o.append(f'<p class="notice" role="note">{r.t(C.HOME["notice"])}</p>\n\n')
+    o.append(f'<p class="notice" role="note">{r.t(C.HOME["notice"])}{upd_link(r, "home")}</p>\n\n')
     o.append(header(r, "", alt, ""))
     def dname(k):
         return r.t(C.CMP[k]["name"]) if k in C.CMP else r.t(C.COUNTRIES[k]["name"])
@@ -858,7 +863,7 @@ def calendar_page(lang):
                 "Every upcoming election and key political date in the countries and organisations covered by Archè, by date, with its source."))
     items = calendar_items(r)
     o = [head(r, title, desc, path, alt)]
-    o.append(f'<p class="notice" role="note">{ui(r, "notice", d=r.t(C.HOME_NEWS["updated"]))}</p>\n\n')
+    o.append(f'<p class="notice" role="note">{ui(r, "notice", d=r.t(C.HOME_NEWS["updated"]))}{upd_link(r, "calendar")}</p>\n\n')
     o.append(header(r, "", alt, r.t(("Calendrier", "Calendar"))))
     home = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
     years = {}
@@ -957,10 +962,10 @@ def updates_page(lang):
         iso = max(isos, key=lambda x: datetime.fromisoformat(x))
         return (iso,) + _upd_fmt(r, iso)
 
-    def tile(name, href, paths, note=""):
+    def tile(name, href, paths, note="", anchor=""):
         iso, d, h = stamp(paths)
         n = f'<i class="un">{e(note)}</i>' if note else ""
-        return (f'<details class="upd" data-p="{" ".join(paths)}"><summary><span class="un-w"><b>{e(name)}</b>{n}</span>'
+        return (f'<details class="upd"{f' id="{anchor}"' if anchor else ""} data-p="{" ".join(paths)}"><summary><span class="un-w"><b>{e(name)}</b>{n}</span>'
                 f'<time datetime="{e(iso)}"><span class="ud">{e(d)}</span><span class="uh">{e(h)}</span></time><i class="chev" aria-hidden="true"></i></summary>'
                 f'<div class="upd-b"><p class="upd-open"><a href="{href}">{r.t(("Ouvrir la page", "Open the page"))} →</a></p><div class="upd-d"></div></div></details>')
 
@@ -972,15 +977,15 @@ def updates_page(lang):
     for gname, keys in C.GROUPS:
         items = []
         for k in keys:
-            items.append((dname(k), tile(dname(k), r.url(k), [fr.url(k), en.url(k)])))
+            items.append((dname(k), tile(dname(k), r.url(k), [fr.url(k), en.url(k)], anchor=k)))
             if k in C.ABOUT:
-                items.append((dname(k) + " 2", tile(dname(k), about_url(r, k), [about_url(fr, k), about_url(en, k)], about_note)))
+                items.append((dname(k) + " 2", tile(dname(k), about_url(r, k), [about_url(fr, k), about_url(en, k)], about_note, k + "-about")))
         items.sort(key=lambda x: norm(x[0]))
         groups.append(f'<div class="grp"><h3 class="sub">{e(r.t(gname))} <span style="font-weight:400;color:var(--mute)">· {len(items)}</span></h3>'
                       f'<div class="updl">{"".join(t for _, t in items)}</div></div>')
-    gen = [(r.t(("Accueil", "Home")), home, ["/arche/fr/home/", "/arche/home/"]),
-           (r.t(("Calendrier des élections", "Election calendar")), r.url("calendar"), [fr.url("calendar"), en.url("calendar")]),
-           (r.t(("Comparer les pays", "Compare countries")), r.url("compare"), [fr.url("compare"), en.url("compare")])]
+    gen = [(r.t(("Accueil", "Home")), home, ["/arche/fr/home/", "/arche/home/"], "", "home"),
+           (r.t(("Calendrier des élections", "Election calendar")), r.url("calendar"), [fr.url("calendar"), en.url("calendar")], "", "calendar"),
+           (r.t(("Comparer les pays", "Compare countries")), r.url("compare"), [fr.url("compare"), en.url("compare")], "", "compare")]
     gen.sort(key=lambda x: norm(x[0]))
     groups.insert(0, f'<div class="grp"><h3 class="sub">{r.t(("Pages générales", "General pages"))} <span style="font-weight:400;color:var(--mute)">· {len(gen)}</span></h3>'
                      f'<div class="updl">{"".join(tile(*g) for g in gen)}</div></div>')

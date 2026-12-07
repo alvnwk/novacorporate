@@ -111,4 +111,14 @@
       }).catch(function () { box.textContent = T.fail; diffs = null; });
     });
   });
+
+  // Arrivée depuis le bandeau d'une page (#germany, #home…) : ouvrir son menu et le montrer
+  function fromHash() {
+    var id = decodeURIComponent(location.hash.slice(1)), det = id && document.getElementById(id);
+    if (!det || det.tagName !== "DETAILS") return;
+    det.open = true;
+    det.scrollIntoView({ block: "start" });
+  }
+  fromHash();
+  addEventListener("hashchange", fromHash);
 })();
