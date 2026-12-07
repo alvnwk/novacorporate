@@ -721,7 +721,7 @@ def home_page(lang):
     <h1 class="t">{r.t(('Comprendre qui gouverne, et comment.', 'Understand who governs, and how.'))}</h1>
     <p class="lead">{r.t(C.HOME['lead'])}</p>
     <dl class="facts">{facts}</dl>
-    <div class="tools"><a class="btn" href="#pays">{r.t(('Choisir un pays', 'Choose a country'))}</a><a class="btn" href="{r.url('compare')}">{r.t(('Comparer les pays', 'Compare countries'))}</a><a class="btn" href="{r.url('calendar')}">{r.t(('Calendrier des élections', 'Election calendar'))}</a><a class="btn" href="{r.url('france')}#trouver">{r.t(('Trouver mes élus (France)', 'Find my representatives (France)'))}</a></div>
+    <div class="tools"><a class="btn" href="#pays">{r.t(('Choisir un pays', 'Choose a country'))}</a><a class="btn" href="{r.url('compare')}">{r.t(('Comparer les pays', 'Compare countries'))}</a><a class="btn" href="{r.url('calendar')}">{r.t(('Calendrier des élections', 'Election calendar'))}</a><a class="btn" href="{r.url('france')}#trouver">{r.t(('Trouver mes élus (France)', 'Find my representatives (France)'))}</a><a class="btn" href="{r.url('updates')}">{r.t(('Dernières modifications', 'Latest changes'))}</a></div>
   </div>
 </div>
 
