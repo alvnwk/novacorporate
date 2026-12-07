@@ -81,7 +81,8 @@
       hd.appendChild(el("b", null, paths.length > 1 ? (p.indexOf("/arche/fr/") === 0 ? T.fr : T.en) : ""));
       hd.appendChild(el("span", "dv-t", cap(D.format(d)) + T.at + hh(d)));
       sec.appendChild(hd);
-      if (x.m) sec.appendChild(el("p", "dv-m", x.m));
+      // le message de la modification est écrit en français : il n'est affiché que sur la version française
+      if (x.m && FR) sec.appendChild(el("p", "dv-m", x.m));
       if (!x.f.length) sec.appendChild(el("p", "dv-m", T.none));
       x.f.forEach(function (f) {
         var w = el("div", "df");
