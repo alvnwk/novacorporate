@@ -75,6 +75,14 @@ from c_mx import MX
 from c_dz import DZ
 from c_ma import MA
 from c_mg import MG
+from c_ir import IR
+from c_iq import IQ
+from c_lb import LB
+from c_sn import SN
+from c_cg import CG
+from c_bf import BF
+from c_au import AU
+from c_bn import BN
 from c_euinst import EUCO, CONSEIL, COMMISSION, PARLEMENT
 from c_about import ABOUT
 
@@ -155,19 +163,27 @@ SLUGS = {
     "algeria": ("algerie", "algeria"),
     "morocco": ("maroc", "morocco"),
     "madagascar": ("madagascar", "madagascar"),
+    "iran": ("iran", "iran"),
+    "iraq": ("irak", "iraq"),
+    "lebanon": ("liban", "lebanon"),
+    "senegal": ("senegal", "senegal"),
+    "congo": ("congo", "congo"),
+    "burkina-faso": ("burkina-faso", "burkina-faso"),
+    "australia": ("australie", "australia"),
+    "brunei": ("brunei", "brunei"),
     "compare": ("comparer", "compare"),
     "calendar": ("calendrier", "calendar"),
 }
 
-COUNTRIES = {"germany": DE, "uk": UK, "spain": ES, "italy": IT, "eu": EU, "usa": US, "israel": IL, "russia": RU, "netherlands": NL, "belgium": BE, "poland": PL, "portugal": PT, "sweden": SE, "austria": AT, "greece": GR, "denmark": DK, "finland": FI, "ireland": IE, "czechia": CZ, "hungary": HU, "romania": RO, "switzerland": CH, "norway": NO, "bulgaria": BG, "croatia": HR, "cyprus": CY, "estonia": EE, "latvia": LV, "lithuania": LT, "luxembourg": LU, "malta": MT, "slovakia": SK, "slovenia": SI, "iceland": IS, "ukraine": UA, "moldova": MD, "belarus": BY, "serbia": RS, "bosnia": BA, "montenegro": ME, "north-macedonia": MK, "albania": AL, "kosovo": XK, "andorra": AD, "monaco": MC, "san-marino": SM, "liechtenstein": LI, "vatican": VA, "turkey": TR, "georgia": GE, "armenia": AM, "azerbaijan": AZ, "un": UN, "nato": NATO, "coe": COE, "osce": OSCE, "icc": ICC, "g7": G7, "g20": G20, "imf": IMF, "wb": WB, "wto": WTO, "oecd": OECD, "china": CN, "japan": JP, "canada": CA, "mexico": MX, "algeria": DZ, "morocco": MA, "madagascar": MG, "euco": EUCO, "council": CONSEIL, "commission": COMMISSION, "ep": PARLEMENT}
-ORDER = ["france", "germany", "uk", "spain", "italy", "usa", "israel", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece", "denmark", "finland", "ireland", "czechia", "hungary", "romania", "switzerland", "norway", "bulgaria", "croatia", "cyprus", "estonia", "latvia", "lithuania", "luxembourg", "malta", "slovakia", "slovenia", "iceland", "ukraine", "moldova", "belarus", "serbia", "bosnia", "montenegro", "north-macedonia", "albania", "kosovo", "andorra", "monaco", "san-marino", "liechtenstein", "vatican", "turkey", "georgia", "armenia", "azerbaijan", "canada", "mexico", "china", "japan", "algeria", "morocco", "madagascar", "un", "eu", "nato", "coe", "osce", "icc", "g7", "g20", "imf", "wb", "wto", "oecd"]
+COUNTRIES = {"germany": DE, "uk": UK, "spain": ES, "italy": IT, "eu": EU, "usa": US, "israel": IL, "russia": RU, "netherlands": NL, "belgium": BE, "poland": PL, "portugal": PT, "sweden": SE, "austria": AT, "greece": GR, "denmark": DK, "finland": FI, "ireland": IE, "czechia": CZ, "hungary": HU, "romania": RO, "switzerland": CH, "norway": NO, "bulgaria": BG, "croatia": HR, "cyprus": CY, "estonia": EE, "latvia": LV, "lithuania": LT, "luxembourg": LU, "malta": MT, "slovakia": SK, "slovenia": SI, "iceland": IS, "ukraine": UA, "moldova": MD, "belarus": BY, "serbia": RS, "bosnia": BA, "montenegro": ME, "north-macedonia": MK, "albania": AL, "kosovo": XK, "andorra": AD, "monaco": MC, "san-marino": SM, "liechtenstein": LI, "vatican": VA, "turkey": TR, "georgia": GE, "armenia": AM, "azerbaijan": AZ, "un": UN, "nato": NATO, "coe": COE, "osce": OSCE, "icc": ICC, "g7": G7, "g20": G20, "imf": IMF, "wb": WB, "wto": WTO, "oecd": OECD, "china": CN, "japan": JP, "canada": CA, "mexico": MX, "algeria": DZ, "morocco": MA, "madagascar": MG, "iran": IR, "iraq": IQ, "lebanon": LB, "senegal": SN, "congo": CG, "burkina-faso": BF, "australia": AU, "brunei": BN, "euco": EUCO, "council": CONSEIL, "commission": COMMISSION, "ep": PARLEMENT}
+ORDER = ["france", "germany", "uk", "spain", "italy", "usa", "israel", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece", "denmark", "finland", "ireland", "czechia", "hungary", "romania", "switzerland", "norway", "bulgaria", "croatia", "cyprus", "estonia", "latvia", "lithuania", "luxembourg", "malta", "slovakia", "slovenia", "iceland", "ukraine", "moldova", "belarus", "serbia", "bosnia", "montenegro", "north-macedonia", "albania", "kosovo", "andorra", "monaco", "san-marino", "liechtenstein", "vatican", "turkey", "georgia", "armenia", "azerbaijan", "canada", "mexico", "china", "japan", "algeria", "morocco", "madagascar", "burkina-faso", "congo", "senegal", "iran", "iraq", "lebanon", "australia", "brunei", "un", "eu", "nato", "coe", "osce", "icc", "g7", "g20", "imf", "wb", "wto", "oecd"]
 
 GROUPS = [
     (("Europe", "Europe"), ["france", "germany", "uk", "spain", "italy", "russia", "netherlands", "belgium", "poland", "portugal", "sweden", "austria", "greece", "denmark", "finland", "ireland", "czechia", "hungary", "romania", "switzerland", "norway", "bulgaria", "croatia", "cyprus", "estonia", "latvia", "lithuania", "luxembourg", "malta", "slovakia", "slovenia", "iceland", "ukraine", "moldova", "belarus", "serbia", "bosnia", "montenegro", "north-macedonia", "albania", "kosovo", "andorra", "monaco", "san-marino", "liechtenstein", "vatican", "turkey", "georgia", "armenia", "azerbaijan"]),
     (("Amériques", "Americas"), ["usa", "canada", "mexico"]),
-    (("Asie", "Asia"), ["china", "japan"]),
-    (("Afrique", "Africa"), ["algeria", "madagascar", "morocco"]),
-    (("Moyen-Orient", "Middle East"), ["israel"]),
+    (("Asie et Océanie", "Asia and Oceania"), ["australia", "brunei", "china", "japan"]),
+    (("Afrique", "Africa"), ["algeria", "burkina-faso", "congo", "madagascar", "morocco", "senegal"]),
+    (("Moyen-Orient", "Middle East"), ["iran", "iraq", "israel", "lebanon"]),
     (("Organisations internationales", "International organisations"), ["un", "eu", "nato", "coe", "osce", "icc", "g7", "g20", "imf", "wb", "wto", "oecd"]),
     (("Institutions de l'UE", "EU institutions"), ["euco", "council", "commission", "ep"]),
 ]
@@ -183,7 +199,7 @@ HOME_NEWS = {
              ("germany", "Federal presidential election"), ("estonia", "General election"), ("mexico", "Midterm elections")],
 }
 GROUP_LEAD = {"Europe": ["france", "germany", "uk", "italy"], "International organisations": ["un", "eu", "nato", "coe"], "EU institutions": ["euco", "council", "commission", "ep"]}
-SEARCH_ALIASES = {"uk": "Grande-Bretagne Angleterre Britain England", "usa": "USA Amerique America", "eu": "UE EU Bruxelles Brussels", "czechia": "Republique tcheque Czech Republic",
+SEARCH_ALIASES = {"iran": "Teheran Tehran Perse Persia Khamenei Pezeshkian", "iraq": "Iraq Irak Bagdad Baghdad Kurdistan", "lebanon": "Liban Lebanon Beyrouth Beirut Hezbollah Aoun Salam", "senegal": "Senegal Dakar Sonko Faye", "congo": "Congo-Brazzaville Republique du Congo Republic of the Congo Brazzaville Sassou", "burkina-faso": "Burkina Ouagadougou Traore", "australia": "Australie Canberra Albanese", "brunei": "Brunei Darussalam Bandar Seri Begawan Bolkiah", "uk": "Grande-Bretagne Angleterre Britain England", "usa": "USA Amerique America", "eu": "UE EU Bruxelles Brussels", "czechia": "Republique tcheque Czech Republic",
                   "netherlands": "Hollande Holland", "north-macedonia": "Macedonia Macedoine", "bosnia": "Bosnie Bosnia", "belarus": "Bielorussie Belarus Bielorussia", "un": "ONU UN United Nations Nations unies Conseil de securite Security Council Guterres", "nato": "NATO OTAN Alliance atlantique North Atlantic Treaty Organization Rutte", "coe": "Conseil de l Europe Council of Europe Strasbourg CEDH ECHR Cour europeenne des droits de l homme", "osce": "OSCE OSZE Organisation pour la securite et la cooperation en Europe Organization for Security and Co-operation in Europe", "g7": "G7 G8 groupe des sept Group of Seven", "g20": "G20 groupe des vingt Group of Twenty", "imf": "FMI IMF Fonds monetaire international International Monetary Fund Georgieva", "wb": "Banque mondiale World Bank BIRD IBRD Banga", "wto": "OMC WTO Organisation mondiale du commerce World Trade Organization", "oecd": "OCDE OECD PISA Organisation de cooperation et de developpement economiques", "icc": "CPI ICC Cour penale internationale International Criminal Court La Haye Hague", "turkey": "Turkiye Turkey Turquie", "china": "Chine RPC PRC Pekin Beijing Xi Jinping", "japan": "Japon Nippon Tokyo Takaichi", "canada": "Ottawa Carney Quebec", "mexico": "Mexique Mexico Sheinbaum", "algeria": "Algerie Alger Algiers Tebboune", "morocco": "Maroc Rabat Maroc Mohammed VI", "vatican": "Saint-Siege Holy See Vatican City Cite du Vatican pape pope", "euco": "Conseil europeen European Council sommet summit Costa dirigeants leaders", "council": "Conseil de l UE Conseil des ministres Council of the EU Council of Ministers Coreper presidence tournante rotating presidency", "commission": "Commission europeenne European Commission von der Leyen commissaires commissioners Berlaymont", "ep": "Parlement europeen European Parliament PE EP eurodeputes MEP Metsola Strasbourg hemicycle"}
 CMP_DEFAULT = ["france", "germany", "uk", "spain", "italy", "eu"]
 
@@ -342,10 +358,10 @@ HOME = {
              "For each country: the system in plain words, the people in power, the make-up of parliament, the parties, elections and current issues. Neutral, dated and sourced."),
     "facts": [
         (("Le nom", "The name"), ("ἀρχή, arkhè", "ἀρχή, arkhè"), ("En grec : le commencement, et le pouvoir", "Greek for the beginning, and power")),
-        (("Fiches disponibles", "Profiles available"), ("59 pays, 12 organisations internationales et 4 institutions de l'UE", "59 countries, 12 international organisations and 4 EU institutions"), ("Chaque fiche porte sa date de vérification", "Each profile shows when it was checked")),
+        (("Fiches disponibles", "Profiles available"), ("67 pays, 12 organisations internationales et 4 institutions de l'UE", "67 countries, 12 international organisations and 4 EU institutions"), ("Chaque fiche porte sa date de vérification", "Each profile shows when it was checked")),
         (("Principe", "Principle"), ("Aucune prise de position", "No side-taking"), ("Des faits, des dates et des sources", "Facts, dates and sources")),
     ],
-    "countries_i": ("Toute l'Europe est en ligne, avec les États-Unis, le Canada, le Mexique, la Chine, le Japon, Israël, l'Algérie, le Maroc et Madagascar, ainsi que douze grandes organisations internationales, de l'ONU à l'OCDE, et les quatre grandes institutions de l'Union européenne. Cherchez un pays par son nom, en français ou en anglais, ou ouvrez la liste complète. Chaque fiche est vérifiée avant d'être publiée.", "All of Europe is online, with the United States, Canada, Mexico, China, Japan, Israel, Algeria, Morocco and Madagascar, along with twelve major international organisations, from the UN to the OECD, and the four main EU institutions. Search for a country by name, in English or French, or open the full list. Each profile is checked before publication."),
+    "countries_i": ("Toute l'Europe est en ligne, avec les États-Unis, le Canada, le Mexique, la Chine, le Japon, l'Australie, le Brunei, Israël, l'Iran, l'Irak, le Liban, l'Algérie, le Maroc, le Sénégal, le Burkina Faso, le Congo et Madagascar, ainsi que douze grandes organisations internationales, de l'ONU à l'OCDE, et les quatre grandes institutions de l'Union européenne. Cherchez un pays par son nom, en français ou en anglais, ou ouvrez la liste complète. Chaque fiche est vérifiée avant d'être publiée.", "All of Europe is online, with the United States, Canada, Mexico, China, Japan, Australia, Brunei, Israel, Iran, Iraq, Lebanon, Algeria, Morocco, Senegal, Burkina Faso, the Republic of the Congo and Madagascar, along with twelve major international organisations, from the UN to the OECD, and the four main EU institutions. Search for a country by name, in English or French, or open the full list. Each profile is checked before publication."),
     "soon": [("Belgique", "Belgium"), ("Pays-Bas", "Netherlands"), ("Pologne", "Poland"), ("Portugal", "Portugal"), ("Suisse", "Switzerland"), ("Suède", "Sweden")],
     "features": [
         {"k": ("1", "1"), "h": ("Les prochaines dates", "Upcoming dates"), "p": ("Élections, votes décisifs et échéances, avec l'actualité des derniers mois.", "Elections, decisive votes and deadlines, with the news of recent months.")},

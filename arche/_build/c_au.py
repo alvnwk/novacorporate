@@ -1,0 +1,146 @@
+"""Archè · Australie. Vérifié le 7 décembre 2026."""
+from common import ISSUES_I, SECTIONS
+
+D7 = ("7 décembre 2026", "7 December 2026")
+OC = ("Océanie", "Oceania")
+
+AU = {
+    "name": ("Australie", "Australia"),
+    "date": D7,
+    "region": OC,
+    "desc": ("La vie politique australienne en clair : le gouvernement travailliste d'Anthony Albanese, l'opposition libérale d'Angus Taylor, la percée de One Nation, le Parlement fédéral, le vote obligatoire et préférentiel, les partis et les enjeux. Archè, une création Nova Civic.",
+             "Australian politics explained: Anthony Albanese's Labor government, Angus Taylor's Liberal opposition, the rise of One Nation, the federal parliament, compulsory and preferential voting, the parties and the issues. Archè, a Nova Civic creation."),
+    "flag": ["#012169", "#ffffff", "#e4002b"],
+    "lead": ("L'Australie est une fédération et une monarchie constitutionnelle : le roi Charles III est chef de l'État, représenté par une gouverneure générale. Le pouvoir appartient au Premier ministre, issu de la majorité à la Chambre des représentants. Le travailliste Anthony Albanese a été largement réélu en mai 2025, mais sa popularité a fortement baissé en 2026, tandis que le parti anti-immigration One Nation progresse et que les libéraux ont changé de chef.",
+             "Australia is a federation and a constitutional monarchy: King Charles III is head of state, represented by a Governor-General. Power lies with the Prime Minister, who comes from the majority in the House of Representatives. Labor's Anthony Albanese was re-elected by a wide margin in May 2025, but his popularity fell sharply in 2026, while the anti-immigration One Nation party is gaining ground and the Liberals have changed leader."),
+    "facts": [
+        (("Régime", "System"), ("Monarchie constitutionnelle fédérale", "Federal constitutional monarchy"), ("Constitution de 1901", "1901 constitution")),
+        (("Chef de l'État", "Head of state"), ("Le roi Charles III", "King Charles III"), ("Représenté par la gouverneure générale Sam Mostyn", "Represented by Governor-General Sam Mostyn")),
+        (("Premier ministre", "Prime Minister"), ("Anthony Albanese (travailliste)", "Anthony Albanese (Labor)"), ("Depuis mai 2022, réélu le 3 mai 2025", "Since May 2022, re-elected on 3 May 2025")),
+        (("Chef de l'opposition", "Leader of the Opposition"), ("Angus Taylor (libéral)", "Angus Taylor (Liberal)"), ("Depuis février 2026", "Since February 2026")),
+        (("Parlement", "Parliament"), ("Chambre des représentants (150) et Sénat (76)", "House of Representatives (150) and Senate (76)"), ("94 sièges travaillistes à la Chambre", "94 Labor seats in the House")),
+        (("Prochaines élections", "Next election"), ("Élections fédérales", "Federal election"), ("D'ici 2028", "Due by 2028")),
+        (("Capitale", "Capital"), ("Canberra", "Canberra"), ("Environ 27 millions d'habitants ; 6 États et 2 territoires", "About 27 million people; 6 states and 2 territories")),
+        (("Dans le monde", "In the world"), ("Membre du G20 et du Commonwealth", "Member of the G20 and the Commonwealth"), ("Pacte AUKUS avec les États-Unis et le Royaume-Uni", "AUKUS pact with the United States and the United Kingdom")),
+    ],
+    "sections": SECTIONS,
+    "agenda": {
+        "next": [
+            {"d": ("Début 2027", "Early 2027"), "h": ("Reprise de la session parlementaire", "Parliament returns"), "p": ("L'année parlementaire 2026 s'est achevée le 27 novembre.", "The 2026 parliamentary year ended on 27 November.")},
+            {"d": ("2028", "2028"), "h": ("Élections fédérales", "Federal election"), "p": ("La Chambre est élue pour trois ans au plus ; la moitié du Sénat est renouvelée en même temps.", "The House is elected for at most three years; half of the Senate is renewed at the same time."), "hot": True},
+        ],
+        "next_src": [("ABC News, 27 novembre 2026", "https://www.abc.net.au/news/2026-11-27/federal-politics-live-blog-november-27/107431796")],
+        "news": [
+            {"d": ("23 novembre 2026", "23 November 2026"), "h": ("Albanese devancé dans les sondages", "Albanese overtaken in the polls"), "p": ("Pour la première fois, le sondage Newspoll place Angus Taylor devant lui comme Premier ministre préféré ; la cote nette d'Anthony Albanese tombe à -31.", "For the first time, Newspoll puts Angus Taylor ahead of him as preferred prime minister; Anthony Albanese's net approval falls to -31."), "hot": True},
+            {"d": ("9 mai 2026", "9 May 2026"), "h": ("One Nation gagne Farrer", "One Nation wins Farrer"), "p": ("Lors d'une élection partielle en Nouvelle-Galles du Sud, David Farley offre au parti de Pauline Hanson son premier siège à la Chambre des représentants, avec 59 % au second décompte. Les travaillistes ne présentaient pas de candidat.", "In a by-election in New South Wales, David Farley gives Pauline Hanson's party its first seat in the House of Representatives, with 59% of the two-candidate vote. Labor did not field a candidate.")},
+            {"d": ("Février 2026", "February 2026"), "h": ("Angus Taylor prend la tête des libéraux", "Angus Taylor becomes Liberal leader"), "p": ("Il évince Sussan Ley, qui quitte ensuite la vie politique, ce qui provoque l'élection partielle de Farrer.", "He ousts Sussan Ley, who then leaves politics, triggering the Farrer by-election.")},
+            {"d": ("3 mai 2025", "3 May 2025"), "h": ("Large victoire travailliste", "A landslide for Labor"), "p": ("Le Labor obtient 94 sièges sur 150 ; le chef libéral Peter Dutton perd son propre siège.", "Labor wins 94 of 150 seats; Liberal leader Peter Dutton loses his own seat.")},
+        ],
+        "src": [("The New Daily, 23 novembre 2026", "https://www.thenewdaily.com.au/news/politics/australian-politics/2026/11/23/anthony-albanese-newspoll-pm"), ("SBS News, mai 2026", "https://www.sbs.com.au/news/article/one-nation-wins-farrer-by-election/5ukevc345"),
+                ("AEC, élection partielle de Farrer", "https://results.aec.gov.au/31633/Website/HouseDivisionPage-31633-118.htm"), ("Wikipédia, Sussan Ley", "https://en.wikipedia.org/wiki/Sussan_Ley"),
+                ("AEC, élections de 2025", "https://results.aec.gov.au/31496/Website/HouseDefault-31496.htm")],
+    },
+    "regime": {
+        "intro": ("Un système parlementaire hérité du modèle britannique (Westminster), combiné à un fédéralisme inspiré des États-Unis.", "A parliamentary system inherited from the British (Westminster) model, combined with a federalism inspired by the United States."),
+        "cards": [
+            {"k": ("Le monarque et la gouverneure générale", "The monarch and the Governor-General"), "h": ("Rôle surtout symbolique", "A mostly symbolic role"), "p": ("La gouverneure générale nomme le Premier ministre et dissout la Chambre, sur l'avis du gouvernement.", "The Governor-General appoints the prime minister and dissolves the House, on the government's advice.")},
+            {"k": ("Le Premier ministre", "The Prime Minister"), "h": ("Chef du parti majoritaire", "Leader of the majority party"), "p": ("Il peut être remplacé à tout moment par un vote de son groupe parlementaire, ce qui arrive souvent.", "He can be replaced at any time by a vote of his party room, which happens often.")},
+            {"k": ("La Chambre des représentants", "The House of Representatives"), "h": ("150 sièges, 3 ans au plus", "150 seats, at most 3 years"), "p": ("Le gouvernement doit y garder la confiance.", "The government must keep its confidence.")},
+            {"k": ("Le Sénat", "The Senate"), "h": ("76 sièges", "76 seats"), "p": ("12 par État, 2 par territoire ; il peut bloquer les lois et le budget.", "12 per state, 2 per territory; it can block laws and the budget.")},
+            {"k": ("Les États", "The states"), "h": ("6 États, 2 territoires", "6 states, 2 territories"), "p": ("Chacun a son parlement et son gouvernement, compétents notamment pour la santé, l'école et la police.", "Each has its own parliament and government, responsible for health, schools and policing among other things.")},
+        ],
+        "callout": ("En 1999, les Australiens ont rejeté par référendum le remplacement du monarque par un président.", "In 1999, Australians voted in a referendum against replacing the monarch with a president."),
+        "src": [("Parlement d'Australie", "https://www.aph.gov.au/"), ("Parliamentary Library, élection de 2025", "https://www.aph.gov.au/About_Parliament/Parliamentary_departments/Parliamentary_Library/Research/FlagPost/2025/August/2025_Australian_Federal_Election")],
+    },
+    "gov": {
+        "intro": ("Les principales fonctions au 7 décembre 2026.", "The main offices on 7 December 2026."),
+        "people": [
+            {"role": ("Premier ministre", "Prime Minister"), "name": "Anthony Albanese",
+             "text": ("Député de Sydney depuis 1996, chef du Parti travailliste depuis 2019. Premier chef de gouvernement réélu pour un second mandat consécutif depuis 2004.", "MP for a Sydney seat since 1996, Labor leader since 2019. The first prime minister to win a second consecutive term since 2004."),
+             "facts": [(("En fonction depuis", "In office since"), ("23 mai 2022", "23 May 2022"))]},
+            {"role": ("Chef de l'opposition", "Leader of the Opposition"), "name": "Angus Taylor",
+             "text": ("Ancien ministre de l'Énergie, il dirige le Parti libéral, allié au Parti national dans la Coalition.", "A former energy minister, he leads the Liberal Party, allied with the Nationals in the Coalition."),
+             "facts": [(("En fonction depuis", "In office since"), ("Février 2026", "February 2026"))]},
+            {"role": ("Gouverneure générale", "Governor-General"), "name": "Sam Mostyn",
+             "text": ("Femme d'affaires, elle représente le roi.", "A businesswoman, she represents the King."),
+             "facts": [(("En fonction depuis", "In office since"), ("Juillet 2024", "July 2024"))]},
+        ],
+        "table": {"h": ("Les derniers Premiers ministres", "Recent prime ministers"), "head": [("Nom", "Name"), ("Période", "Period"), ("Parti", "Party")],
+                  "rows": [["John Howard", "1996 - 2007", ("Libéral", "Liberal")], ["Kevin Rudd", "2007 - 2010", ("Travailliste", "Labor")], ["Julia Gillard", "2010 - 2013", ("Travailliste", "Labor")],
+                           ["Tony Abbott", "2013 - 2015", ("Libéral", "Liberal")], ["Malcolm Turnbull", "2015 - 2018", ("Libéral", "Liberal")], ["Scott Morrison", "2018 - 2022", ("Libéral", "Liberal")],
+                           ["Anthony Albanese", ("depuis 2022", "since 2022"), ("Travailliste", "Labor")]]},
+        "src": [("Wikipédia, second ministère Albanese", "https://en.wikipedia.org/wiki/Second_Albanese_ministry"), ("Wikipédia, cabinet fantôme Taylor", "https://en.wikipedia.org/wiki/Taylor_shadow_ministry")],
+    },
+    "parl": {
+        "chambers": [
+            {"name": ("Chambre des représentants", "House of Representatives"), "meta": ("Élue le 3 mai 2025", "Elected on 3 May 2025"), "rows": 7, "maj": 76,
+             "groups": [["Coalition", ("Coalition libérale-nationale", "Liberal-National Coalition"), 43, "#1c4f9c"],
+                        ["Autres", ("Indépendants et petits partis", "Independents and minor parties"), 13, "#a7adb8"],
+                        ["ALP", ("Parti travailliste", "Labor Party"), 94, "#e53440"]],
+             "note": ("Résultats de 2025 : 10 indépendants, 1 Vert, 1 Centre Alliance, 1 Katter's Australian Party. Depuis la partielle de mai 2026, One Nation a pris à la Coalition le siège de Farrer.", "2025 results: 10 independents, 1 Green, 1 Centre Alliance, 1 Katter's Australian Party. Since the May 2026 by-election, One Nation has taken the seat of Farrer from the Coalition."),
+             "src": [("AEC", "https://results.aec.gov.au/31496/Website/HouseDefault-31496.htm")]},
+        ],
+    },
+    "parties": {
+        "intro": ("Deux grands blocs, travailliste et Coalition, de plus en plus concurrencés par les Verts, les indépendants et One Nation.", "Two big blocs, Labor and the Coalition, increasingly challenged by the Greens, independents and One Nation."),
+        "list": [
+            (("Parti travailliste australien", "Australian Labor Party"), "ALP", ("Centre gauche, au pouvoir", "Centre-left, in power"), ("Le plus ancien parti du pays, lié aux syndicats.", "The country's oldest party, linked to the unions.")),
+            (("Parti libéral", "Liberal Party"), "LIB", ("Centre droit, opposition", "Centre-right, opposition"), ("Principal parti de la Coalition, dirigé par Angus Taylor.", "The main party in the Coalition, led by Angus Taylor.")),
+            (("Parti national", "National Party"), "NAT", ("Droite rurale, opposition", "Rural right, opposition"), ("Allié des libéraux, il représente les campagnes.", "Allied with the Liberals, it represents rural areas.")),
+            (("Les Verts australiens", "Australian Greens"), "GRN", ("Gauche écologiste", "Green left"), ("Faibles à la Chambre, influents au Sénat.", "Weak in the House, influential in the Senate.")),
+            (("One Nation", "One Nation"), "ON", ("Droite populiste", "Populist right"), ("Parti anti-immigration de Pauline Hanson, en forte hausse dans les sondages en 2026.", "Pauline Hanson's anti-immigration party, rising sharply in the polls in 2026.")),
+            (("Indépendants « teal »", "\"Teal\" independents"), "—", ("Centre", "Centre"), ("Élus des circonscriptions aisées, centrés sur le climat et l'intégrité.", "Members for affluent seats, focused on climate and integrity.")),
+        ],
+        "src": [("SBS News, analyse de Farrer", "https://sbs.com.au/news/article/one-nation-wins-farrer-analysis-future-of-australian-politics/didkm64dc"), ("Monash Lens, 2025", "https://lens.monash.edu/australian-federal-election-2025-where-it-was-won-and-lost/")],
+    },
+    "elections": {
+        "intro": ("Les dernières élections fédérales.", "The latest federal election."),
+        "list": [
+            {"k": ("Élections fédérales, 3 mai 2025", "Federal election, 3 May 2025"), "h": ("Victoire travailliste élargie", "A bigger Labor majority"),
+             "p": ("Résultat au « vote préférentiel des deux partis », qui répartit les secondes préférences des électeurs : 94 sièges pour le Labor, 43 pour la Coalition.", "Result on the \"two-party preferred\" count, which distributes voters' second preferences: 94 seats for Labor, 43 for the Coalition."),
+             "bars": [("Parti travailliste", 55.2), ("Coalition", 44.8)],
+             "aria": ("Résultat de 2025 après préférences", "2025 two-party preferred result"),
+             "src": [("AEC", "https://results.aec.gov.au/31496/Website/HouseDefault-31496.htm")]},
+        ],
+        "systems": [
+            {"k": ("Chambre des représentants", "House of Representatives"), "h": ("Vote préférentiel", "Preferential voting"), "p": ("150 circonscriptions ; l'électeur classe tous les candidats, il faut 50 % après report des préférences.", "150 seats; voters rank all candidates, and a winner needs 50% after preferences are distributed.")},
+            {"k": ("Sénat", "Senate"), "h": ("Vote unique transférable", "Single transferable vote"), "p": ("Sénateurs élus pour six ans dans chaque État, renouvelés par moitié.", "Senators elected for six years in each state, half renewed at each election.")},
+            {"k": ("Vote obligatoire", "Compulsory voting"), "h": ("Depuis 1924", "Since 1924"), "p": ("L'abstention est punie d'une amende ; la participation dépasse 90 %.", "Not voting is punished with a fine; turnout exceeds 90%.")},
+        ],
+    },
+    "issues": {
+        "intro": ISSUES_I,
+        "list": [
+            (("Le coût de la vie et le logement", "Cost of living and housing"), ("Les prix de l'immobilier figurent parmi les plus élevés au monde par rapport aux revenus.", "Housing prices are among the highest in the world relative to incomes.")),
+            (("L'immigration", "Immigration"), ("Thème central de la percée de One Nation.", "A central theme in One Nation's rise.")),
+            (("La défense", "Defence"), ("Le pacte AUKUS prévoit l'achat de sous-marins à propulsion nucléaire ; un projet de loi sur la défense a suscité des critiques en novembre 2026.", "The AUKUS pact provides for the purchase of nuclear-powered submarines; a defence bill drew criticism in November 2026.")),
+            (("Le climat et l'énergie", "Climate and energy"), ("Grand exportateur de charbon et de gaz, le pays vise la neutralité carbone en 2050.", "A major exporter of coal and gas, the country aims for net zero by 2050.")),
+            (("Les peuples autochtones", "Indigenous peoples"), ("Le référendum de 2023 sur une « Voix » autochtone au Parlement a été rejeté.", "The 2023 referendum on an Indigenous \"Voice\" to Parliament was rejected.")),
+            (("La Chine", "China"), ("Premier partenaire commercial, mais aussi rival stratégique dans le Pacifique.", "The largest trading partner, but also a strategic rival in the Pacific.")),
+        ],
+        "src": [("ABC News, 26 novembre 2026", "https://www.abc.net.au/news/2026-11-26/federal-politics-live-blog-november-26/107427220"), ("Inside Story", "https://insidestory.org.au/farrers-national-implications-its-more-complicated-than-you-might-think")],
+    },
+    "history": [
+        ("1788", ("Arrivée de la Première Flotte britannique à Sydney.", "The British First Fleet arrives in Sydney.")),
+        ("1901", ("Fédération des six colonies.", "Federation of the six colonies.")),
+        ("1902", ("Droit de vote fédéral des femmes.", "Women win the federal vote.")),
+        ("1967", ("Référendum : les Aborigènes sont comptés dans la population.", "Referendum: Aboriginal people are counted in the population.")),
+        ("1975", ("Le gouverneur général révoque le Premier ministre Gough Whitlam.", "The Governor-General dismisses Prime Minister Gough Whitlam.")),
+        ("1986", ("Australia Act : fin des derniers liens juridiques avec Londres.", "Australia Act: last legal ties with London end.")),
+        ("1999", ("Rejet de la république par référendum.", "Republic rejected by referendum.")),
+        ("2008", ("Excuses officielles aux « générations volées ».", "Official apology to the \"Stolen Generations\".")),
+        ("2023", ("Rejet de la « Voix » autochtone.", "Indigenous \"Voice\" rejected.")),
+    ],
+    "lexicon": [
+        (("Two-party preferred", "Two-party preferred"), ("Résultat national après report des préférences entre les deux grands blocs.", "National result after preferences are distributed between the two main blocs.")),
+        (("Spill", "Spill"), ("Vote interne qui remet en jeu la direction d'un parti.", "An internal vote that reopens a party's leadership.")),
+        (("Coalition", "Coalition"), ("Alliance durable des partis libéral et national.", "The long-standing alliance of the Liberal and National parties.")),
+        (("Teals", "Teals"), ("Indépendants de centre droit écologistes, du nom de leur couleur de campagne.", "Green-minded centre-right independents, named after their campaign colour.")),
+        (("Double dissolution", "Double dissolution"), ("Dissolution des deux chambres en cas de blocage répété entre elles.", "Dissolution of both houses after repeated deadlock between them.")),
+    ],
+    "sources": [
+        (("Parlement d'Australie", "Parliament of Australia"), "https://www.aph.gov.au/"),
+        (("Commission électorale (AEC)", "Australian Electoral Commission"), "https://www.aec.gov.au/"),
+        (("ABC News, politique", "ABC News, politics"), "https://www.abc.net.au/news/politics"),
+    ],
+}
