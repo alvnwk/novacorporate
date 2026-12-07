@@ -1,9 +1,9 @@
-"""Archè · Chypre / Cyprus. Vérifié le 6 décembre 2026."""
+"""Archè · Chypre / Cyprus. Vérifié le 7 décembre 2026."""
 from common import D6, SECTIONS, ISSUES_I
 
 CY = {
     "name": ("Chypre", "Cyprus"),
-    "date": D6,
+    "date": ("7 décembre 2026", "7 December 2026"),
     "desc": ("La vie politique chypriote en clair : république présidentielle, président Nikos Christodoulides, île divisée, Chambre des représentants, législatives de mai 2026, partis et enjeux. Archè, une création Nova Civic.",
              "Cypriot politics explained: presidential republic, President Nikos Christodoulides, a divided island, the House of Representatives, the May 2026 parliamentary election, parties and issues. Archè, a Nova Civic creation."),
     "flag": ["#f3efe6", "#d57800", "#f3efe6"],
@@ -22,17 +22,19 @@ CY = {
     "sections": SECTIONS,
     "agenda": {
         "next": [
+            {"d": ("10 décembre 2026", "10 December 2026"), "h": ("Rencontre à New York sur la réunification", "Meeting in New York on reunification"), "p": ("Le secrétaire général de l'ONU réunit Nikos Christodoulides et le dirigeant chypriote turc Tufan Erhürman, quatre jours après la victoire au Nord des partisans de la réunification.", "The UN Secretary-General brings together Nikos Christodoulides and the Turkish Cypriot leader Tufan Erhürman, four days after supporters of reunification won in the north.")},
             {"d": ("Février 2028", "February 2028"), "h": ("Élection présidentielle", "Presidential election"), "p": ("Nikos Christodoulides peut briguer un second mandat.", "Nikos Christodoulides can seek a second term."), "hot": True},
             {"d": ("2028", "2028"), "h": ("Élections locales", "Local elections"), "p": ("Maires et conseils municipaux.", "Mayors and municipal councils.")},
             {"d": ("Mai 2031", "May 2031"), "h": ("Élections législatives", "Parliamentary election"), "p": ("Tous les cinq ans.", "Every five years.")},
         ],
         "next_src": [("Service électoral", "https://www.elections.gov.cy/")],
         "news": [
+            {"d": ("6 décembre 2026", "6 December 2026"), "h": ("Nord de l'île : les partisans de la réunification en tête", "Northern Cyprus: supporters of reunification come first"), "p": ("Aux législatives anticipées de la « République turque de Chypre du Nord », reconnue par la seule Turquie, le Parti républicain turc (CTP, centre gauche, favorable à la réunification) obtient 25 sièges sur 50, à un siège de la majorité absolue. Le Parti de l'unité nationale (UBP), sortant et favorable à deux États séparés, recule à 18 sièges. Participation : 71 %. Résultats provisoires.", "In the snap parliamentary election in the “Turkish Republic of Northern Cyprus”, recognised only by Turkey, the Republican Turkish Party (CTP, centre-left, in favour of reunification) wins 25 of the 50 seats, one short of an absolute majority. The outgoing National Unity Party (UBP), which backs two separate states, falls to 18 seats. Turnout: 71%. Provisional results.")},
             {"d": ("24 mai 2026", "24 May 2026"), "h": ("Législatives", "Parliamentary election"), "p": ("DISY 27,2 %, AKEL 23,9 %, ELAM 10,9 %. Deux nouveaux partis entrent à la Chambre : ALMA et Démocratie directe.", "DISY 27.2%, AKEL 23.9%, ELAM 10.9%. Two new parties enter the House: ALMA and Direct Democracy.")},
             {"d": ("Janvier-juin 2026", "January-June 2026"), "h": ("Présidence de l'UE", "EU presidency"), "p": ("Chypre a présidé le Conseil de l'Union européenne.", "Cyprus held the presidency of the Council of the European Union.")},
             {"d": ("2025-2026", "2025-2026"), "h": ("Pourparlers sur la réunification", "Reunification talks"), "p": ("Rencontres informelles sous l'égide de l'ONU avec le nouveau dirigeant chypriote turc Tufan Erhürman.", "Informal UN-led meetings with the new Turkish Cypriot leader Tufan Erhürman.")},
         ],
-        "src": [("Wikipédia, législatives chypriotes de 2026", "https://en.wikipedia.org/wiki/2026_Cypriot_legislative_election")],
+        "src": [("France 24, 7 décembre 2026", "https://www.france24.com/en/europe/20261207-pro-reunification-opposition-tops-northern-cyprus-parliamentary-election"), ("Wikipédia, législatives chypriotes de 2026", "https://en.wikipedia.org/wiki/2026_Cypriot_legislative_election")],
     },
     "regime": {
         "intro": ("La Constitution de 1960 prévoyait un partage du pouvoir entre Chypriotes grecs et turcs ; il n'est plus appliqué depuis 1963-1964.", "The 1960 Constitution provided for power-sharing between Greek and Turkish Cypriots; it has not operated since 1963-1964."),

@@ -172,10 +172,10 @@ GROUPS = [
 # Accueil : « Actualités récentes et à venir ». Chaque entrée renvoie à un fait déjà daté et sourcé
 # dans une fiche (repéré par son titre anglais) : la date, le titre et le texte sont repris de la fiche.
 HOME_NEWS = {
-    "updated": ("6 décembre 2026", "6 December 2026"),
+    "updated": ("7 décembre 2026", "7 December 2026"),
     "recent": [("sweden", "The second Kristersson government takes office"), ("osce", "Lugano Ministerial Council"),
                ("un", "Tenth straw poll: Rebeca Grynspan leads"), ("spain", "PP first, the right in the majority"),
-               ("israel", "Gadi Eisenkot asked to form a government"), ("morocco", "First woman head of government"), ("usa", "Midterms: a Democratic wave")],
+               ("israel", "Gadi Eisenkot announces he has formed a government"), ("cyprus", "Northern Cyprus: supporters of reunification come first"), ("morocco", "First woman head of government"), ("usa", "Midterms: a Democratic wave")],
     "next": [("switzerland", "Federal Council election"), ("g20", "Miami summit"), ("serbia", "Presidential election"),
              ("un", "New Secretary-General and new Council members"), ("usa", "The 120th Congress is sworn in"),
              ("germany", "Federal presidential election"), ("estonia", "General election"), ("mexico", "Midterm elections")],
@@ -288,7 +288,7 @@ CMP = {
         "regime": [("République parlementaire", "Parliamentary republic"), ("Lois fondamentales, sans constitution écrite", "Basic Laws, no written constitution")],
         "state": [("Isaac Herzog", "Isaac Herzog"), ("Président élu par la Knesset, jusqu'en 2028", "Elected by the Knesset, until 2028")],
         "gov": [("Benjamin Netanyahu", "Benjamin Netanyahu"), ("Chargé des affaires courantes", "Caretaker")],
-        "coalition": [("Gouvernement en formation", "Government being formed"), ("Gadi Eisenkot chargé de former une coalition", "Gadi Eisenkot tasked with forming a coalition")],
+        "coalition": [("Gouvernement minoritaire annoncé", "Minority government announced"), ("Coalition de Gadi Eisenkot, 47 sièges, en attente du vote de confiance", "Gadi Eisenkot's coalition, 47 seats, awaiting the confidence vote")],
         "lower": [("Knesset, 120 sièges", "Knesset, 120 seats"), ("Majorité : 61", "Majority: 61")],
         "upper": [("Aucune", "None"), ("Parlement monocaméral", "Unicameral parliament")],
         "system": [("Proportionnelle intégrale", "Full proportional representation"), ("Circonscription nationale, seuil de 3,25 %", "Single national district, 3.25% threshold")],
