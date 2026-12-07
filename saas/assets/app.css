@@ -1026,3 +1026,14 @@ tr.is-off td:not(:last-child) { opacity: 0.55; }
 .sugg-note .i { width: 14px; height: 14px; flex: none; margin-top: 2px; }
 .sugg-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .sugg-acts .icon-btn { margin-left: auto; }
+
+/* Archè workspace (/saas/arche/) */
+.arche-views { margin: clamp(14px, 1.6vw, 20px) 0 12px; }
+.recheck-h { font-size: 14px; font-weight: 600; margin: 18px 0 6px; }
+.recheck-h:first-child { margin-top: 6px; }
+.recheck-item { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto auto; align-items: center; gap: 8px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.recheck-name, .recheck-date { display: flex; flex-direction: column; min-width: 0; }
+.recheck-name small, .recheck-date small { color: var(--mute); font-size: 12px; }
+.recheck-date span { font-size: 13px; color: var(--ink-2); }
+.recheck-links { display: flex; gap: 6px; }
+@media (max-width: 720px) { .recheck-item { grid-template-columns: minmax(0, 1fr) auto; } .recheck-links { grid-column: 1 / -1; } }

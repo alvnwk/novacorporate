@@ -1085,6 +1085,41 @@ def map_block(r):
   </div>"""
 
 
+# ---------------------------------------------------------------------------
+# Dates de vérification de chaque fiche (arche/verification.json), lues par l'espace Archè du SaaS
+# (/saas/arche/, onglet « To re-check ») : rien de nouveau n'y est publié, ce sont les dates des bandeaux.
+# ---------------------------------------------------------------------------
+def _vdate(label):
+    m = _re.match(r"(\d{1,2})(?:er)?\s+([a-zéû]+)\s+(\d{4})", label.strip().lower())
+    if not m or m.group(2) not in _MONTHS:
+        raise SystemExit(f"Date de vérification illisible : {label}")
+    return f"{int(m.group(3)):04d}-{_MONTHS[m.group(2)]:02d}-{int(m.group(1)):02d}"
+
+
+def verification_json():
+    fr, en = R("fr"), R("en")
+    group = {k: g for g, ks in C.GROUPS for k in ks}
+    out = []
+    def add(k, name, d, fu, eu, about=False):
+        g = group.get(k, ("", ""))
+        out.append({"k": k + ("-about" if about else ""), "name": list(name), "about": about, "group": list(g),
+                    "date": _vdate(d[0]), "label": list(d), "fr": fu, "en": eu})
+    for k, d in C.COUNTRIES.items():
+        add(k, d["name"], d.get("date", C.DATE), fr.url(k), en.url(k))
+    for k, a in C.ABOUT.items():
+        add(k, C.COUNTRIES[k]["name"], a.get("date", C.DATE), about_url(fr, k), about_url(en, k), True)
+    # France : fiche écrite à la main, la date est lue dans son bandeau
+    t = (ROOT / "fr" / "france" / "index.html").read_text(encoding="utf-8")
+    m = _re.search(r"Informations vérifiées le ([^;<]+)", t)
+    lab = m.group(1).strip() if m else C.DATE[0]
+    m = _re.search(r"Information checked on ([^;<]+)", (ROOT / "france" / "index.html").read_text(encoding="utf-8"))
+    add("france", ("France", "France"), (lab, m.group(1).strip() if m else C.DATE[1]), fr.url("france"), en.url("france"))
+    out.sort(key=lambda x: (x["date"], norm(x["name"][0])))
+    f = ROOT / "verification.json"
+    f.write_text(json.dumps({"pages": out}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print("écrit", f.relative_to(ROOT.parent))
+
+
 def write(path, text):
     f = ROOT.parent / path.strip("/") / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -1106,6 +1141,7 @@ def main():
         write(*calendar_page(lang))
         write(*updates_page(lang))
     map_svg()
+    verification_json()
     def stub(src, dst, lang="en"):
         f = ROOT.parent / src.strip("/") / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)

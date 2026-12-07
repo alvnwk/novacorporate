@@ -915,7 +915,7 @@
           <div class="menu" hidden>
             <div class="menu-head"><b>${esc(me.full_name || '—')}</b><span>${esc(me.email)}</span></div>
             <a href="/saas/">${icon('home')}Home</a>
-            ${me.is_admin ? `<a href="/saas/admin/">${icon('shield')}Manage access</a><a href="/saas/logs/">${icon('list')}Activity log</a><a href="/saas/arche/">${icon('edit')}Archè suggestions</a>` : ''}
+            ${me.is_admin ? `<a href="/saas/admin/">${icon('shield')}Manage access</a><a href="/saas/logs/">${icon('list')}Activity log</a><a href="/saas/arche/">${icon('edit')}Archè</a>` : ''}
             <button type="button" data-action="password">${icon('key')}Change my password</button>
             <hr>
             <button type="button" data-action="logout">${icon('logout')}Sign out</button>
