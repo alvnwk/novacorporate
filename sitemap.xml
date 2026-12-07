@@ -1382,6 +1382,22 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://novacorporate.eu/arche/drc/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/drc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/rdc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/drc/"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/rdc/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/drc/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/rdc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/drc/"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://novacorporate.eu/arche/burkina-faso/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/burkina-faso/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/burkina-faso/"/>

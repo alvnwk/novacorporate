@@ -1,0 +1,147 @@
+"""Archè · République démocratique du Congo. Vérifié le 7 décembre 2026."""
+from common import ISSUES_I, SECTIONS
+from c_cg import CAF
+
+D7 = ("7 décembre 2026", "7 December 2026")
+
+CD = {
+    "name": ("République démocratique du Congo", "Democratic Republic of the Congo"),
+    "date": D7,
+    "region": CAF,
+    "desc": ("La vie politique de la RDC en clair : le président Félix Tshisekedi, la Première ministre Judith Suminwa, le Parlement, le projet de référendum constitutionnel, la guerre dans l'est avec le FRN de Joseph Kabila et l'ex-M23, les accords de Washington et de Doha, les partis et les enjeux. Archè, une création Nova Civic.",
+             "DRC politics explained: President Félix Tshisekedi, Prime Minister Judith Suminwa, the parliament, the planned constitutional referendum, the war in the east with Joseph Kabila's FRN and the former M23, the Washington and Doha agreements, the parties and the issues. Archè, a Nova Civic creation."),
+    "flag": ["#007fff", "#f7d618", "#ce1021", "#007fff"],
+    "lead": ("La République démocratique du Congo, ou Congo-Kinshasa, est le plus grand pays d'Afrique subsaharienne. Félix Tshisekedi la préside depuis 2019 ; réélu en 2023, il ne peut pas se représenter selon la Constitution actuelle, mais une loi promulguée en novembre 2026 permet un référendum sur une nouvelle Constitution. L'est du pays est en guerre : la rébellion de l'ex-M23, soutenue par le Rwanda selon l'ONU, tient Goma et Bukavu et s'est fondue en octobre 2026 dans un nouveau mouvement dirigé par l'ancien président Joseph Kabila.",
+             "The Democratic Republic of the Congo, or Congo-Kinshasa, is the largest country in sub-Saharan Africa. Félix Tshisekedi has been president since 2019; re-elected in 2023, he cannot run again under the current constitution, but a law signed in November 2026 allows a referendum on a new constitution. The east of the country is at war: the former M23 rebellion, backed by Rwanda according to the UN, holds Goma and Bukavu and merged in October 2026 into a new movement led by former President Joseph Kabila."),
+    "facts": [
+        (("Régime", "System"), ("République semi-présidentielle", "Semi-presidential republic"), ("Constitution de 2006", "2006 constitution")),
+        (("Président", "President"), ("Félix Tshisekedi", "Félix Tshisekedi"), ("Depuis janvier 2019, réélu en décembre 2023", "Since January 2019, re-elected in December 2023")),
+        (("Première ministre", "Prime Minister"), ("Judith Suminwa", "Judith Suminwa"), ("Nommée le 1er avril 2024, première femme à ce poste", "Appointed on 1 April 2024, the first woman in the post")),
+        (("Parlement", "Parliament"), ("Assemblée nationale (500) et Sénat", "National Assembly (500) and Senate"), ("Large majorité de l'Union sacrée", "Large Sacred Union majority")),
+        (("Conflit", "Conflict"), ("Guerre dans le Nord et le Sud-Kivu", "War in North and South Kivu"), ("Goma et Bukavu aux mains des rebelles depuis début 2025", "Goma and Bukavu held by rebels since early 2025")),
+        (("Prochaine présidentielle", "Next presidential election"), ("2028", "2028"), ("Fin du second mandat de Félix Tshisekedi", "End of Félix Tshisekedi's second term")),
+        (("Capitale", "Capital"), ("Kinshasa", "Kinshasa"), ("Plus de 100 millions d'habitants dans le pays", "Over 100 million people in the country")),
+        (("Dans le monde", "In the world"), ("Membre de la SADC et de l'EAC", "Member of SADC and the EAC"), ("Premier producteur mondial de cobalt", "World's largest cobalt producer")),
+    ],
+    "sections": SECTIONS,
+    "agenda": {
+        "next": [
+            {"d": ("15 décembre 2026", "15 December 2026"), "h": ("Bilan des accords de Washington", "Review of the Washington agreements"), "p": ("Le président a demandé à la Première ministre une évaluation complète de la mise en œuvre des engagements avec le Rwanda, signés un an plus tôt.", "The president has asked the Prime Minister for a full review of how the commitments with Rwanda, signed a year earlier, are being implemented."), "hot": True},
+            {"d": ("Non fixée", "Not set"), "h": ("Référendum constitutionnel", "Constitutional referendum"), "p": ("Seul le président peut le convoquer ; aucune date n'est annoncée. Le Nord et le Sud-Kivu, sous contrôle rebelle, ne pourraient pas voter.", "Only the president can call it; no date has been announced. North and South Kivu, under rebel control, would not be able to vote.")},
+            {"d": ("Décembre 2028", "December 2028"), "h": ("Élections générales", "General elections"), "p": ("Présidentielle, législatives et provinciales, cinq ans après celles de 2023.", "Presidential, parliamentary and provincial elections, five years after those of 2023.")},
+        ],
+        "next_src": [("Mediacongo, décembre 2026", "https://www.mediacongo.net/article-actualite-170354_felix_tshisekedi_exige_une_evaluation_exhaustive_des_accords_de_washington_avant_le_15_decembre.html"), ("L'Interview.cd, novembre 2026", "https://linterview.cd/loi-referendum-promulguee-tshisekedi-troisieme-mandat/")],
+        "news": [
+            {"d": ("Depuis le 30 novembre 2026", "Since 30 November 2026"), "h": ("Combats dans la plaine de la Ruzizi", "Fighting in the Ruzizi plain"), "p": ("Le FRN avance au nord d'Uvira, au Sud-Kivu, face à l'armée et aux milices Wazalendo ; des milliers de civils fuient vers Uvira et le Burundi.", "The FRN is advancing north of Uvira, in South Kivu, against the army and Wazalendo militias; thousands of civilians are fleeing to Uvira and Burundi."), "hot": True},
+            {"d": ("9 novembre 2026", "9 November 2026"), "h": ("Loi sur le référendum", "Referendum law"), "p": ("Félix Tshisekedi promulgue une loi qui permet de soumettre au vote une nouvelle Constitution. L'opposition y voit un moyen de contourner l'interdiction d'un troisième mandat ; le pouvoir le dément.", "Félix Tshisekedi signs a law allowing a new constitution to be put to a vote. The opposition sees it as a way around the ban on a third term; the government denies this.")},
+            {"d": ("12 octobre 2026", "12 October 2026"), "h": ("Joseph Kabila lance le FRN", "Joseph Kabila launches the FRN"), "p": ("À Goma, l'ancien président prend la tête du Front pour la refondation de la nation, avec les chefs de l'AFC/M23 Corneille Nangaa et Bertrand Bisimwa comme vice-présidents. L'AFC est dissoute dans le FRN.", "In Goma, the former president takes the lead of the Front for the Refoundation of the Nation, with AFC/M23 leaders Corneille Nangaa and Bertrand Bisimwa as vice-presidents. The AFC is dissolved into the FRN.")},
+            {"d": ("Août 2026", "August 2026"), "h": ("Feuille de route de Doha", "Doha roadmap"), "p": ("Réunis en Suisse, le gouvernement et l'AFC/M23 s'accordent sur un calendrier de négociations et sur la vérification du cessez-le-feu.", "Meeting in Switzerland, the government and AFC/M23 agree on a negotiating timetable and on ceasefire verification.")},
+            {"d": ("30 septembre 2025", "30 September 2025"), "h": ("Joseph Kabila condamné à mort", "Joseph Kabila sentenced to death"), "p": ("La Haute Cour militaire le condamne par contumace pour trahison et crimes de guerre, pour sa participation présumée à l'AFC/M23.", "The High Military Court sentences him in absentia for treason and war crimes, over his alleged role in AFC/M23.")},
+        ],
+        "src": [("Radio Okapi, 2 décembre 2026", "https://www.radiookapi.net/2026/12/02/actualite/securite/reprise-des-combats-entre-fardc-et-frnm23-dans-la-plaine-de-la-ruzizi"), ("Africactu", "https://www.africactu.com/politique/rdc-loi-referendum-promulguee/"),
+                ("Al Jazeera, 13 octobre 2026", "https://aljazeera.com/news/2026/10/13/former-dr-congo-president-kabila-joins-m23-rebels-in-a-new-coalition"), ("Koaci, 15 octobre 2026", "https://www.koaci.com/index.php/article/2026/10/15/congo-rdc/politique/rdc-lalliance-fleuve-congo-annonce-sa-dissolution-au-profit-du-frn-de-joseph-kabila_201637.html"),
+                ("Africanews, 24 août 2026", "https://www.africanews.com/2026/08/24/drc-m23-agree-peace-roadmap-as-doha-talks-seek-to-regain-momentum/"), ("Al Jazeera, octobre 2025", "https://www.aljazeera.com/news/2025/10/2/kabila-sentenced-to-death-what-it-means-for-drc-and-whats-next")],
+    },
+    "regime": {
+        "intro": ("La Constitution de 2006 prévoit un président fort, un gouvernement responsable devant l'Assemblée et 26 provinces. Son article 220 interdit de réviser le nombre et la durée des mandats présidentiels.", "The 2006 constitution provides for a strong president, a government answerable to the Assembly, and 26 provinces. Its Article 220 forbids any revision of the number and length of presidential terms."),
+        "cards": [
+            {"k": ("Le président", "The President"), "h": ("Élu pour 5 ans", "Elected for 5 years"), "p": ("Deux mandats au plus. Il nomme le Premier ministre au sein de la majorité et commande les armées.", "Two terms at most. He appoints the prime minister from the majority and commands the armed forces.")},
+            {"k": ("Le gouvernement", "The government"), "h": ("Dirigé par Judith Suminwa", "Led by Judith Suminwa"), "p": ("Remanié en août 2025 avec l'entrée de figures d'opposition.", "Reshuffled in August 2025, bringing in opposition figures.")},
+            {"k": ("L'Assemblée nationale", "The National Assembly"), "h": ("500 députés, 5 ans", "500 members, 5 years"), "p": ("Présidée depuis novembre 2025 par Aimé Boji, après la démission de Vital Kamerhe.", "Chaired since November 2025 by Aimé Boji, after Vital Kamerhe resigned.")},
+            {"k": ("Le Sénat", "The Senate"), "h": ("Élu par les assemblées provinciales", "Elected by provincial assemblies"), "p": ("Présidé par Jean-Michel Sama Lukonde, ancien Premier ministre.", "Chaired by Jean-Michel Sama Lukonde, a former prime minister.")},
+            {"k": ("La Cour constitutionnelle", "The Constitutional Court"), "h": ("Juge électoral", "Electoral court"), "p": ("Elle proclame les résultats définitifs et contrôle les lois.", "It proclaims final results and reviews laws.")},
+        ],
+        "callout": ("L'élection de Félix Tshisekedi en 2019 a été la première passation de pouvoir pacifique depuis l'indépendance, même si ses résultats ont été contestés.", "Félix Tshisekedi's election in 2019 was the first peaceful handover of power since independence, even though its results were disputed."),
+        "src": [("Constitution de la RDC (Constitute Project)", "https://www.constituteproject.org/constitution/Democratic_Republic_of_the_Congo_2011"), ("allAfrica, 14 novembre 2025", "https://fr.allafrica.com/stories/202511140170.html")],
+    },
+    "gov": {
+        "intro": ("Les principales fonctions au 7 décembre 2026.", "The main offices on 7 December 2026."),
+        "people": [
+            {"role": ("Président de la République", "President"), "name": "Félix Tshisekedi",
+             "text": ("Fils de l'opposant historique Étienne Tshisekedi, chef de l'UDPS. Il dit vouloir adapter la Constitution, ses opposants l'accusent de préparer un troisième mandat.", "Son of the long-time opposition leader Étienne Tshisekedi, he heads the UDPS. He says he wants to adapt the constitution; his opponents accuse him of preparing a third term."),
+             "facts": [(("En fonction depuis", "In office since"), ("24 janvier 2019", "24 January 2019"))]},
+            {"role": ("Première ministre", "Prime Minister"), "name": "Judith Suminwa",
+             "text": ("Économiste, ancienne ministre du Plan, première femme cheffe du gouvernement congolais.", "An economist and former planning minister, the first woman to head the Congolese government."),
+             "facts": [(("En fonction depuis", "In office since"), ("1er avril 2024", "1 April 2024"))]},
+            {"role": ("Président de l'Assemblée nationale", "Speaker of the National Assembly"), "name": "Aimé Boji",
+             "text": ("Ancien ministre, élu au perchoir après le départ de Vital Kamerhe, visé par une pétition de députés.", "A former minister, elected Speaker after the departure of Vital Kamerhe, who faced a petition from MPs."),
+             "facts": [(("En fonction depuis", "In office since"), ("13 novembre 2025", "13 November 2025"))]},
+        ],
+        "table": {"h": ("Les chefs de l'État", "Heads of state"), "head": [("Nom", "Name"), ("Période", "Period"), ("Accession", "How")],
+                  "rows": [["Joseph Kasa-Vubu", "1960 - 1965", ("Indépendance", "Independence")], ["Mobutu Sese Seko", "1965 - 1997", ("Coup d'État", "Coup")],
+                           ["Laurent-Désiré Kabila", "1997 - 2001", ("Rébellion de l'AFDL ; assassiné", "AFDL rebellion; assassinated")], ["Joseph Kabila", "2001 - 2019", ("Succède à son père, élu en 2006 et 2011", "Succeeded his father, elected in 2006 and 2011")],
+                           ["Félix Tshisekedi", ("depuis 2019", "since 2019"), ("Élu", "Elected")]]},
+        "src": [("Mediacongo", "https://www.mediacongo.net/article-actualite-170354_felix_tshisekedi_exige_une_evaluation_exhaustive_des_accords_de_washington_avant_le_15_decembre.html"), ("Afrik.com", "https://www.afrik.com/rdc-apres-la-tempete-kamerhe-boji-promet-un-parlement-apaise-et-reforme")],
+    },
+    "parl": {
+        "intro": ("Les élections de décembre 2023 ont donné une majorité écrasante aux partis de l'Union sacrée, la coalition du président ; l'opposition y est très minoritaire.", "The December 2023 elections gave a crushing majority to the parties of the Sacred Union, the president's coalition; the opposition is a small minority."),
+        "chambers": [],
+        "cards": [
+            {"k": ("Assemblée nationale", "National Assembly"), "h": ("500 sièges", "500 seats"), "p": ("Élus à la proportionnelle ou au scrutin majoritaire selon la taille de la circonscription. L'UDPS, le parti du président, est le premier parti.", "Elected by proportional or majority vote depending on constituency size. The UDPS, the president's party, is the largest party.")},
+            {"k": ("Sénat", "Senate"), "h": ("Élu au suffrage indirect", "Indirectly elected"), "p": ("Les sénateurs sont élus par les assemblées provinciales ; les anciens présidents élus en sont membres de droit.", "Senators are elected by provincial assemblies; elected former presidents are members by right.")},
+        ],
+    },
+    "parties": {
+        "intro": ("Un paysage très fragmenté, avec des centaines de partis regroupés en coalitions.", "A very fragmented landscape, with hundreds of parties grouped into coalitions."),
+        "list": [
+            (("Union pour la démocratie et le progrès social", "Union for Democracy and Social Progress"), "UDPS", ("Au pouvoir", "In power"), ("Parti de Félix Tshisekedi, fondé par son père en 1982.", "Félix Tshisekedi's party, founded by his father in 1982.")),
+            (("Union sacrée de la nation", "Sacred Union of the Nation"), "USN", ("Coalition présidentielle", "Presidential coalition"), ("Majorité à l'Assemblée ; elle a lancé en 2026 le travail sur une nouvelle Constitution.", "Majority in the Assembly; in 2026 it started work on a new constitution.")),
+            (("Ensemble pour la République", "Together for the Republic"), "—", ("Opposition", "Opposition"), ("Parti de Moïse Katumbi, deuxième à la présidentielle de 2023.", "Moïse Katumbi's party, runner-up in the 2023 presidential election.")),
+            (("Parti du peuple pour la reconstruction et la démocratie", "People's Party for Reconstruction and Democracy"), "PPRD", ("Opposition", "Opposition"), ("Parti de Joseph Kabila, qui a dénoncé sa condamnation comme politique.", "Joseph Kabila's party, which called his sentence political.")),
+            (("Front pour la refondation de la nation", "Front for the Refoundation of the Nation"), "FRN", ("Rébellion armée", "Armed rebellion"), ("Mouvement politico-militaire créé en octobre 2026 autour de Joseph Kabila et des chefs de l'ex-AFC/M23.", "Political-military movement set up in October 2026 around Joseph Kabila and the leaders of the former AFC/M23.")),
+        ],
+        "src": [("allAfrica, octobre 2025", "https://fr.allafrica.com/stories/202510020131.html"), ("allAfrica, octobre 2026", "https://fr.allafrica.com/stories/202610130412.html")],
+    },
+    "elections": {
+        "intro": ("Les dernières élections générales.", "The latest general elections."),
+        "list": [
+            {"k": ("Présidentielle, 20 décembre 2023", "Presidential, 20 December 2023"), "h": ("Félix Tshisekedi réélu", "Félix Tshisekedi re-elected"),
+             "p": ("Scrutin à un tour, marqué par de graves problèmes d'organisation et contesté par l'opposition. Participation : environ 43 %.", "A single-round vote marred by serious organisational problems and disputed by the opposition. Turnout: about 43%."),
+             "bars": [("Félix Tshisekedi", 73.47), ("Moïse Katumbi", 18.08), ("Martin Fayulu", 5.33)],
+             "aria": ("Résultats de la présidentielle de 2023", "2023 presidential election results"),
+             "src": [("Wikipédia", "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_congolaise_de_2023")]},
+        ],
+        "systems": [
+            {"k": ("Président", "President"), "h": ("Un seul tour", "Single round"), "p": ("Le candidat arrivé en tête est élu ; mandat de 5 ans, deux mandats au plus.", "The leading candidate wins; five-year term, two terms at most.")},
+            {"k": ("Assemblée nationale", "National Assembly"), "h": ("Scrutin mixte", "Mixed system"), "p": ("500 députés, élus le même jour que le président.", "500 members, elected on the same day as the president.")},
+            {"k": ("Référendum", "Referendum"), "h": ("Loi de novembre 2026", "November 2026 law"), "p": ("Il peut porter sur une révision ou sur une nouvelle Constitution.", "It may cover an amendment or a new constitution.")},
+        ],
+    },
+    "issues": {
+        "intro": ISSUES_I,
+        "list": [
+            (("La guerre dans l'est", "The war in the east"), ("Les rebelles contrôlent de larges zones du Nord et du Sud-Kivu ; Kinshasa et l'ONU accusent le Rwanda de les soutenir, ce que Kigali dément.", "Rebels control large areas of North and South Kivu; Kinshasa and the UN accuse Rwanda of backing them, which Kigali denies.")),
+            (("Les processus de paix", "The peace processes"), ("Deux voies parallèles : les accords de Washington avec le Rwanda et les négociations de Doha avec les rebelles ; les combats continuent.", "Two parallel tracks: the Washington agreements with Rwanda and the Doha talks with the rebels; fighting goes on.")),
+            (("La Constitution", "The constitution"), ("Le projet de nouvelle Constitution divise : l'opposition et les Églises redoutent un troisième mandat.", "The plan for a new constitution is divisive: the opposition and the churches fear a third term.")),
+            (("La crise humanitaire", "The humanitarian crisis"), ("Environ 15 millions de personnes ont besoin d'aide ; des millions sont déplacées.", "About 15 million people need aid; millions are displaced.")),
+            (("Les minerais", "Minerals"), ("Cobalt, cuivre, coltan : la richesse du sous-sol alimente les convoitises et le conflit.", "Cobalt, copper, coltan: mineral wealth fuels rivalry and conflict.")),
+            (("Le dialogue national", "National dialogue"), ("Réclamé par les Églises et les partenaires étrangers ; le pouvoir en exclut les groupes armés.", "Called for by the churches and foreign partners; the government excludes armed groups from it.")),
+        ],
+        "src": [("Crisis Group", "https://www.crisisgroup.org/fr/rpt/africa/democratic-republic-congo-rwanda/320-m23-offensive-elusive-peace-great-lakes"), ("actualite.cd, 6 décembre 2026", "https://actualite.cd/2026/12/06/rdc-le-groupe-de-contact-international-reitere-son-appel-mettre-en-oeuvre-sans-delai-les")],
+    },
+    "history": [
+        ("1885", ("État indépendant du Congo, propriété du roi Léopold II.", "Congo Free State, owned by King Leopold II.")),
+        ("1908", ("Congo belge.", "Belgian Congo.")),
+        ("1960", ("Indépendance le 30 juin ; Patrice Lumumba Premier ministre, assassiné en 1961.", "Independence on 30 June; Patrice Lumumba prime minister, assassinated in 1961.")),
+        ("1965", ("Mobutu au pouvoir ; le pays devient le Zaïre en 1971.", "Mobutu takes power; the country becomes Zaire in 1971.")),
+        ("1997", ("L'AFDL de Laurent-Désiré Kabila renverse Mobutu.", "Laurent-Désiré Kabila's AFDL overthrows Mobutu.")),
+        ("1998", ("Deuxième guerre du Congo, jusqu'en 2003.", "Second Congo War, until 2003.")),
+        ("2006", ("Nouvelle Constitution et premières élections libres depuis 1960.", "New constitution and first free elections since 1960.")),
+        ("2019", ("Félix Tshisekedi succède à Joseph Kabila.", "Félix Tshisekedi succeeds Joseph Kabila.")),
+        ("2025", ("Le M23 prend Goma et Bukavu ; accords de Washington et accord-cadre de Doha.", "M23 takes Goma and Bukavu; Washington agreements and Doha framework.")),
+        ("2026", ("Joseph Kabila prend la tête du FRN.", "Joseph Kabila takes the lead of the FRN.")),
+    ],
+    "lexicon": [
+        (("Congo-Kinshasa", "Congo-Kinshasa"), ("Nom usuel de la RDC, pour la distinguer du Congo-Brazzaville.", "Common name of the DRC, to tell it apart from Congo-Brazzaville.")),
+        (("M23", "M23"), ("Mouvement du 23 mars, rébellion née en 2012, réapparue en 2021.", "March 23 Movement, a rebellion born in 2012, back since 2021.")),
+        (("AFC", "AFC"), ("Alliance Fleuve Congo, branche politique du M23 de 2023 à 2026.", "Congo River Alliance, M23's political wing from 2023 to 2026.")),
+        (("Wazalendo", "Wazalendo"), ("« Patriotes » en swahili : milices qui combattent aux côtés de l'armée.", "\"Patriots\" in Swahili: militias fighting alongside the army.")),
+        (("FARDC", "FARDC"), ("Forces armées de la RDC.", "Armed forces of the DRC.")),
+        (("MONUSCO", "MONUSCO"), ("Mission des Nations unies au Congo.", "United Nations mission in the Congo.")),
+    ],
+    "sources": [
+        (("Radio Okapi", "Radio Okapi"), "https://www.radiookapi.net/"),
+        (("Actualite.cd", "Actualite.cd"), "https://actualite.cd/"),
+        (("Crisis Group, Grands Lacs", "Crisis Group, Great Lakes"), "https://www.crisisgroup.org/fr/rpt/africa/democratic-republic-congo-rwanda/320-m23-offensive-elusive-peace-great-lakes"),
+    ],
+}

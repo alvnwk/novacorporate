@@ -5,7 +5,7 @@ D7 = ("7 décembre 2026", "7 December 2026")
 CAF = ("Afrique centrale", "Central Africa")
 
 CG = {
-    "name": ("Congo", "Republic of the Congo"),
+    "name": ("République du Congo", "Republic of the Congo"),
     "date": D7,
     "region": CAF,
     "desc": ("La vie politique de la République du Congo (Congo-Brazzaville) en clair : le président Denis Sassou Nguesso, réélu en mars 2026, le gouvernement Makosso, le Parlement dominé par le PCT, les législatives de 2027, les partis et les enjeux. Archè, une création Nova Civic.",
