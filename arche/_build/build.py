@@ -919,16 +919,7 @@ _MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "aoû
 _DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 _MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
-UPD_JS = ("(function(){var L=document.documentElement.lang==='fr'?'fr-FR':'en-GB',FR=L==='fr-FR',"
-          "D=new Intl.DateTimeFormat(L,{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'}),"
-          "H=new Intl.DateTimeFormat(L,{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});"
-          "function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}"
-          "function hh(d){var t=H.format(d);return FR?t.replace(':',' h '):t}"
-          "fetch('/arche/updates.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var P=j.pages||{},top=0;"
-          "[].forEach.call(document.querySelectorAll('[data-p]'),function(el){var m=0;el.dataset.p.split(' ').forEach(function(p){var v=P[p]?Date.parse(P[p]):0;if(v>m)m=v});"
-          "if(!m)return;var d=new Date(m),t=el.querySelector('time');t.setAttribute('datetime',d.toISOString());"
-          "t.querySelector('.ud').textContent=cap(D.format(d));t.querySelector('.uh').textContent=hh(d);if(m>top)top=m});"
-          "var g=document.getElementById('upd-last');if(g&&top){var d=new Date(top);g.textContent=D.format(d)+(FR?' à ':' at ')+hh(d)}}).catch(function(){})})()")
+# Le script de la page est dans arche/updates.js (dates, menus déroulants et diffs).
 
 
 def _upd_load():
@@ -968,8 +959,9 @@ def updates_page(lang):
     def tile(name, href, paths, note=""):
         iso, d, h = stamp(paths)
         n = f'<i class="un">{e(note)}</i>' if note else ""
-        return (f'<a class="country upd" href="{href}" data-p="{" ".join(paths)}"><b>{e(name)}</b>{n}'
-                f'<time datetime="{e(iso)}"><span class="ud">{e(d)}</span><span class="uh">{e(h)}</span></time></a>')
+        return (f'<details class="upd" data-p="{" ".join(paths)}"><summary><span class="un-w"><b>{e(name)}</b>{n}</span>'
+                f'<time datetime="{e(iso)}"><span class="ud">{e(d)}</span><span class="uh">{e(h)}</span></time><i class="chev" aria-hidden="true"></i></summary>'
+                f'<div class="upd-b"><p class="upd-open"><a href="{href}">{r.t(("Ouvrir la page", "Open the page"))} →</a></p><div class="upd-d"></div></div></details>')
 
     def dname(k):
         return r.t(C.CMP[k]["name"]) if k in C.CMP else r.t(C.COUNTRIES[k]["name"])
@@ -984,13 +976,13 @@ def updates_page(lang):
                 items.append((dname(k) + " 2", tile(dname(k), about_url(r, k), [about_url(fr, k), about_url(en, k)], about_note)))
         items.sort(key=lambda x: norm(x[0]))
         groups.append(f'<div class="grp"><h3 class="sub">{e(r.t(gname))} <span style="font-weight:400;color:var(--mute)">· {len(items)}</span></h3>'
-                      f'<div class="countries">{"".join(t for _, t in items)}</div></div>')
+                      f'<div class="updl">{"".join(t for _, t in items)}</div></div>')
     gen = [(r.t(("Accueil", "Home")), home, ["/arche/fr/home/", "/arche/home/"]),
            (r.t(("Calendrier des élections", "Election calendar")), r.url("calendar"), [fr.url("calendar"), en.url("calendar")]),
            (r.t(("Comparer les pays", "Compare countries")), r.url("compare"), [fr.url("compare"), en.url("compare")])]
     gen.sort(key=lambda x: norm(x[0]))
     groups.insert(0, f'<div class="grp"><h3 class="sub">{r.t(("Pages générales", "General pages"))} <span style="font-weight:400;color:var(--mute)">· {len(gen)}</span></h3>'
-                     f'<div class="countries">{"".join(tile(*g) for g in gen)}</div></div>')
+                     f'<div class="updl">{"".join(tile(*g) for g in gen)}</div></div>')
     last = ""
     if P:
         from datetime import datetime
@@ -1003,7 +995,7 @@ def updates_page(lang):
   <div class="wrap">
     <p class="crumb"><a href="{home}">Archè</a> / {r.t(('Dernières modifications', 'Latest changes'))}</p>
     <h1 class="t">{r.t(('Dernières modifications', 'Latest changes'))}</h1>
-    <p class="lead">{r.t(("La date et l'heure (heure de Paris) de la dernière modification de chaque page, classées comme sur l'accueil et par ordre alphabétique. Une fiche compte ses versions française et anglaise : la date est celle de la plus récente.", "The date and time (Paris time) each page was last changed, grouped as on the home page and in alphabetical order. A profile covers its French and English versions: the date is that of the most recent one."))}</p>
+    <p class="lead">{r.t(("La date et l'heure (heure de Paris) de la dernière modification de chaque page, classées comme sur l'accueil et par ordre alphabétique. Ouvrez une page pour voir ce qui a changé : en rouge ce qui a été retiré, en vert ce qui a été ajouté. Une fiche compte ses versions française et anglaise : la date est celle de la plus récente.", "The date and time (Paris time) each page was last changed, grouped as on the home page and in alphabetical order. Open a page to see what changed: removed lines in red, added lines in green. A profile covers its French and English versions: the date is that of the most recent one."))}</p>
     <dl class="facts"><div><dt>{r.t(('Dernière modification du site', 'Latest change to the site'))}</dt><dd id="upd-last">{e(last) or '—'}</dd></div></dl>
   </div>
 </div>
@@ -1015,7 +1007,7 @@ def updates_page(lang):
 </main>
 """)
     o.append(footer(r))
-    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n<script>{UPD_JS}</script>\n</body>\n</html>\n')
+    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n<script src="/arche/updates.js?v={V}"></script>\n</body>\n</html>\n')
     return path, "".join(o)
 
 

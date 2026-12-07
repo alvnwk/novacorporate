@@ -2,13 +2,14 @@ name: Archè · dates de modification
 
 # Après chaque envoi qui touche Archè, relève dans l'historique git la date et l'heure de la dernière
 # modification de chaque page (arche/_build/updates.py) et enregistre arche/updates.json,
-# que lit la page « Dernières modifications » (/arche/fr/modifications/, /arche/updates/).
+# ainsi que arche/updates-diff.json (les lignes modifiées), que lit la page « Dernières modifications » (/arche/fr/modifications/, /arche/updates/).
 on:
   push:
     branches: [main]
     paths:
       - "arche/**"
       - "!arche/updates.json"
+      - "!arche/updates-diff.json"
   workflow_run:
     workflows: ["Archè · mise à jour des élus"]
     types: [completed]
@@ -36,12 +37,12 @@ jobs:
         run: python3 arche/_build/updates.py
       - name: Enregistrer si quelque chose a changé
         run: |
-          if git diff --quiet -- arche/updates.json; then
+          if git diff --quiet -- arche/updates.json arche/updates-diff.json; then
             echo "Aucun changement."
           else
             git config user.name "archè-bot"
             git config user.email "actions@users.noreply.github.com"
-            git add arche/updates.json
+            git add arche/updates.json arche/updates-diff.json
             git commit -m "Archè : dates de modification des pages"
             git pull --rebase
             git push
