@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "24"
+V = "25"
 
 
 def norm(t):
@@ -395,6 +395,8 @@ def country_page(slug, d, lang):
     title = r.t(("{n} : la vie politique expliquée · Archè", "{n}: politics explained · Archè")).format(n=name)
     o = [head(r, title, r.t(d["desc"]), path, alt)]
     o.append(f'<p class="notice" role="note">{ui(r, "notice", d=date)}{upd_link(r, slug)}</p>\n\n')
+    if slug in C.ALERTS:
+        o.append(f'<p class="alert" role="note"><span aria-hidden="true">⚠</span> {r.t(C.ALERTS[slug])}</p>\n\n')
     o.append(header(r, name, alt, name))
     flag = "".join(f'<span style="background:{c}"></span>' for c in d["flag"])
     facts = "".join(f"<div><dt>{e(r.t(k))}</dt><dd>{e(r.t(v))}<small>{e(r.t(s))}</small></dd></div>" for k, v, s in d["facts"])

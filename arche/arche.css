@@ -11,6 +11,8 @@ a{color:inherit}
 /* change notice */
 .notice{margin:0;background:var(--goldf);color:#101e35;font-size:13.5px;line-height:1.4;padding:9px max(5vw,16px);text-align:center}
 .notice b{font-weight:600}
+.alert{margin:0;background:#fdecea;color:#8a1c14;border-bottom:1px solid #f3b8b2;font-size:13.5px;line-height:1.4;padding:9px max(5vw,16px);text-align:center}
+.alert b{font-weight:700;color:#b3261e}
 .notice a{font-weight:600;text-underline-offset:2px;white-space:nowrap}
 
 /* Nova header (pills) */
