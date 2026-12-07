@@ -235,7 +235,8 @@ def agenda():
 
 
 def verify():
-    """Fiches dont la date de vérification a plus de 7 jours (en retard) ou 5 à 7 jours (bientôt).
+    """Le dimanche, jour de vérification : fiches vérifiées il y a 5 à 7 jours (à faire aujourd'hui)
+    et fiches de plus de 7 jours (en retard, oubliées le dimanche précédent).
     Mêmes règles que l'onglet « To re-check » de l'espace Archè du SaaS (saas/assets/arche-admin.js)."""
     pages = json.loads((HERE.parent / "verification.json").read_text(encoding="utf-8"))["pages"]
     today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1)).date()
@@ -259,8 +260,9 @@ def verify():
     if late:
         msg += [f"En retard ({len(late)}) :"] + lines(late)
     if soon:
-        msg += ([""] if msg else []) + [f"Bientôt ({len(soon)}) :"] + lines(soon, 8)
-    title = f"🔎 Archè · {len(late)} fiche{'s' if len(late) > 1 else ''} à revérifier" if late else f"🔎 Archè · {len(soon)} fiche{'s' if len(soon) > 1 else ''} à revérifier bientôt"
+        msg += ([""] if msg else []) + [f"À vérifier aujourd'hui ({len(soon)}) :"] + lines(soon, 8)
+    n = len(late) + len(soon)
+    title = f"🔎 Archè · {n} fiche{'s' if n > 1 else ''} à vérifier aujourd'hui" + (f", dont {len(late)} en retard" if late else "")
     print(f"{len(late)} en retard, {len(soon)} bientôt.")
     send(title, "\n".join(msg), click=click, tags=["mag"], priority=4 if late else 3)
 
