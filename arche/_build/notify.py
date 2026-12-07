@@ -251,7 +251,7 @@ def verify():
     late.sort(key=lambda x: (-x[0], B.norm(x[1]))); soon.sort(key=lambda x: (-x[0], B.norm(x[1])))
     click = SITE + "/saas/arche/#recheck"
     if not late and not soon:
-        send("✅ Archè · tout est à jour", f"Les {len(pages)} fiches ont été vérifiées il y a moins de 5 jours.", click=click, tags=["white_check_mark"], priority=2)
+        send("✅ Archè · tout est à jour", f"Les {len(pages)} fiches ont été vérifiées il y a moins de 5 jours.", click=click, tags=["white_check_mark"], priority=3)
         return
     def lines(xs, n=12):
         out = [f"• {name} : vérifiée il y a {age} jours" for age, name in xs[:n]]
