@@ -121,4 +121,7 @@
   }
   fromHash();
   addEventListener("hashchange", fromHash);
+  // certains navigateurs (Safari sur iPhone) replacent la page après le chargement : on recadre une fois tout chargé
+  addEventListener("load", function () { setTimeout(fromHash, 50); });
+  addEventListener("pageshow", function (ev) { if (ev.persisted) fromHash(); });
 })();
