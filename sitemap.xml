@@ -1285,4 +1285,20 @@
     <lastmod>2026-12-07</lastmod>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/madagascar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/madagascar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/madagascar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/madagascar/"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/madagascar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/madagascar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/madagascar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/madagascar/"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+  </url>
 </urlset>
