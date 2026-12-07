@@ -1269,4 +1269,20 @@
     <lastmod>2026-12-06</lastmod>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/updates/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/updates/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/modifications/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/updates/"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/arche/fr/modifications/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/arche/updates/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/arche/fr/modifications/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/arche/updates/"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.3</priority>
+  </url>
 </urlset>

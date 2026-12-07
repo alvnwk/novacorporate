@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "19"
+V = "20"
 
 
 def norm(t):
@@ -160,7 +160,7 @@ def footer(r, extra_links=""):
     return f"""<footer class="ft">
   <div class="ft-top">
     <div class="ft-brand">{LOGO}<p>{ui(r, 'ft')}</p></div>
-    <div class="ft-col"><p class="eyebrow">Archè</p><a href="{home}">{ui(r, 'all')}</a><a href="{cmp}">{r.t(('Comparer', 'Compare'))}</a><a href="{r.url('calendar')}">{r.t(('Calendrier des élections', 'Election calendar'))}</a>{extra_links}<a href="{arche_nova}">{r.t(('Le projet', 'About the project'))}</a></div>
+    <div class="ft-col"><p class="eyebrow">Archè</p><a href="{home}">{ui(r, 'all')}</a><a href="{cmp}">{r.t(('Comparer', 'Compare'))}</a><a href="{r.url('calendar')}">{r.t(('Calendrier des élections', 'Election calendar'))}</a><a href="{r.url('updates')}">{r.t(('Dernières modifications', 'Latest changes'))}</a>{extra_links}<a href="{arche_nova}">{r.t(('Le projet', 'About the project'))}</a></div>
     <div class="ft-col"><p class="eyebrow">Nova</p><a href="{nova}">{ui(r, 'home')}</a><a href="{ventures}">{ui(r, 'projects')}</a><a href="{'/fr/escld.html' if r.lang == 'fr' else '/escld.html'}">ESCLD</a></div>
     <div class="ft-col"><p class="eyebrow">Contact</p><a href="mailto:contact@novacorporate.eu">contact@novacorporate.eu</a></div>
   </div>
@@ -909,6 +909,117 @@ def calendar_page(lang):
 
 
 # ---------------------------------------------------------------------------
+# Dernières modifications (/arche/updates/, /arche/fr/modifications/)
+# Les dates viennent de arche/updates.json (voir updates.py et le workflow arche-updates.yml).
+# Mêmes groupes que l'accueil, chaque groupe par ordre alphabétique.
+# ---------------------------------------------------------------------------
+C.SLUGS.setdefault("updates", ("modifications", "updates"))
+_JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+_MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+UPD_JS = ("(function(){var L=document.documentElement.lang==='fr'?'fr-FR':'en-GB',FR=L==='fr-FR',"
+          "D=new Intl.DateTimeFormat(L,{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'}),"
+          "H=new Intl.DateTimeFormat(L,{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});"
+          "function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}"
+          "function hh(d){var t=H.format(d);return FR?t.replace(':',' h '):t}"
+          "fetch('/arche/updates.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var P=j.pages||{},top=0;"
+          "[].forEach.call(document.querySelectorAll('[data-p]'),function(el){var m=0;el.dataset.p.split(' ').forEach(function(p){var v=P[p]?Date.parse(P[p]):0;if(v>m)m=v});"
+          "if(!m)return;var d=new Date(m),t=el.querySelector('time');t.setAttribute('datetime',d.toISOString());"
+          "t.querySelector('.ud').textContent=cap(D.format(d));t.querySelector('.uh').textContent=hh(d);if(m>top)top=m});"
+          "var g=document.getElementById('upd-last');if(g&&top){var d=new Date(top);g.textContent=D.format(d)+(FR?' à ':' at ')+hh(d)}}).catch(function(){})})()")
+
+
+def _upd_load():
+    f = ROOT / "updates.json"
+    return json.loads(f.read_text(encoding="utf-8")).get("pages", {}) if f.exists() else {}
+
+
+def _upd_fmt(r, iso):
+    """Date et heure de Paris, comme le fera le navigateur (texte de secours sans JavaScript)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    d = datetime.fromisoformat(iso).astimezone(ZoneInfo("Europe/Paris"))
+    if r.lang == "fr":
+        return f"{_JOURS[d.weekday()].capitalize()} {d.day}{'er' if d.day == 1 else ''} {_MOIS[d.month - 1]} {d.year}", f"{d.hour:02d} h {d.minute:02d}"
+    return f"{_DAYS[d.weekday()]} {d.day} {_MONTHS_EN[d.month - 1]} {d.year}", f"{d.hour:02d}:{d.minute:02d}"
+
+
+def updates_page(lang):
+    r = R(lang)
+    fr, en = R("fr"), R("en")
+    path = r.url("updates")
+    alt = r.other("updates")
+    title = r.t(("Dernières modifications · Archè", "Latest changes · Archè"))
+    desc = r.t(("La date et l'heure de la dernière modification de chaque page d'Archè, classées comme sur l'accueil.",
+                "The date and time each Archè page was last changed, grouped as on the home page."))
+    P = _upd_load()
+    home = "/arche/fr/home/" if lang == "fr" else "/arche/home/"
+
+    def stamp(paths):
+        isos = [P[p] for p in paths if p in P]
+        if not isos:
+            return "", "—", ""
+        from datetime import datetime
+        iso = max(isos, key=lambda x: datetime.fromisoformat(x))
+        return (iso,) + _upd_fmt(r, iso)
+
+    def tile(name, href, paths, note=""):
+        iso, d, h = stamp(paths)
+        n = f'<i class="un">{e(note)}</i>' if note else ""
+        return (f'<a class="country upd" href="{href}" data-p="{" ".join(paths)}"><b>{e(name)}</b>{n}'
+                f'<time datetime="{e(iso)}"><span class="ud">{e(d)}</span><span class="uh">{e(h)}</span></time></a>')
+
+    def dname(k):
+        return r.t(C.CMP[k]["name"]) if k in C.CMP else r.t(C.COUNTRIES[k]["name"])
+
+    about_note = r.t(("À propos : histoire et rôle réel", "About: history and real role"))
+    groups = []
+    for gname, keys in C.GROUPS:
+        items = []
+        for k in keys:
+            items.append((dname(k), tile(dname(k), r.url(k), [fr.url(k), en.url(k)])))
+            if k in C.ABOUT:
+                items.append((dname(k) + " 2", tile(dname(k), about_url(r, k), [about_url(fr, k), about_url(en, k)], about_note)))
+        items.sort(key=lambda x: norm(x[0]))
+        groups.append(f'<div class="grp"><h3 class="sub">{e(r.t(gname))} <span style="font-weight:400;color:var(--mute)">· {len(items)}</span></h3>'
+                      f'<div class="countries">{"".join(t for _, t in items)}</div></div>')
+    gen = [(r.t(("Accueil", "Home")), home, ["/arche/fr/home/", "/arche/home/"]),
+           (r.t(("Calendrier des élections", "Election calendar")), r.url("calendar"), [fr.url("calendar"), en.url("calendar")]),
+           (r.t(("Comparer les pays", "Compare countries")), r.url("compare"), [fr.url("compare"), en.url("compare")])]
+    gen.sort(key=lambda x: norm(x[0]))
+    groups.insert(0, f'<div class="grp"><h3 class="sub">{r.t(("Pages générales", "General pages"))} <span style="font-weight:400;color:var(--mute)">· {len(gen)}</span></h3>'
+                     f'<div class="countries">{"".join(tile(*g) for g in gen)}</div></div>')
+    last = ""
+    if P:
+        from datetime import datetime
+        iso = max(P.values(), key=lambda x: datetime.fromisoformat(x))
+        d, h = _upd_fmt(r, iso)
+        last = f"{d[0].lower() + d[1:] if lang == 'fr' else d}{r.t((' à ', ' at '))}{h}"
+    o = [head(r, title, desc, path, alt)]
+    o.append(header(r, "", alt, r.t(("Modifications", "Changes"))))
+    o.append(f"""<div class="band" id="top">
+  <div class="wrap">
+    <p class="crumb"><a href="{home}">Archè</a> / {r.t(('Dernières modifications', 'Latest changes'))}</p>
+    <h1 class="t">{r.t(('Dernières modifications', 'Latest changes'))}</h1>
+    <p class="lead">{r.t(("La date et l'heure (heure de Paris) de la dernière modification de chaque page, classées comme sur l'accueil et par ordre alphabétique. Une fiche compte ses versions française et anglaise : la date est celle de la plus récente.", "The date and time (Paris time) each page was last changed, grouped as on the home page and in alphabetical order. A profile covers its French and English versions: the date is that of the most recent one."))}</p>
+    <dl class="facts"><div><dt>{r.t(('Dernière modification du site', 'Latest change to the site'))}</dt><dd id="upd-last">{e(last) or '—'}</dd></div></dl>
+  </div>
+</div>
+<main>
+<section class="s"><div class="wrap">
+  {''.join(groups)}
+  <p class="src">{r.t(("Source : l'historique des modifications du site. Une simple mise à jour technique des feuilles de style ne compte pas comme une modification.", "Source: the site's change history. A purely technical stylesheet update does not count as a change."))}</p>
+</div></section>
+</main>
+""")
+    o.append(footer(r))
+    o.append(f'<script src="/arche/arche.js?v={V}"></script>\n<script>{UPD_JS}</script>\n</body>\n</html>\n')
+    return path, "".join(o)
+
+
+# ---------------------------------------------------------------------------
 # Carte du monde cliquable (accueil). Fond : worldmap.json (voir mapgen.py).
 # ---------------------------------------------------------------------------
 MAP_NAMES = {"France": "france", "Germany": "germany", "United Kingdom": "uk", "Spain": "spain", "Italy": "italy", "United States of America": "usa", "Israel": "israel",
@@ -995,6 +1106,7 @@ def main():
         write(*compare_page(lang))
         write(*home_page(lang))
         write(*calendar_page(lang))
+        write(*updates_page(lang))
     map_svg()
     def stub(src, dst, lang="en"):
         f = ROOT.parent / src.strip("/") / "index.html"
