@@ -202,28 +202,30 @@ HOME_NEWS = {
 }
 GROUP_LEAD = {"Europe": ["france", "germany", "uk", "italy"], "International organisations": ["un", "eu", "nato", "coe"], "EU institutions": ["euco", "council", "commission", "ep"]}
 # Fiches à surveiller : bandeau rouge sous le bandeau de vérification (pays en guerre, en crise
-# ou dont la situation peut changer très vite). Retirer l'entrée quand la situation se stabilise.
+# ou dont la situation peut changer très vite). « d » = date de vérification de l'avertissement.
+# Retirer l'entrée quand la situation se stabilise.
+AD7 = ("7 décembre 2026", "7 December 2026")
 ALERTS = {
-    "iran": ("<b>Pays en guerre.</b> Conflit avec les États-Unis et Israël depuis le 28 février 2026, détroit d'Ormuz fermé et blocus américain : la situation peut changer d'un jour à l'autre.",
-             "<b>Country at war.</b> Conflict with the United States and Israel since 28 February 2026, the Strait of Hormuz closed and a US blockade: the situation can change from one day to the next."),
-    "israel": ("<b>Situation en évolution rapide.</b> Gouvernement minoritaire en attente du vote de confiance de la Knesset, conflit régional avec l'Iran et front libanais.",
-               "<b>Fast-moving situation.</b> A minority government awaiting the Knesset's confidence vote, a regional conflict with Iran and the Lebanese front."),
-    "lebanon": ("<b>Situation fragile.</b> Trêve précaire avec Israël, troupes israéliennes au sud et fortes tensions autour du désarmement du Hezbollah.",
-                "<b>Fragile situation.</b> A shaky truce with Israel, Israeli troops in the south and high tension over Hezbollah's disarmament."),
-    "iraq": ("<b>Situation instable.</b> Le pays est exposé à la guerre entre les États-Unis et l'Iran, et le désarmement des factions armées reste incertain.",
-             "<b>Unstable situation.</b> The country is exposed to the war between the United States and Iran, and the disarmament of armed factions remains uncertain."),
-    "ukraine": ("<b>Pays en guerre.</b> Invasion russe à grande échelle depuis le 24 février 2022 et loi martiale : la situation peut changer rapidement.",
-                "<b>Country at war.</b> Full-scale Russian invasion since 24 February 2022 and martial law: the situation can change quickly."),
-    "russia": ("<b>Pays en guerre.</b> La Russie mène depuis février 2022 une guerre d'invasion en Ukraine ; les libertés politiques sont fortement restreintes.",
-               "<b>Country at war.</b> Since February 2022 Russia has been waging a war of invasion in Ukraine; political freedoms are tightly restricted."),
-    "drc": ("<b>Pays en guerre.</b> Combats dans l'est entre l'armée et le FRN (ex-AFC/M23), projet de référendum constitutionnel : la situation peut changer d'un jour à l'autre.",
-            "<b>Country at war.</b> Fighting in the east between the army and the FRN (formerly AFC/M23), and a planned constitutional referendum: the situation can change from one day to the next."),
-    "burkina-faso": ("<b>Régime militaire en conflit.</b> Pouvoir issu d'un coup d'État, partis dissous et insurrection jihadiste sur une grande partie du territoire.",
-                     "<b>Military regime in conflict.</b> A government that came to power in a coup, parties dissolved and a jihadist insurgency across much of the country."),
-    "senegal": ("<b>Crise institutionnelle.</b> Le président et l'Assemblée s'affrontent ; une dissolution et des législatives anticipées sont possibles à tout moment.",
-                "<b>Institutional crisis.</b> The president and the Assembly are at odds; a dissolution and a snap election are possible at any time."),
-    "madagascar": ("<b>Transition militaire.</b> Le pays est dirigé par un militaire depuis octobre 2025 et le calendrier électoral n'est pas fixé.",
-                   "<b>Military transition.</b> The country has been led by an army officer since October 2025 and the election timetable has not been set."),
+    "iran": {"d": AD7, "t": ("<b>Pays en guerre.</b> Conflit avec les États-Unis et Israël depuis le 28 février 2026, détroit d'Ormuz fermé et blocus américain : la situation peut changer d'un jour à l'autre.",
+             "<b>Country at war.</b> Conflict with the United States and Israel since 28 February 2026, the Strait of Hormuz closed and a US blockade: the situation can change from one day to the next.")},
+    "israel": {"d": AD7, "t": ("<b>Situation en évolution rapide.</b> Gouvernement minoritaire en attente du vote de confiance de la Knesset, conflit régional avec l'Iran et front libanais.",
+               "<b>Fast-moving situation.</b> A minority government awaiting the Knesset's confidence vote, a regional conflict with Iran and the Lebanese front.")},
+    "lebanon": {"d": AD7, "t": ("<b>Situation fragile.</b> Trêve précaire avec Israël, troupes israéliennes au sud et fortes tensions autour du désarmement du Hezbollah.",
+                "<b>Fragile situation.</b> A shaky truce with Israel, Israeli troops in the south and high tension over Hezbollah's disarmament.")},
+    "iraq": {"d": AD7, "t": ("<b>Situation instable.</b> Le pays est exposé à la guerre entre les États-Unis et l'Iran, et le désarmement des factions armées reste incertain.",
+             "<b>Unstable situation.</b> The country is exposed to the war between the United States and Iran, and the disarmament of armed factions remains uncertain.")},
+    "ukraine": {"d": AD7, "t": ("<b>Pays en guerre.</b> Invasion russe à grande échelle depuis le 24 février 2022 et loi martiale : la situation peut changer rapidement.",
+                "<b>Country at war.</b> Full-scale Russian invasion since 24 February 2022 and martial law: the situation can change quickly.")},
+    "russia": {"d": AD7, "t": ("<b>Pays en guerre.</b> La Russie mène depuis février 2022 une guerre d'invasion en Ukraine ; les libertés politiques sont fortement restreintes.",
+               "<b>Country at war.</b> Since February 2022 Russia has been waging a war of invasion in Ukraine; political freedoms are tightly restricted.")},
+    "drc": {"d": AD7, "t": ("<b>Pays en guerre.</b> Combats dans l'est entre l'armée et le FRN (ex-AFC/M23), projet de référendum constitutionnel : la situation peut changer d'un jour à l'autre.",
+            "<b>Country at war.</b> Fighting in the east between the army and the FRN (formerly AFC/M23), and a planned constitutional referendum: the situation can change from one day to the next.")},
+    "burkina-faso": {"d": AD7, "t": ("<b>Régime militaire en conflit.</b> Pouvoir issu d'un coup d'État, partis dissous et insurrection jihadiste sur une grande partie du territoire.",
+                     "<b>Military regime in conflict.</b> A government that came to power in a coup, parties dissolved and a jihadist insurgency across much of the country.")},
+    "senegal": {"d": AD7, "t": ("<b>Crise institutionnelle.</b> Le président et l'Assemblée s'affrontent ; une dissolution et des législatives anticipées sont possibles à tout moment.",
+                "<b>Institutional crisis.</b> The president and the Assembly are at odds; a dissolution and a snap election are possible at any time.")},
+    "madagascar": {"d": AD7, "t": ("<b>Transition militaire.</b> Le pays est dirigé par un militaire depuis octobre 2025 et le calendrier électoral n'est pas fixé.",
+                   "<b>Military transition.</b> The country has been led by an army officer since October 2025 and the election timetable has not been set.")},
 }
 
 SEARCH_ALIASES = {"iran": "Teheran Tehran Perse Persia Khamenei Pezeshkian", "iraq": "Iraq Irak Bagdad Baghdad Kurdistan", "lebanon": "Liban Lebanon Beyrouth Beirut Hezbollah Aoun Salam", "senegal": "Senegal Dakar Sonko Faye", "drc": "RDC DRC RD Congo DR Congo Congo-Kinshasa Kinshasa Zaire Tshisekedi", "congo": "Congo-Brazzaville Republique du Congo Republic of the Congo Brazzaville Sassou", "burkina-faso": "Burkina Ouagadougou Traore", "australia": "Australie Canberra Albanese", "brunei": "Brunei Darussalam Bandar Seri Begawan Bolkiah", "uk": "Grande-Bretagne Angleterre Britain England", "usa": "USA Amerique America", "eu": "UE EU Bruxelles Brussels", "czechia": "Republique tcheque Czech Republic",

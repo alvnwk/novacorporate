@@ -13,6 +13,7 @@ a{color:inherit}
 .notice b{font-weight:600}
 .alert{margin:0;background:#fdecea;color:#8a1c14;border-bottom:1px solid #f3b8b2;font-size:13.5px;line-height:1.4;padding:9px max(5vw,16px);text-align:center}
 .country .warn{font-style:normal;margin-right:2px}
+.alert .ad{white-space:nowrap;opacity:.85;font-size:12.5px}
 .alert b{font-weight:700;color:#b3261e}
 .notice a{font-weight:600;text-underline-offset:2px;white-space:nowrap}
 
