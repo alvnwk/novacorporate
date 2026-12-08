@@ -2,11 +2,11 @@
    Nova — private workspace · Archè (/saas/arche/) — administrators only
    Two views:
    - Suggestions: readers send suggested edits from the "Suggest an edit" button on
-     every Archè section (arche/arche.js → arche_suggest in saas-setup/arche.sql).
+     every Archè section (arche.js on archepedia.eu → arche_suggest in saas-setup/arche.sql).
      Nothing is published automatically: accept a suggestion here, apply it in the
      next site update, then mark it as published.
    - To re-check: every profile with the date it was last checked (the date in its
-     banner), read from /arche/verification.json (written by arche/_build/build.py).
+     banner), read from https://archepedia.eu/verification.json (written by arche/_build/build.py).
      Archè promises a check at least once a week: past 7 days, a profile is overdue.
    ========================================================================== */
 (function () {
@@ -32,7 +32,7 @@
     const label = /^[a-z0-9]{2,4}$/.test(slug) ? slug.toUpperCase() : (slug || 'home').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
     return { label, lang };
   };
-  const linkOf = (r) => `/arche${String(r.page).replace(/^\/arche/, '')}${r.section ? '#' + encodeURIComponent(r.section) : ''}`;
+  const linkOf = (r) => `https://archepedia.eu${String(r.page).replace(/^\/arche(?=\/)/, '')}${r.section ? '#' + encodeURIComponent(r.section) : ''}`;
   const when = (iso) => new Date(iso).toLocaleString(N.LOCALE, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
   async function start() {
@@ -48,8 +48,8 @@
             <p class="page-sub">Readers’ suggested edits, and the profiles to check again: Archè promises a check at least once a week.</p>
           </div>
           <div class="page-actions">
-            <a class="btn" href="/arche/fr/modifications/" target="_blank" rel="noopener">${icon('list')}Latest changes</a>
-            <a class="btn" href="/arche/fr/home/" target="_blank" rel="noopener">${icon('external')}Open Archè</a>
+            <a class="btn" href="https://archepedia.eu/fr/modifications/" target="_blank" rel="noopener">${icon('list')}Latest changes</a>
+            <a class="btn" href="https://archepedia.eu/fr/" target="_blank" rel="noopener">${icon('external')}Open Archè</a>
           </div>
         </div>
         <div class="kpis" data-kpis></div>
@@ -66,7 +66,7 @@
           <div id="list"><div class="empty empty--sm"><span class="spinner"></span></div></div>
         </section>
         <section class="card pad" data-pane="recheck">
-          <p class="page-sub" style="margin:0 0 6px">Oldest first. The date is the one shown in each profile’s banner (“Information checked on …”). To mark a profile as checked, update its date in arche/_build (or ask Claude), then publish.</p>
+          <p class="page-sub" style="margin:0 0 6px">Oldest first. The date is the one shown in each profile’s banner (“Information checked on …”). To mark a profile as checked, update its date in _build in the archepedia repository (or ask Claude), then publish.</p>
           <div id="recheck"><div class="empty empty--sm"><span class="spinner"></span></div></div>
         </section>
       </main>`;
@@ -183,8 +183,8 @@
   async function loadPages() {
     try {
       const [v, u] = await Promise.all([
-        fetch('/arche/verification.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.json(); }),
-        fetch('/arche/updates.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { pages: {} })).catch(() => ({ pages: {} })),
+        fetch('https://archepedia.eu/verification.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.json(); }),
+        fetch('https://archepedia.eu/updates.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { pages: {} })).catch(() => ({ pages: {} })),
       ]);
       S.pages = v.pages || [];
       S.last = Object.values(u.pages || {}).reduce((m, d) => Math.max(m, Date.parse(d) || 0), 0) || null;
@@ -220,7 +220,7 @@
   function drawRecheck() {
     const box = app.querySelector('#recheck');
     if (!S.pages) return;
-    if (S.pagesErr) { box.innerHTML = `<div class="empty empty--sm">${icon('alert')}<b>Could not load the check dates</b><p>/arche/verification.json is missing or unreachable. Rebuild Archè (python3 arche/_build/build.py) and publish.</p></div>`; return; }
+    if (S.pagesErr) { box.innerHTML = `<div class="empty empty--sm">${icon('alert')}<b>Could not load the check dates</b><p>https://archepedia.eu/verification.json is missing or unreachable. Rebuild Archè (python3 _build/build.py in the archepedia repository) and publish.</p></div>`; return; }
     const rows = S.pages.map((p) => ({ ...p, age: ageOf(p.date) })).map((p) => ({ ...p, st: stateOf(p.age) }));
     const block = (st, title, empty) => {
       const xs = rows.filter((p) => p.st === st);
@@ -244,7 +244,7 @@
         <div class="recheck-links">
           <a class="btn btn-sm" href="${esc(p.fr)}" target="_blank" rel="noopener">FR</a>
           <a class="btn btn-sm" href="${esc(p.en)}" target="_blank" rel="noopener">EN</a>
-          <a class="btn btn-sm" href="/arche/fr/modifications/#${encodeURIComponent(p.k)}" target="_blank" rel="noopener" title="Latest changes to this profile">${icon('list')}Changes</a>
+          <a class="btn btn-sm" href="https://archepedia.eu/fr/modifications/#${encodeURIComponent(p.k)}" target="_blank" rel="noopener" title="Latest changes to this profile">${icon('list')}Changes</a>
         </div>
       </div>`;
   }
