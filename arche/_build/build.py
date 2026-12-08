@@ -1034,7 +1034,7 @@ MAP_NAMES = {"France": "france", "Germany": "germany", "United Kingdom": "uk", "
              "Lithuania": "lithuania", "Luxembourg": "luxembourg", "Slovakia": "slovakia", "Slovenia": "slovenia", "Iceland": "iceland", "Ukraine": "ukraine",
              "Moldova": "moldova", "Belarus": "belarus", "Serbia": "serbia", "Bosnia and Herz.": "bosnia", "Montenegro": "montenegro", "Macedonia": "north-macedonia",
              "Albania": "albania", "Kosovo": "kosovo", "Turkey": "turkey", "Georgia": "georgia", "Armenia": "armenia", "Azerbaijan": "azerbaijan", "Canada": "canada",
-             "Mexico": "mexico", "China": "china", "Japan": "japan", "Algeria": "algeria", "Morocco": "morocco", "Madagascar": "madagascar", "Iran": "iran", "Iraq": "iraq", "Lebanon": "lebanon", "Senegal": "senegal", "Congo": "congo", "Dem. Rep. Congo": "drc", "Burkina Faso": "burkina-faso", "Australia": "australia", "Brunei": "brunei"}
+             "Mexico": "mexico", "China": "china", "Japan": "japan", "Algeria": "algeria", "Morocco": "morocco", "Madagascar": "madagascar", "Iran": "iran", "Iraq": "iraq", "Lebanon": "lebanon", "Senegal": "senegal", "Congo": "congo", "Dem. Rep. Congo": "drc", "Burkina Faso": "burkina-faso", "Australia": "australia", "Brunei": "brunei", "India": "india", "Brazil": "brazil", "Saudi Arabia": "saudi-arabia", "South Africa": "south-africa", "South Korea": "south-korea", "Argentina": "argentina", "Indonesia": "indonesia", "Syria": "syria", "Palestine": "palestine", "Sudan": "sudan", "Venezuela": "venezuela", "Mali": "mali", "Niger": "niger"}
 MAP_MICRO = {"andorra": (1.52, 42.51), "monaco": (7.42, 43.74), "san-marino": (12.46, 43.94), "liechtenstein": (9.55, 47.14), "vatican": (12.45, 41.90), "malta": (14.40, 35.92)}
 
 

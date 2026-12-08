@@ -8,3 +8,6 @@ def gov_intro():
     return ("Les plus hautes fonctions au 6 décembre 2026, puis le gouvernement.", "The highest offices on 6 December 2026, then the government.")
 def mins_i():
     return ("Principaux membres au 6 décembre 2026.", "Main members on 6 December 2026.")
+def secs(*drop):
+    """Les sections du sommaire, sans celles qu'une fiche n'a pas (ex. « parlement », « partis »)."""
+    return [x for x in SECTIONS if x[0] not in drop]
