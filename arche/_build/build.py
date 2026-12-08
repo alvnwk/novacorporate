@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "26"
+V = "27"
 
 
 def norm(t):
@@ -102,6 +102,10 @@ def ui(r, k, **kw):
     s = r.t(UI[k])
     return s.format(**kw) if kw else s
 
+
+def upd_btn(r, anchor):
+    """Bouton de la barre d'outils, à côté d'« Imprimer » : la page « Dernières modifications », ouverte sur la fiche."""
+    return f'<a class="btn" href="{r.url("updates")}#{anchor}">{r.t(("Dernières modifications", "Latest changes"))}</a>'
 
 def upd_link(r, anchor):
     """Lien du bandeau vers la page « Dernières modifications », ouverte sur la page en cours."""
@@ -335,7 +339,7 @@ def about_page(slug, lang):
     <h1 class="t">{e(name)}</h1>
     <p class="lead">{e(r.t(a['lead']))}</p>
     <dl class="facts">{facts}</dl>
-    <div class="tools"><a class="btn w" href="{r.url(slug)}">{r.t(('La fiche : fonctionnement et membres', 'The profile: how it works and who sits'))}</a><button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
+    <div class="tools"><a class="btn w" href="{r.url(slug)}">{r.t(('La fiche : fonctionnement et membres', 'The profile: how it works and who sits'))}</a>{upd_btn(r, slug + "-about")}<button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
     <p class="print-note">{ui(r, 'print_note', u=path, d=date)}</p>
   </div>
 </div>
@@ -418,7 +422,7 @@ def country_page(slug, d, lang):
     <h1 class="t">{e(name)}</h1>
     <p class="lead">{e(r.t(d['lead']))}</p>
     <dl class="facts">{facts}</dl>
-    <div class="tools">{extra_tools}{cmp_btn}{about_btn}<button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
+    <div class="tools">{extra_tools}{cmp_btn}{about_btn}{upd_btn(r, slug)}<button class="btn" type="button" data-print>{ui(r, 'print')}</button></div>
     <p class="print-note">{ui(r, 'print_note', u=path, d=date)}</p>
   </div>
 </div>
