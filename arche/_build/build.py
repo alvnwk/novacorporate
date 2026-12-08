@@ -14,7 +14,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import countries as C  # noqa: E402
 
-V = "25"
+V = "26"
 
 
 def norm(t):
@@ -710,7 +710,7 @@ def home_page(lang):
         extra = C.SEARCH_ALIASES.get(k, "")
         return norm(" ".join([n[0], n[1], extra]))
     def tile(k):
-        return f'<a class="country on" href="{r.url(k)}" data-q="{e(bothnames(k))}"><b>{e(dname(k))}</b><span>{r.t(("Lire la fiche", "Read the profile"))}</span></a>'
+        return f'<a class="country on" href="{r.url(k)}" data-q="{e(bothnames(k))}"><b>{e(dname(k))}</b><span>{'<i class="warn" title="' + e(r.t(("Situation de crise ou en évolution rapide", "Crisis or fast-moving situation"))) + '">⚠️</i> ' if k in C.ALERTS else ''}{r.t(("Lire la fiche", "Read the profile"))}</span></a>'
     groups = []
     for gname, keys in C.GROUPS:
         ks = sorted(keys, key=lambda k: dname(k).replace("É", "E").replace("Î", "I"))
