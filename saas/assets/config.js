@@ -38,4 +38,15 @@ window.NOVA_PROJECTS = {
     color: '#1b2a45',
     pages: ['overview', 'calendar', 'notes', 'links', 'directory', 'votes', 'stats', 'accounting', 'admin_docs', 'legal'],
   },
+  /* Archè (archepedia.eu): alerts, readers' suggestions, profiles to re-check,
+     Instagram posts — pages added by arche-workspace.js. */
+  arche: {
+    id: 'arche',
+    name: 'Archè',
+    mark: 'Aè',
+    tagline: 'World politics, explained',
+    path: '/saas-arche/',
+    color: '#c9a96e',
+    pages: ['overview', 'alerts', 'suggestions', 'recheck', 'instagram', 'calendar', 'notes', 'links', 'stats', 'legal'],
+  },
 };

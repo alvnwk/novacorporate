@@ -604,7 +604,7 @@
       files: {},
       items,
       members: [
-        { email: 'admin@demo.local', full_name: 'Alex Demo', is_admin: true, projects: ['auralys', 'escld'], active: true, created_at: stamp, last_seen: null },
+        { email: 'admin@demo.local', full_name: 'Alex Demo', is_admin: true, projects: ['auralys', 'escld', 'arche'], active: true, created_at: stamp, last_seen: null },
         { email: 'auralys@demo.local', full_name: 'Auralys Member', is_admin: false, projects: ['auralys'], active: true, created_at: stamp, last_seen: null },
         { email: 'escld@demo.local', full_name: 'ESCLD Member', is_admin: false, projects: ['escld'], active: true, created_at: stamp, last_seen: null },
         { email: 'former@demo.local', full_name: 'Former member', is_admin: false, projects: ['escld'], active: false, created_at: stamp, last_seen: null },
@@ -663,6 +663,8 @@
     tack: '<path d="M9 3.5h6l-1 6 3.5 3.5v1.5h-11V13L10 9.5Z"/><path d="M12 14.5v6"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
     moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+    bell: '<path d="M6 10a6 6 0 0 1 12 0c0 4.5 1.8 6.5 2.5 7.2H3.5C4.2 16.5 6 14.5 6 10Z"/><path d="M10 20.2a2.2 2.2 0 0 0 4 0"/>',
+    image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 16-5-5-8.5 8.5"/>',
     globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5Z"/>',
   };
   const icon = (name, cls) => `<svg class="i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
@@ -915,7 +917,7 @@
           <div class="menu" hidden>
             <div class="menu-head"><b>${esc(me.full_name || '—')}</b><span>${esc(me.email)}</span></div>
             <a href="/saas/">${icon('home')}Home</a>
-            ${me.is_admin ? `<a href="/saas/admin/">${icon('shield')}Manage access</a><a href="/saas/logs/">${icon('list')}Activity log</a><a href="/saas/arche/">${icon('edit')}Archè</a>` : ''}
+            ${me.is_admin ? `<a href="/saas/admin/">${icon('shield')}Manage access</a><a href="/saas/logs/">${icon('list')}Activity log</a>` : ''}
             <button type="button" data-action="password">${icon('key')}Change my password</button>
             <hr>
             <button type="button" data-action="logout">${icon('logout')}Sign out</button>

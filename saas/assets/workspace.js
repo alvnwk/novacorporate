@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Nova — private workspace · project workspace (/saas-auralys/, /saas-escld/)
+   Nova — private workspace · project workspace (/saas-auralys/, /saas-escld/, /saas-arche/)
    Sidebar = the project's pages; top bar = switching workspace.
    ========================================================================== */
 (function () {
@@ -102,6 +102,7 @@
     S.me = me;
     document.title = `${P.name} · Workspace`;
     renderShell();
+    if (window.NovaExtraInit) window.NovaExtraInit(CTX);
     await reload(true);
     window.addEventListener('hashchange', () => { closeSide(); route(); document.getElementById('main').focus({ preventScroll: true }); window.scrollTo({ top: 0 }); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - S.loadedAt > 60000) reload(); });
@@ -140,6 +141,7 @@
     document.querySelectorAll('[data-count]').forEach((el) => {
       const k = el.dataset.count;
       if (k === 'calendar') { const n = upcoming().length; el.textContent = n || ''; return; }
+      if (EXTRA[k] && EXTRA[k].count) { el.textContent = EXTRA[k].count() || ''; return; }
       const kind = PAGES[k].kind;
       el.textContent = kind ? rows(kind).length || '' : '';
     });
@@ -161,8 +163,8 @@
     document.title = `${PAGES[key].label} · ${P.name}`;
     const view = document.getElementById('view');
     view.onclick = null; view.oninput = null; view.onchange = null;
-    if (RENDER[key]) RENDER[key](view);
-    else EXTRA[key].render(view, CTX);
+    if (EXTRA[key]) EXTRA[key].render(view, CTX);
+    else RENDER[key](view);
   }
 
   /* ============================================================= templates */
@@ -1089,7 +1091,7 @@
 
   /* What extra pages can use. */
   const CTX = {
-    N, P, PID, S, PAGES, head, empty, addBtn, actions, searchBox, chips, plural, relDay, rows, route, today, esc, icon,
+    N, P, PID, S, PAGES, head, empty, addBtn, actions, searchBox, chips, plural, relDay, rows, route, today, esc, icon, updateCounts,
     sub: () => S.sub,
     go: (path) => { const h = '#' + path; if (location.hash === h) route(); else location.hash = h; },
   };

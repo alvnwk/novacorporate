@@ -157,7 +157,6 @@
           <div class="home-tools">
             <a class="card tool" href="/saas/admin/"><span class="tool-ico">${icon('shield')}</span><span><b>Manage access</b><small>Open or close each member's access, workspace by workspace</small></span>${icon('arrow-right')}</a>
             <a class="card tool" href="/saas/logs/"><span class="tool-ico">${icon('list')}</span><span><b>Activity log</b><small>Who signed in, what was added, edited or deleted, and access changes</small></span>${icon('arrow-right')}</a>
-            <a class="card tool" href="/saas/arche/"><span class="tool-ico">${icon('edit')}</span><span><b>Archè</b><small>Readers’ suggested edits, and the profiles to check again</small></span>${icon('arrow-right')}</a>
           </div>` : ''}
       </main>`;
     N.bindTopbar(app);
@@ -178,6 +177,7 @@
 
   async function fillProject(pid) {
     const box = app.querySelector(`[data-meta="${pid}"]`);
+    if (pid === 'arche') return fillArche(box);
     try {
       const items = await N.api.listItems(pid);
       const today = N.isoDay();
@@ -193,6 +193,27 @@
     } catch (e) {
       box.innerHTML = `<li>${icon('alert')}Summary unavailable</li>`;
     }
+  }
+
+  /* Archè: what is waiting on archepedia.eu (files written by its build). */
+  async function fillArche(box) {
+    const get = (f) => fetch(`https://archepedia.eu/${f}?t=${Date.now()}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const [a, v, sugg] = await Promise.all([get('alerts.json'), get('verification.json'), N.api.listSuggestions().catch(() => null)]);
+    const lines = [];
+    if (sugg) { const n = sugg.filter((r) => r.status === 'new').length; lines.push(`${icon('edit')}${n ? `${n} suggestion${n === 1 ? '' : 's'} to review` : 'No suggestion to review'}`); }
+    if (a) {
+      const all = [].concat(a.upcoming || [], a.to_complete || []);
+      const past = all.filter((x) => (x.end ? x.end < today : x.month < today.slice(0, 7))).length;
+      const next = all.filter((x) => x.date && (x.end || x.date) >= today).sort((p, q) => p.date.localeCompare(q.date))[0];
+      if (next) lines.push(`${icon('calendar')}${esc(next.name[1])} · ${esc(relDay(next.date))}`);
+      lines.push(`${icon('note')}${past ? `${past} past deadline${past === 1 ? '' : 's'} to complete` : 'Every deadline is complete'}`);
+    }
+    if (v) {
+      const late = (v.pages || []).filter((p) => (Date.parse(today) - Date.parse(p.date)) / 864e5 > 7).length;
+      lines.push(`${icon('clock')}${late ? `${late} profile${late === 1 ? '' : 's'} to re-check` : 'Every profile checked this week'}`);
+    }
+    box.innerHTML = (lines.length ? lines : [`${icon('alert')}Summary unavailable`]).slice(0, 3).map((l) => `<li>${l}</li>`).join('');
   }
 
   function relDay(s) {
