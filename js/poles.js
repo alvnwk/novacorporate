@@ -20,14 +20,17 @@
 
   var timers = [], raf = 0;
   var pole = null, opener = null, cues = [], lines = [];
-  var speaking = false, finished = false, clockMode = 'audio', fakeStart = 0;
+  var speaking = false, finished = false, fakeStart = 0, onPlaying = null;
 
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   var themeWas = themeMeta && themeMeta.getAttribute('content');
   function setTheme(c) { if (themeMeta) themeMeta.setAttribute('content', c || themeWas); }
 
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-  function stopAll() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); }
+  function stopAll() {
+    timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+    if (onPlaying) { audio.removeEventListener('playing', onPlaying); onPlaying = null; }
+  }
 
   /* "I look back to the ancients, so I may stand unshaken today."
      + "0.05-1.55|1.93-3.97"  ->  two lines, each word with the time it is said */
@@ -68,9 +71,8 @@
   // follow the voice while it really plays; if the phone holds it back
   // (still loading, blocked, silent), the subtitles run on their own time
   function clock() {
-    var own = (performance.now() - fakeStart) / 1000;
-    if (clockMode === 'audio' && !audio.paused && audio.currentTime > 0) return audio.currentTime;
-    return clockMode === 'audio' && audio.currentTime > 0 ? audio.currentTime : own;
+    if (audio.currentTime > 0) return audio.currentTime; // the voice leads as soon as it is heard
+    return (performance.now() - fakeStart) / 1000;
   }
 
   function tick() {
@@ -82,7 +84,10 @@
       cues[ci].words.forEach(function (w, j) { if (t >= w[1]) words[j].classList.add('is-on'); });
     }
     var last = cues[cues.length - 1].words.slice(-1)[0][1];
-    var ended = audio.ended || (t > last + 1.2 && (audio.paused || clockMode !== 'audio'));
+    // never cut the voice: the logo waits until it has finished; without
+    // sound, it comes once the subtitles have run their course
+    var playing = !audio.paused && !audio.ended && audio.currentTime > 0;
+    var ended = audio.ended || (!playing && audio.paused && t > last + 1.2);
     if (ended) finish(); else raf = requestAnimationFrame(tick);
   }
 
@@ -116,10 +121,20 @@
     audio.muted = false;
     audio.currentTime = 0;
     var p = audio.play();
-    clockMode = 'audio'; fakeStart = performance.now();
-    raf = requestAnimationFrame(tick); // the subtitles start now, sound or not
-    if (p && p.catch) p.catch(function () { clockMode = 'fake'; });
-    later(function () { if (!finished) finish(); }, 9000); // in case "ended" never comes
+    // phones may take a moment to start the sound: the subtitles wait for
+    // the voice, or start alone if it is blocked or has not come after 2.5 s
+    var started = false;
+    var start = function () {
+      if (started || !speaking) return;
+      started = true;
+      fakeStart = performance.now();
+      raf = requestAnimationFrame(tick);
+    };
+    onPlaying = start;
+    audio.addEventListener('playing', start, { once: true });
+    if (p && p.catch) p.catch(start);
+    later(start, 2500);
+    later(function () { if (!finished) finish(); }, 25000); // last resort, if "ended" never comes
   }
 
   function finish() {
