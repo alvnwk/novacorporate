@@ -1,0 +1,177 @@
+/* ==========================================================================
+   NOVA CORPORATE — the passage to a pole (Ventures page)
+   Click a pole (or "Replay the scene" on a pole's page): the page turns white and its sentence is spoken, with
+   subtitles at the bottom in the same style as the site intro (one line at
+   a time, word by word, in time with the voice). Then the logo appears and
+   the subtitle says "Click the logo". The logo opens the pole's page.
+   Esc or "Close" brings you back.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var pi = document.querySelector('.pi');
+  if (!pi) return;
+
+  var root = document.documentElement;
+  var sub = pi.querySelector('.pi-sub');
+  var logoBtn = pi.querySelector('.pi-logo');
+  var closeBtn = pi.querySelector('.pi-close');
+  var audio = pi.querySelector('audio');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var timers = [], raf = 0;
+  var pole = null, opener = null, cues = [], lines = [];
+  var speaking = false, finished = false, clockMode = 'audio', fakeStart = 0;
+
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function stopAll() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); }
+
+  /* "I look back to the ancients, so I may stand unshaken today."
+     + "0.05-1.55|1.93-3.97"  ->  two lines, each word with the time it is said */
+  function buildCues(phrase, spec) {
+    var spans = spec.split('|').map(function (r) { return r.split('-').map(Number); });
+    var cut = phrase.indexOf(', ');
+    var parts = cut > 0 && spans.length > 1 ? [phrase.slice(0, cut + 1), phrase.slice(cut + 2)] : [phrase];
+    if (parts.length === 1) spans = [[spans[0][0], spans[spans.length - 1][1]]];
+    return parts.map(function (text, i) {
+      var from = spans[i][0], to = spans[i][1];
+      var words = text.split(' ');
+      var total = words.reduce(function (n, w) { return n + w.length + 1; }, 0);
+      var acc = 0;
+      return {
+        from: from,
+        words: words.map(function (w) { var at = from + (to - from) * 0.92 * acc / total; acc += w.length + 1; return [w, at]; })
+      };
+    });
+  }
+
+  function renderCues() {
+    sub.textContent = '';
+    lines = cues.map(function (cue) {
+      var line = document.createElement('span');
+      line.className = 'sub-line';
+      cue.words.forEach(function (w, i) {
+        if (i) line.appendChild(document.createTextNode(' '));
+        var s = document.createElement('span');
+        s.className = 'sub-word';
+        s.textContent = w[0];
+        line.appendChild(s);
+      });
+      sub.appendChild(line);
+      return line;
+    });
+  }
+
+  function clock() {
+    return clockMode === 'audio' ? (audio.currentTime || 0) : (performance.now() - fakeStart) / 1000;
+  }
+
+  function tick() {
+    var t = clock(), ci = -1;
+    cues.forEach(function (c, i) { if (t >= c.from) ci = i; });
+    lines.forEach(function (el, j) { el.classList.toggle('is-on', j === ci); });
+    if (ci >= 0) {
+      var words = lines[ci].querySelectorAll('.sub-word');
+      cues[ci].words.forEach(function (w, j) { if (t >= w[1]) words[j].classList.add('is-on'); });
+    }
+    var ended = clockMode === 'audio' ? audio.ended : t > cues[cues.length - 1].words.slice(-1)[0][1] + 1.2;
+    if (ended) finish(); else raf = requestAnimationFrame(tick);
+  }
+
+  function open(btn) {
+    stopAll();
+    opener = btn;
+    pole = btn.dataset;
+    speaking = false; finished = false;
+    cues = buildCues(pole.phrase, pole.cues);
+    renderCues();
+    logoBtn.innerHTML = (btn.querySelector('.pl-mark, .cp-mark') || (btn.closest('section') || document).querySelector('.cp-mark') || document.querySelector('.pp-mark')).innerHTML;
+    logoBtn.setAttribute('aria-label', pole.go);
+
+    // unlock the audio inside the click itself (Safari), then rewind
+    audio.src = pole.audio;
+    audio.muted = true;
+    var unlock = audio.play();
+    if (unlock && unlock.then) unlock.then(function () { if (!speaking) { audio.pause(); audio.currentTime = 0; } }).catch(function () {});
+
+    pi.className = 'pi';
+    pi.hidden = false;
+    root.classList.add('pi-on');
+    pi.offsetWidth; // start the fade from transparent
+    pi.classList.add('is-white');
+    later(speak, reduce ? 150 : 1200);
+  }
+
+  function speak() {
+    speaking = true;
+    audio.muted = false;
+    audio.currentTime = 0;
+    var p = audio.play();
+    var silent = function () { clockMode = 'fake'; fakeStart = performance.now(); raf = requestAnimationFrame(tick); };
+    if (p && p.then) {
+      p.then(function () { clockMode = 'audio'; raf = requestAnimationFrame(tick); }).catch(silent); // no sound: the subtitles still run
+    } else {
+      clockMode = 'audio'; raf = requestAnimationFrame(tick);
+    }
+    later(function () { if (!finished) finish(); }, 9000); // in case "ended" never comes
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    cancelAnimationFrame(raf);
+    later(function () {
+      lines.forEach(function (el) { el.classList.remove('is-on'); });
+      pi.classList.add('is-logo');
+      later(function () { // same prompt as the intro: "— Click the logo —"
+        var p = document.createElement('span');
+        p.className = 'sub-line sub-prompt';
+        p.textContent = sub.getAttribute('data-hint');
+        sub.appendChild(p);
+        void p.offsetWidth;
+        p.classList.add('is-on');
+        logoBtn.focus({ preventScroll: true });
+      }, reduce ? 100 : 1400);
+    }, reduce ? 100 : 650);
+  }
+
+  function go() {
+    if (!pole) return;
+    stopAll();
+    pi.classList.add('is-go');
+    var href = pole.href;
+    setTimeout(function () { location.href = href; }, reduce ? 0 : 750);
+  }
+
+  function close(now) {
+    stopAll();
+    speaking = false;
+    audio.pause();
+    pi.classList.remove('is-white', 'is-logo', 'is-go');
+    var done = function () {
+      pi.hidden = true;
+      sub.textContent = '';
+      root.classList.remove('pi-on');
+      if (opener && !now) opener.focus({ preventScroll: true });
+    };
+    if (now || reduce) done(); else setTimeout(done, 700);
+  }
+
+  // Ventures page: the three poles; pole pages: "Replay the scene"
+  document.querySelectorAll('.pl-btn, .pp-replay').forEach(function (btn) {
+    btn.addEventListener('click', function () { open(btn); });
+  });
+  logoBtn.addEventListener('click', go);
+  closeBtn.addEventListener('click', function () { close(false); });
+  document.addEventListener('keydown', function (e) {
+    if (pi.hidden) return;
+    if (e.key === 'Escape') close(false);
+    if (e.key === 'Tab') { // keep focus inside the white page
+      var f = [closeBtn].concat(pi.classList.contains('is-logo') ? [logoBtn] : []);
+      var i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  // coming back with the browser's Back button: show the Ventures page again
+  window.addEventListener('pageshow', function (e) { if (e.persisted && !pi.hidden) close(true); });
+})();

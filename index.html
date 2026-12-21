@@ -31,6 +31,7 @@
   <link rel="apple-touch-icon" href="img/nova-logo.png">
   <script src="js/lang.js?v=20261205b"></script>
   <link rel="stylesheet" href="css/nova.css?v=20261205b">
+  <link rel="stylesheet" href="/css/poles.css?v=20261221t">
   <script>
     // The intro plays on the first visit only. A deep link (#approach, ?skip) goes
     // straight to the site; ?intro (the "Replay intro" link) always plays it.
@@ -120,66 +121,16 @@
           <header class="works-head">
             <div>
               <p class="eyebrow rv"><b>02</b>Ventures</p>
-              <h2 class="rv" id="ventures-title">Selected ventures</h2>
+              <h2 class="rv" id="ventures-title">Three poles. One vision.</h2>
             </div>
-            <p class="works-hint eyebrow rv" aria-hidden="true"><span class="hint-fine">Drag</span><span class="hint-touch">Swipe</span> or use ← →</p>
+            <p class="works-hint eyebrow rv">Choose a pole</p>
           </header>
 
-          <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Nova ventures">
-            <div class="car-track" tabindex="0" aria-label="Ventures, use the left and right arrow keys to browse">
-              <a class="slide v-auralys" href="/solipsism/auralys/" role="group" aria-roledescription="slide" aria-label="1 of 5: Auralys" data-goatcounter-click="venture-auralys">
-                <span class="slide-meta l">01 — Solipsism</span>
-                <span class="slide-pill">Auralys <b>Discover</b></span>
-                <span class="slide-meta r">Open beta</span>
-                <span class="slide-shot"><img src="img/ventures/auralys-01.webp" alt="Auralys website" loading="lazy" draggable="false"></span>
-                <span class="slide-name">Auralys</span>
-                <span class="slide-go">THE music social network →</span>
-              </a>
-              <a class="slide v-escld" href="/stoicism/escld/" role="group" aria-roledescription="slide" aria-label="2 of 5: ESCLD" data-goatcounter-click="venture-escld">
-                <span class="slide-meta l">02 — Stoicism</span>
-                <span class="slide-pill">ESCLD <b>Discover</b></span>
-                <span class="slide-meta r accent">Live</span>
-                <span class="slide-shot"><img src="img/ventures/escld-01.webp" alt="ESCLD website" loading="lazy" draggable="false"></span>
-                <span class="slide-name">ESCLD</span>
-                <span class="slide-go accent">European Student Council for Law and Diplomacy →</span>
-              </a>
-              <a class="slide v-tfs" href="/relativism/thefinalshard/" role="group" aria-roledescription="slide" aria-label="3 of 5: The Final Shard" data-goatcounter-click="venture-the-final-shard">
-                <span class="slide-meta l">03 — Relativism</span>
-                <span class="slide-pill">The Final Shard <b>Discover</b></span>
-                <span class="slide-meta r accent">Play now</span>
-                <span class="slide-shot"><img src="img/ventures/tfs-01.webp" alt="The Final Shard, key art" loading="lazy" draggable="false"><video class="slide-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-mp4="video/tfs-preview.mp4" data-frames="video/tfs-preview-frames.jpg"></video></span>
-                <span class="slide-name">The Final Shard</span>
-                <span class="slide-go accent">Two worlds. Eight chapters. One shard. →</span>
-              </a>
-              <a class="slide v-arche v-escld" href="/stoicism/arche/" role="group" aria-roledescription="slide" aria-label="4 of 5: Archè" data-goatcounter-click="venture-arche">
-                <span class="slide-meta l">04 — Stoicism</span>
-                <span class="slide-pill">Archè <b>Discover</b></span>
-                <span class="slide-meta r accent">Live</span>
-                <span class="slide-shot"><img src="img/ventures/arche-01.webp" alt="Archè website" loading="lazy" draggable="false"></span>
-                <span class="slide-name">Archè</span>
-                <span class="slide-go accent">Every country's politics, explained →</span>
-              </a>
-              <a class="slide v-open" href="#contact" role="group" aria-roledescription="slide" aria-label="5 of 5: your venture">
-                <span class="slide-meta l">05 — Open slot</span>
-                <span class="slide-plus" aria-hidden="true">+</span>
-                <span class="slide-name">Yours?</span>
-                <span class="slide-go">Your venture could be next →</span>
-              </a>
-            </div>
-
-            <div class="car-bar">
-              <div class="car-dots" role="group" aria-label="Choose a venture"></div>
-              <p class="car-count" aria-live="polite"><b>01</b> / <span>05</span></p>
-              <div class="car-arrows">
-                <button class="car-btn" type="button" data-prev aria-label="Previous venture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
-                <button class="car-btn" type="button" data-next aria-label="Next venture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-              </div>
-            </div>
-          </div>
-
-          <div class="works-more">
-            <a class="btn" href="ventures.html"><span>All ventures</span><b aria-hidden="true">→</b></a>
-          </div>
+          <ul class="pl" role="list" aria-label="Poles">
+        <li class="rv"><button class="pl-btn" type="button" data-pole="stoicism" data-href="/stoicism/" data-audio="/audio/poles/stoicism.mp3" data-phrase="I look back to the ancients, so I may stand unshaken today." data-cues="0.05-1.55|1.93-3.97" data-go="Open the Stoicism pole" data-goatcounter-click="pole-stoicism"><span class="pl-top"><span>01</span><span>Pole</span></span><span class="pl-mark"><svg viewBox="399 343 282 393" aria-hidden="true"><path d="M399 539.5L595.081 736C628.635 702.614 647.447 683.896 681 650.51L569.561 539.5L681 428.49L595.081 343L399 539.5Z"/></svg></span><span class="pl-name">Stoicism</span><span class="pl-desc">Law, institutions, history and public life: all that has stood the test of time.</span><span class="pl-v"><span>ESCLD</span><span>Archè</span></span></button></li>
+        <li class="rv"><button class="pl-btn" type="button" data-pole="relativism" data-href="/relativism/" data-audio="/audio/poles/relativism.mp3" data-phrase="I look where no one else does, for every world depends on who is watching." data-cues="0.28-2.19|2.69-5.08" data-go="Open the Relativism pole" data-goatcounter-click="pole-relativism"><span class="pl-top"><span>02</span><span>Pole</span></span><span class="pl-mark"><svg viewBox="343 399 393 282" aria-hidden="true"><path d="M539.5 681L736 484.919C702.614 451.365 683.896 432.553 650.51 399L539.5 510.439L428.49 399L343 484.919L539.5 681Z"/></svg></span><span class="pl-name">Relativism</span><span class="pl-desc">Games, stories, art and interactive worlds: all that changes with who is watching.</span><span class="pl-v"><span>The Final Shard</span></span></button></li>
+        <li class="rv"><button class="pl-btn" type="button" data-pole="solipsism" data-href="/solipsism/" data-audio="/audio/poles/solipsism.mp3" data-phrase="I see only my own mind, and from it I build what comes next." data-cues="0.14-1.88|2.52-4.73" data-go="Open the Solipsism pole" data-goatcounter-click="pole-solipsism"><span class="pl-top"><span>03</span><span>Pole</span></span><span class="pl-mark"><svg viewBox="399 343 282 393" aria-hidden="true"><path d="M681 539.5L484.919 736C451.365 702.614 432.553 683.896 399 650.51L510.439 539.5L399 428.49L484.919 343L681 539.5Z"/></svg></span><span class="pl-name">Solipsism</span><span class="pl-desc">Apps, platforms, communities and everyday tools: all that starts from one mind.</span><span class="pl-v"><span>Auralys</span></span></button></li>
+          </ul>
         </section>
       </div>
 
@@ -201,6 +152,13 @@
         <a class="mail rv" href="mailto:contact@novacorporate.eu" data-goatcounter-click="contact-email">contact@novacorporate.eu</a>
       </section>
     </main>
+
+    <div class="pi" hidden role="dialog" aria-modal="true" aria-label="Pole">
+      <button class="pi-close" type="button">Close</button>
+      <button class="pi-logo" type="button"></button>
+      <p class="pi-sub" lang="en" aria-live="polite" data-hint="Click the logo"></p>
+      <audio preload="none"></audio>
+    </div>
 
     <footer class="ft">
       <div class="ft-top">
@@ -238,6 +196,7 @@
   </div>
 
   <script src="js/site.js?v=20261205b"></script>
+  <script src="/js/poles.js?v=20261221t"></script>
   <script src="js/eye.js"></script>
   <script src="js/stats.js?v=20261205b" defer></script>
 </body>

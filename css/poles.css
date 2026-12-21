@@ -1,0 +1,216 @@
+/* ==========================================================================
+   NOVA CORPORATE — poles
+   1. Ventures page: the three poles to choose from (black, like the site).
+   2. The passage: everything turns white, a sentence is spoken, the logo
+      appears, "Click the logo".
+   3. Pole pages: same universe, but white over black.
+   ========================================================================== */
+
+/* ------------------------------------------------ 1. choosing a pole */
+.pl {
+  list-style: none;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+  padding: 0 var(--pad) clamp(70px, 12vh, 140px);
+}
+.pl-btn {
+  -webkit-appearance: none; appearance: none; font: inherit; text-align: left;
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; gap: 12px;
+  width: 100%; height: 100%; min-height: clamp(380px, 58vh, 600px);
+  padding: clamp(22px, 2.2vw, 34px);
+  background: var(--card); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 26px;
+  cursor: pointer;
+  transition: color 0.7s var(--ease), border-color 0.7s var(--ease);
+}
+.pl-btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: #ffffff;
+  transform: translateY(101%);
+  transition: transform 0.8s var(--ease);
+}
+.pl-btn:hover, .pl-btn:focus-visible { color: #0e0e0e; border-color: #ffffff; }
+.pl-btn:hover::before, .pl-btn:focus-visible::before { transform: none; }
+.pl-btn:focus-visible { outline-offset: 6px; }
+
+.pl-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--mute); transition: color 0.7s var(--ease); }
+.pl-btn:hover .pl-top, .pl-btn:focus-visible .pl-top { color: #7d7c78; }
+.pl-mark { flex: 1; display: grid; place-items: center; min-height: 160px; }
+.pl-mark svg { width: clamp(76px, 7.6vw, 124px); height: clamp(76px, 7.6vw, 124px); fill: currentColor; transition: transform 0.9s var(--ease); }
+.pl-btn[data-pole="stoicism"]:hover .pl-mark svg { transform: translateX(-12px); }
+.pl-btn[data-pole="solipsism"]:hover .pl-mark svg { transform: translateX(12px); }
+.pl-btn[data-pole="relativism"]:hover .pl-mark svg { transform: translateY(12px); }
+.pl-name { font-size: clamp(32px, 3.3vw, 54px); font-weight: 700; line-height: 0.95; letter-spacing: -0.045em; }
+.pl-desc { color: var(--soft); font-size: 15px; max-width: 30ch; min-height: 6em; transition: color 0.7s var(--ease); }
+.pl-btn:hover .pl-desc, .pl-btn:focus-visible .pl-desc { color: #4a4a47; }
+.pl-v { margin-top: 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
+.pl-v span + span::before { content: "·"; margin: 0 10px; color: var(--mute); }
+
+.pl-open { padding: 0 var(--pad) clamp(40px, 8vh, 90px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.pl-open p { color: var(--soft); max-width: 46ch; }
+
+@media (max-width: 900px) {
+  .pl { grid-template-columns: 1fr; }
+  .pl-btn { min-height: 320px; }
+  .pl-mark { min-height: 120px; }
+}
+
+/* ------------------------------------------------------- 2. passage */
+.pi {
+  position: fixed; inset: 0; z-index: 60;
+  background: #ffffff; color: #0e0e0e;
+  opacity: 0;
+  transition: opacity 1s var(--ease);
+  -webkit-user-select: none; user-select: none;
+}
+.pi[hidden] { display: none; }
+.pi.is-white { opacity: 1; }
+.pi-on, .pi-on body { overflow: hidden; }
+
+.pi-logo {
+  -webkit-appearance: none; appearance: none; background: none; border: 0; color: inherit;
+  position: absolute; left: 50%; top: 50%;
+  padding: 48px;
+  transform: translate(-50%, -50%) scale(0.82);
+  opacity: 0; filter: blur(12px);
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 1.4s var(--ease) 0.3s, filter 1.4s var(--ease) 0.3s, transform 1.4s var(--ease) 0.3s;
+}
+.pi-logo svg { display: block; width: clamp(110px, 12vw, 190px); height: clamp(110px, 12vw, 190px); fill: #0e0e0e; transition: transform 0.7s var(--ease); }
+.pi-logo:hover svg, .pi-logo:focus-visible svg { transform: scale(1.07); }
+.pi-logo:focus-visible { outline: 1px solid #0e0e0e; outline-offset: -8px; border-radius: 50%; }
+.pi.is-logo .pi-logo { opacity: 1; filter: none; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
+.pi.is-go .pi-logo { opacity: 0; transform: translate(-50%, -50%) scale(1.3); transition-delay: 0s; transition-duration: 0.8s; }
+.pi.is-go .pi-close { opacity: 0 !important; transition-delay: 0s; }
+
+/* subtitles: same place, size and word-by-word reveal as the site intro,
+   in black on white (lines and words use .sub-line / .sub-word from nova.css) */
+.pi-sub {
+  position: absolute;
+  left: 50%; bottom: max(5vh, 30px);
+  transform: translateX(-50%);
+  width: min(92vw, 640px); height: 1.5em;
+  text-align: center;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
+  color: #0e0e0e;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.pi.is-go .pi-sub { opacity: 0; }
+@media (max-width: 760px) { .pi-sub { font-size: 13px; } }
+
+
+.pi-close {
+  -webkit-appearance: none; appearance: none; background: none; border: 0; font: inherit;
+  position: absolute; top: 26px; right: var(--pad);
+  padding: 8px 0;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #7d7c78;
+  cursor: pointer;
+  opacity: 0; transition: opacity 0.8s ease 0.8s, color 0.3s;
+}
+.pi.is-white .pi-close { opacity: 1; }
+.pi-close:hover { color: #0e0e0e; }
+
+/* ---------------------------------------------------- 3. pole pages */
+html.is-pole { background: #ffffff; color-scheme: light; }
+.page-pole {
+  --bg: #ffffff;
+  --fg: #0e0e0e;
+  --white: #0e0e0e;
+  --soft: #4a4a47;
+  --mute: #8a8984;
+  --dim: #d8d7d2;
+  --card: #f4f3ef;
+  --line: rgba(14, 14, 14, 0.12);
+  background: #ffffff; color: #0e0e0e;
+}
+.page-pole ::selection { background: #0e0e0e; color: #ffffff; }
+
+/* logo on the left, the name beside it, the description below, then the ventures */
+.pp { padding: 0 var(--pad); }
+.pp-head { padding: clamp(130px, 22vh, 220px) 0 clamp(50px, 9vh, 100px); }
+.pp-title { display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); }
+.pp-mark { flex: none; }
+.pp-mark svg { display: block; width: clamp(64px, 8vw, 132px); height: clamp(64px, 8vw, 132px); fill: #0e0e0e; }
+.pp-name { font-size: clamp(56px, 10vw, 168px); font-weight: 700; line-height: 0.86; letter-spacing: -0.06em; }
+.pp-lead { margin-top: clamp(26px, 4.5vh, 48px); max-width: 52ch; color: var(--soft); font-size: clamp(16px, 1.35vw, 21px); line-height: 1.45; }
+
+.pp-projects { padding-bottom: clamp(70px, 12vh, 140px); }
+.pp-projects > .eyebrow { margin-bottom: clamp(22px, 4vh, 40px); }
+.pp-cards { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 28px); }
+.pp-card {
+  display: flex; flex-direction: column; height: 100%;
+  border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+  background: #ffffff;
+  transition: border-color 0.5s var(--ease), box-shadow 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.pp-card:hover, .pp-card:focus-visible { border-color: #0e0e0e; box-shadow: 0 30px 60px -38px rgba(14, 14, 14, 0.45); transform: translateY(-3px); }
+.pp-card-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--card); }
+.pp-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.pp-card:hover .pp-card-img img { transform: scale(1.04); }
+.pp-card-body { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 2.2vw, 32px); flex: 1; }
+.pp-card-meta { font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--mute); }
+.pp-card-meta b { font-weight: 500; color: #0e0e0e; margin-right: 10px; }
+.pp-card-name { font-size: clamp(30px, 3vw, 48px); font-weight: 700; line-height: 1; letter-spacing: -0.045em; }
+.pp-card-desc { color: var(--soft); font-size: 15px; max-width: 48ch; }
+.pp-card-go { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 500; }
+.pp-card-go b { font-weight: 400; display: inline-block; transition: transform 0.45s var(--ease); }
+.pp-card:hover .pp-card-go b { transform: translateX(5px); }
+
+.pp-foot {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px 28px;
+  padding: 24px 0 clamp(26px, 5vh, 44px);
+  border-top: 1px solid var(--line);
+}
+.pp-foot .eyebrow { margin-right: 4px; }
+.pp-foot a { display: inline-flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #0e0e0e; transition: opacity 0.3s; }
+.pp-foot a:hover { opacity: 0.5; }
+.pp-foot a svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* the page arrives as the passage ends */
+.pp-in { animation: pp-in 1.4s var(--ease) both; }
+.pp-in.d1 { animation-delay: 0.35s; } .pp-in.d2 { animation-delay: 0.6s; } .pp-in.d3 { animation-delay: 0.95s; }
+@keyframes pp-in { from { opacity: 0; transform: translateY(18px); filter: blur(8px); } }
+
+@media (max-width: 760px) {
+  .pp-cards { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pi, .pi *, .pl-btn, .pl-btn *, .pl-btn::before { transition-duration: 0.01s !important; transition-delay: 0s !important; animation: none !important; }
+  .pi .sub-word, .pi-logo { filter: none !important; }
+  .pp-in { animation: none; }
+}
+
+/* the header pills stay black on the white pages */
+.page-pole .hd-brand, .page-pole .hd-nav,
+.page-pole .hd.is-scrolled .hd-brand, .page-pole .hd.is-scrolled .hd-nav { background: rgba(14, 14, 14, 0.94); border-color: rgba(14, 14, 14, 0.94); }
+
+/* the cursor turns black on white: pole pages and the white passage */
+.page-pole .cursor, .pi-on .cursor { mix-blend-mode: normal; }
+.page-pole .cursor-dot, .pi-on .cursor-dot { background: #0e0e0e; }
+.page-pole .cursor-ring, .pi-on .cursor-ring { border-color: #0e0e0e; }
+
+/* "Replay the scene", bottom right, level with the other poles */
+.pp-replay {
+  -webkit-appearance: none; appearance: none; background: none; border: 0; font: inherit;
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #0e0e0e;
+  cursor: pointer; transition: opacity 0.3s;
+}
+.pp-replay:hover { opacity: 0.5; }
+.pp-replay span { font-size: 14px; letter-spacing: 0; display: inline-block; transition: transform 0.6s var(--ease); }
+.pp-replay:hover span { transform: rotate(-180deg); }
+@media (max-width: 640px) { .pp-replay { margin-left: 0; } }
+
+/* home page: the three squares sit on the light band, so they stay black */
+.ventures .pl { padding-bottom: 0; }
+.panel--light .pl-btn { background: #0e0e0e; color: #f1f0ec; border-color: #0e0e0e; }
+.panel--light .pl-top { color: #7d7c78; }
+.panel--light .pl-desc { color: #b4b3ae; }
+.panel--light .pl-v span + span::before { color: #7d7c78; }
+.panel--light .pl-btn:hover, .panel--light .pl-btn:focus-visible { color: #0e0e0e; border-color: #0e0e0e; }
+.panel--light .pl-btn:hover .pl-desc, .panel--light .pl-btn:focus-visible .pl-desc { color: #4a4a47; }

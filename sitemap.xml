@@ -101,4 +101,40 @@
     <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://novacorporate.eu/stoicism/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/stoicism/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/stoicism/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/stoicism/"/>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/fr/stoicism/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/stoicism/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/stoicism/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/stoicism/"/>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/relativism/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/relativism/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/relativism/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/relativism/"/>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/fr/relativism/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/relativism/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/relativism/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/relativism/"/>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/solipsism/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/solipsism/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/solipsism/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/solipsism/"/>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/fr/solipsism/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/solipsism/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/solipsism/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/solipsism/"/>
+  </url>
 </urlset>
