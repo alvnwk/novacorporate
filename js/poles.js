@@ -22,6 +22,10 @@
   var pole = null, opener = null, cues = [], lines = [];
   var speaking = false, finished = false, clockMode = 'audio', fakeStart = 0;
 
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var themeWas = themeMeta && themeMeta.getAttribute('content');
+  function setTheme(c) { if (themeMeta) themeMeta.setAttribute('content', c || themeWas); }
+
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function stopAll() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); }
 
@@ -61,8 +65,12 @@
     });
   }
 
+  // follow the voice while it really plays; if the phone holds it back
+  // (still loading, blocked, silent), the subtitles run on their own time
   function clock() {
-    return clockMode === 'audio' ? (audio.currentTime || 0) : (performance.now() - fakeStart) / 1000;
+    var own = (performance.now() - fakeStart) / 1000;
+    if (clockMode === 'audio' && !audio.paused && audio.currentTime > 0) return audio.currentTime;
+    return clockMode === 'audio' && audio.currentTime > 0 ? audio.currentTime : own;
   }
 
   function tick() {
@@ -73,7 +81,8 @@
       var words = lines[ci].querySelectorAll('.sub-word');
       cues[ci].words.forEach(function (w, j) { if (t >= w[1]) words[j].classList.add('is-on'); });
     }
-    var ended = clockMode === 'audio' ? audio.ended : t > cues[cues.length - 1].words.slice(-1)[0][1] + 1.2;
+    var last = cues[cues.length - 1].words.slice(-1)[0][1];
+    var ended = audio.ended || (t > last + 1.2 && (audio.paused || clockMode !== 'audio'));
     if (ended) finish(); else raf = requestAnimationFrame(tick);
   }
 
@@ -93,6 +102,7 @@
     var unlock = audio.play();
     if (unlock && unlock.then) unlock.then(function () { if (!speaking) { audio.pause(); audio.currentTime = 0; } }).catch(function () {});
 
+    setTheme('#ffffff');
     pi.className = 'pi';
     pi.hidden = false;
     root.classList.add('pi-on');
@@ -106,12 +116,9 @@
     audio.muted = false;
     audio.currentTime = 0;
     var p = audio.play();
-    var silent = function () { clockMode = 'fake'; fakeStart = performance.now(); raf = requestAnimationFrame(tick); };
-    if (p && p.then) {
-      p.then(function () { clockMode = 'audio'; raf = requestAnimationFrame(tick); }).catch(silent); // no sound: the subtitles still run
-    } else {
-      clockMode = 'audio'; raf = requestAnimationFrame(tick);
-    }
+    clockMode = 'audio'; fakeStart = performance.now();
+    raf = requestAnimationFrame(tick); // the subtitles start now, sound or not
+    if (p && p.catch) p.catch(function () { clockMode = 'fake'; });
     later(function () { if (!finished) finish(); }, 9000); // in case "ended" never comes
   }
 
@@ -151,6 +158,7 @@
       pi.hidden = true;
       sub.textContent = '';
       root.classList.remove('pi-on');
+      setTheme(null);
       if (opener && !now) opener.focus({ preventScroll: true });
     };
     if (now || reduce) done(); else setTimeout(done, 700);

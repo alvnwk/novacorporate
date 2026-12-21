@@ -67,6 +67,9 @@
 .pi[hidden] { display: none; }
 .pi.is-white { opacity: 1; }
 .pi-on, .pi-on body { overflow: hidden; }
+html.pi-on { background: #ffffff; }
+/* phones: the scene fills the visible screen, clear of Safari's bars */
+@supports (height: 100dvh) { .pi { inset: auto; left: 0; right: 0; top: 0; height: 100dvh; } }
 
 .pi-logo {
   -webkit-appearance: none; appearance: none; background: none; border: 0; color: inherit;
@@ -89,7 +92,7 @@
    in black on white (lines and words use .sub-line / .sub-word from nova.css) */
 .pi-sub {
   position: absolute;
-  left: 50%; bottom: max(5vh, 30px);
+  left: 50%; bottom: calc(max(5vh, 30px) + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   width: min(92vw, 640px); height: 1.5em;
   text-align: center;
@@ -99,7 +102,14 @@
   transition: opacity 0.4s ease;
 }
 .pi.is-go .pi-sub { opacity: 0; }
-@media (max-width: 760px) { .pi-sub { font-size: 13px; } }
+@media (max-width: 760px) {
+  /* on a phone the bottom of the screen sits under the browser's bar:
+     the subtitles sit a little higher, well clear of it */
+  .pi-sub { font-size: 15px; bottom: auto; top: 76%; height: auto; min-height: 3em; }
+  .pi-sub .sub-line { top: 0; bottom: auto; }
+  .pi-close { top: calc(18px + env(safe-area-inset-top, 0px)); }
+  .pi-logo svg { width: 120px; height: 120px; }
+}
 
 
 .pi-close {
@@ -147,7 +157,7 @@ html.is-pole { background: #ffffff; color-scheme: light; }
   transition: border-color 0.5s var(--ease), box-shadow 0.6s var(--ease), transform 0.6s var(--ease);
 }
 .pp-card:hover, .pp-card:focus-visible { border-color: #0e0e0e; box-shadow: 0 30px 60px -38px rgba(14, 14, 14, 0.45); transform: translateY(-3px); }
-.pp-card-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--card); }
+.pp-card-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--card); }
 .pp-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .pp-card:hover .pp-card-img img { transform: scale(1.04); }
 .pp-card-body { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 2.2vw, 32px); flex: 1; }
