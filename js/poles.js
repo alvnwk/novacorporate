@@ -1,8 +1,10 @@
 /* ==========================================================================
    NOVA CORPORATE — the passage to a pole (Ventures page)
-   Click a pole (or "Replay the scene" on a pole's page): the page turns white and its sentence is spoken, with
-   subtitles at the bottom in the same style as the site intro (one line at
-   a time, word by word, in time with the voice). Then the logo appears and
+   Click a pole (or "Replay the scene" on a pole's page): you come out of the
+   pupil of the intro's eye, white this time (pole-eye.js), and the pole's
+   sentence is spoken, with subtitles at the bottom in the same style as the
+   site intro (one line at a time, word by word, in time with the voice).
+   Then the pole's logo appears in the pupil, as if the eye reflected it, and
    the subtitle says "Click the logo". The logo opens the pole's page.
    Esc or "Close" brings you back.
    ========================================================================== */
@@ -17,6 +19,22 @@
   var closeBtn = pi.querySelector('.pi-close');
   var audio = pi.querySelector('audio');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // the eye: a canvas behind the subtitles; the logo button sits on its pupil
+  var eye = null, cv = null, markSvg = null;
+  if (window.NovaPoleEye) {
+    cv = document.createElement('canvas');
+    cv.className = 'pi-eye';
+    cv.setAttribute('aria-hidden', 'true');
+    pi.insertBefore(cv, pi.firstChild);
+    eye = window.NovaPoleEye(cv);
+    if (eye) pi.classList.add('has-eye'); else cv.remove();
+  }
+  function placeLogo() {
+    var p = eye.pupil(), d = Math.max(64, Math.round(p.r * 2.1 / 8) * 8);
+    logoBtn.style.left = Math.round(p.x) + 'px'; logoBtn.style.top = Math.round(p.y) + 'px';
+    logoBtn.style.width = d + 'px'; logoBtn.style.height = d + 'px';
+  }
 
   var timers = [], raf = 0;
   var pole = null, opener = null, cues = [], lines = [];
@@ -98,7 +116,9 @@
     speaking = false; finished = false;
     cues = buildCues(pole.phrase, pole.cues);
     renderCues();
-    logoBtn.innerHTML = (btn.querySelector('.pl-mark, .cp-mark') || (btn.closest('section') || document).querySelector('.cp-mark') || document.querySelector('.pp-mark')).innerHTML;
+    var mark = btn.querySelector('.pl-mark, .cp-mark') || (btn.closest('section') || document).querySelector('.cp-mark') || document.querySelector('.pp-mark');
+    markSvg = mark && mark.querySelector('svg');
+    logoBtn.innerHTML = eye ? '' : mark.innerHTML;
     logoBtn.setAttribute('aria-label', pole.go);
 
     // unlock the audio inside the click itself (Safari), then rewind
@@ -108,12 +128,13 @@
     if (unlock && unlock.then) unlock.then(function () { if (!speaking) { audio.pause(); audio.currentTime = 0; } }).catch(function () {});
 
     setTheme('#ffffff');
-    pi.className = 'pi';
+    pi.className = eye ? 'pi has-eye' : 'pi';
     pi.hidden = false;
     root.classList.add('pi-on');
+    if (eye) eye.start(placeLogo); // from inside the pupil, out to the whole eye
     pi.offsetWidth; // start the fade from transparent
     pi.classList.add('is-white');
-    later(speak, reduce ? 150 : 1200);
+    later(speak, reduce ? 150 : eye ? 2300 : 1200);
   }
 
   function speak() {
@@ -143,6 +164,7 @@
     cancelAnimationFrame(raf);
     later(function () {
       lines.forEach(function (el) { el.classList.remove('is-on'); });
+      if (eye) eye.logo(markSvg, pole.pole); // the logo, reflected in the pupil
       pi.classList.add('is-logo');
       later(function () { // same prompt as the intro: "— Click the logo —"
         var p = document.createElement('span');
@@ -159,9 +181,10 @@
   function go() {
     if (!pole) return;
     stopAll();
+    if (eye) eye.dive(); // back into the pupil, towards the pole
     pi.classList.add('is-go');
     var href = pole.href;
-    setTimeout(function () { location.href = href; }, reduce ? 0 : 750);
+    setTimeout(function () { location.href = href; }, reduce ? 0 : eye ? 1050 : 750);
   }
 
   function close(now) {
@@ -171,6 +194,7 @@
     pi.classList.remove('is-white', 'is-logo', 'is-go');
     var done = function () {
       pi.hidden = true;
+      if (eye) eye.stop();
       sub.textContent = '';
       root.classList.remove('pi-on');
       setTheme(null);
@@ -184,6 +208,10 @@
     btn.addEventListener('click', function () { open(btn); });
   });
   logoBtn.addEventListener('click', go);
+  if (eye) {
+    ['pointerenter', 'focus'].forEach(function (t) { logoBtn.addEventListener(t, function () { if (pi.classList.contains('is-logo')) eye.hover(true); }); });
+    ['pointerleave', 'blur'].forEach(function (t) { logoBtn.addEventListener(t, function () { eye.hover(false); }); });
+  }
   closeBtn.addEventListener('click', function () { close(false); });
   document.addEventListener('keydown', function (e) {
     if (pi.hidden) return;
