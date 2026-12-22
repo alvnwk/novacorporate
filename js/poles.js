@@ -68,11 +68,35 @@
     });
   }
 
-  // follow the voice while it really plays; if the phone holds it back
-  // (still loading, blocked, silent), the subtitles run on their own time
+  // The subtitles never depend on the state of the sound: they run on a
+  // clock started with the voice, and only catch up with the voice when it
+  // is ahead. They never go backwards, never freeze, and always run to the
+  // end (iPhones may report the sound as paused, ended or stuck at 0 s).
+  var lastT = 0, audioT = 0, audioMovedAt = 0;
   function clock() {
-    if (audio.currentTime > 0) return audio.currentTime; // the voice leads as soon as it is heard
-    return (performance.now() - fakeStart) / 1000;
+    var now = performance.now(), a = audio.currentTime || 0;
+    if (a !== audioT) { audioT = a; audioMovedAt = now; }
+    lastT = Math.max(lastT, (now - fakeStart) / 1000, a < 30 ? a : 0);
+    return lastT;
+  }
+  function voiceMoving() { return !audio.paused && !audio.ended && performance.now() - audioMovedAt < 700; }
+
+  // ?debug: a line at the top tells what the sound is doing (for phones)
+  var dbg = null;
+  if (/[?&]debug\b/.test(location.search)) {
+    dbg = document.createElement('pre');
+    dbg.style.cssText = 'position:absolute;left:8px;right:8px;top:8px;z-index:9;margin:0;font:11px/1.4 monospace;color:#c00;white-space:pre-wrap;pointer-events:none';
+    pi.appendChild(dbg);
+    ['play', 'playing', 'pause', 'waiting', 'stalled', 'ended', 'error', 'loadedmetadata', 'canplay'].forEach(function (ev) {
+      audio.addEventListener(ev, function () { dbgEvents.push(ev + '@' + (audio.currentTime || 0).toFixed(2)); });
+    });
+  }
+  var dbgEvents = [];
+  function debugLine(t) {
+    if (!dbg) return;
+    dbg.textContent = 't=' + t.toFixed(2) + ' cur=' + (audio.currentTime || 0).toFixed(2) + ' dur=' + (audio.duration || 0).toFixed(2) +
+      ' paused=' + audio.paused + ' ended=' + audio.ended + ' muted=' + audio.muted + ' ready=' + audio.readyState +
+      (audio.error ? ' err=' + audio.error.code : '') + '\n' + dbgEvents.slice(-12).join(' ');
   }
 
   function tick() {
@@ -84,10 +108,10 @@
       cues[ci].words.forEach(function (w, j) { if (t >= w[1]) words[j].classList.add('is-on'); });
     }
     var last = cues[cues.length - 1].words.slice(-1)[0][1];
-    // never cut the voice: the logo waits until it has finished; without
-    // sound, it comes once the subtitles have run their course
-    var playing = !audio.paused && !audio.ended && audio.currentTime > 0;
-    var ended = audio.ended || (!playing && audio.paused && t > last + 1.2);
+    debugLine(t);
+    // the logo comes once the subtitles have run their course, and never
+    // cuts the voice while it is still really playing
+    var ended = t > last + 1.2 && !voiceMoving();
     if (ended) finish(); else raf = requestAnimationFrame(tick);
   }
 
@@ -127,7 +151,8 @@
     var start = function () {
       if (started || !speaking) return;
       started = true;
-      fakeStart = performance.now();
+      fakeStart = performance.now() - Math.min(audio.currentTime || 0, 1) * 1000;
+      lastT = 0; audioT = audio.currentTime || 0; audioMovedAt = performance.now();
       raf = requestAnimationFrame(tick);
     };
     onPlaying = start;
