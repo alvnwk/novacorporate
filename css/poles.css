@@ -240,3 +240,10 @@ html.is-pole { background: #ffffff; color-scheme: light; }
 .pi.has-eye .pi-sub, .pi.has-eye .pi-close { text-shadow: 0 0 6px #fff, 0 0 12px #fff, 0 0 18px #fff; }
 /* a sentence too long for a phone breaks into two even lines */
 .pi-sub .sub-line { text-wrap: balance; }
+/* Safari (iPhone): text animated with a blur filter over a canvas redrawn
+   every frame can vanish once its transition ends. In the eye's scene the
+   subtitles sit on their own layer, above the canvas, and appear without blur. */
+.pi.has-eye .pi-eye { z-index: 0; }
+.pi.has-eye .pi-sub { z-index: 3; transform: translate3d(-50%, 0, 0); will-change: transform; }
+.pi.has-eye .pi-close, .pi.has-eye .pi-logo { z-index: 4; }
+.pi.has-eye .sub-word { filter: none !important; transition: opacity 0.35s ease, transform 0.35s ease; }
