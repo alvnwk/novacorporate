@@ -224,26 +224,3 @@ html.is-pole { background: #ffffff; color-scheme: light; }
 .panel--light .pl-v span + span::before { color: #7d7c78; }
 .panel--light .pl-btn:hover, .panel--light .pl-btn:focus-visible { color: #0e0e0e; border-color: #0e0e0e; }
 .panel--light .pl-btn:hover .pl-desc, .panel--light .pl-btn:focus-visible .pl-desc { color: #4a4a47; }
-
-/* ------------------------------------------- 4. the white eye (pole-eye.js)
-   you come out of the pupil: the scene starts as dark as the site */
-.pi.has-eye { background: #0e0e0e; transition: opacity 0.5s ease; }
-.pi.has-eye.is-go { background: #ffffff; }
-.pi-eye { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity 0.35s ease; }
-.pi.is-go .pi-eye { opacity: 0; transition-delay: 0.7s; }
-/* the logo is drawn in the pupil: the button is only its clickable disc */
-.pi.has-eye .pi-logo,
-.pi.has-eye.is-logo .pi-logo,
-.pi.has-eye.is-go .pi-logo { padding: 0; border-radius: 50%; opacity: 1; filter: none; transform: translate(-50%, -50%); transition: none; }
-.pi.has-eye .pi-logo:focus-visible { outline: 1px solid #f1f0ec; outline-offset: 4px; }
-/* the subtitles keep a white halo, whatever passes behind them */
-.pi.has-eye .pi-sub, .pi.has-eye .pi-close { text-shadow: 0 0 6px #fff, 0 0 12px #fff, 0 0 18px #fff; }
-/* a sentence too long for a phone breaks into two even lines */
-.pi-sub .sub-line { text-wrap: balance; }
-/* Safari (iPhone): text animated with a blur filter over a canvas redrawn
-   every frame can vanish once its transition ends. In the eye's scene the
-   subtitles sit on their own layer, above the canvas, and appear without blur. */
-.pi.has-eye .pi-eye { z-index: 0; }
-.pi.has-eye .pi-sub { z-index: 3; transform: translate3d(-50%, 0, 0); will-change: transform; }
-.pi.has-eye .pi-close, .pi.has-eye .pi-logo { z-index: 4; }
-.pi.has-eye .sub-word { filter: none !important; transition: opacity 0.35s ease, transform 0.35s ease; }
