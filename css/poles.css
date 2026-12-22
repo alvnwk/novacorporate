@@ -236,3 +236,7 @@ html.is-pole { background: #ffffff; color-scheme: light; }
 .pi.has-eye.is-logo .pi-logo,
 .pi.has-eye.is-go .pi-logo { padding: 0; border-radius: 50%; opacity: 1; filter: none; transform: translate(-50%, -50%); transition: none; }
 .pi.has-eye .pi-logo:focus-visible { outline: 1px solid #f1f0ec; outline-offset: 4px; }
+/* the subtitles keep a white halo, whatever passes behind them */
+.pi.has-eye .pi-sub, .pi.has-eye .pi-close { text-shadow: 0 0 6px #fff, 0 0 12px #fff, 0 0 18px #fff; }
+/* a sentence too long for a phone breaks into two even lines */
+.pi-sub .sub-line { text-wrap: balance; }

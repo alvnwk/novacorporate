@@ -51,6 +51,7 @@
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ------------------------------------------------------------ canvas */
+    var bottomLimit = null;
     var drawMs = 0, frames = 0, coarse = 0;
     var W = 0, H = 0, dpr, cw, ch, cwPx, chPx, cols, rows, E, CX, CY;
     var atlas = document.createElement('canvas');
@@ -82,7 +83,15 @@
       cw = cwPx / dpr; ch = chPx / dpr;
       cols = Math.ceil(cv.width / cwPx); rows = Math.ceil(cv.height / chPx);
       E = H > W ? Math.min(W * 0.62, H * 0.42) : Math.min(W * 0.36, H * 0.62);
-      CX = W / 2; CY = H * (H > W ? 0.44 : 0.46);
+      CX = W / 2; CY = H * (H > W ? 0.42 : 0.46);
+      // the skin around the eye must end above the subtitles (phones: Safari's
+      // bars leave little height): the eye moves up and shrinks if needed
+      var floor = bottomLimit ? bottomLimit() : 0;
+      if (floor > 0) {
+        var room = floor - 14;
+        if (CY + 0.92 * E > room) { CY = Math.max(H * 0.34, room - 0.92 * E); }
+        if (CY + 0.92 * E > room) E = Math.max(60, (room - CY) / 0.92);
+      }
       for (var r = rowBase.length; r < rows; r++) {
         rowBase[r] = Math.floor(hash(r, 11) * SN);
         rowSpeed[r] = 0.7 + hash(r, 29) * 2.2;
@@ -159,8 +168,8 @@
 
       if (y - yU > 0.012) {
         var hx = x - (ICX - 0.118 - 0.02 * GX), hy = y - (ICY - 0.125 - 0.012 * GY);
-        var e = Math.pow(Math.abs(hx) / 0.064, 4) + Math.pow(Math.abs(hy) / 0.05, 4);
-        if (e < 1) { L = 1; zone = Z_SPEC; }
+        // the corneal light: a small round glint (the intro's is larger)
+        if (Math.hypot(hx / 0.03, hy / 0.026) < 1) { L = 1; zone = Z_SPEC; }
         var h2 = Math.hypot(x - (ICX + 0.13 + 0.015 * GX), y - (ICY + 0.12));
         if (h2 < 0.024) { L = 0.94; zone = Z_SPEC; }
       }
@@ -382,8 +391,8 @@
     }
 
     return {
-      start: function (cb) {
-        onFrame = cb || null;
+      start: function (cb, limit) {
+        onFrame = cb || null; bottomLimit = limit || null;
         mask = null; word = null; logoOn = false; logoMix = 0; hovering = false; glow = 0;
         gx = gy = tx = ty = 0; pupil = reduce ? 0.34 : 0.96; blinkT = -1;
         startT = performance.now(); last = 0;

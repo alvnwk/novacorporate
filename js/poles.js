@@ -30,6 +30,11 @@
     eye = window.NovaPoleEye(cv);
     if (eye) pi.classList.add('has-eye'); else cv.remove();
   }
+  // top of the subtitle area, in CSS px: the eye stays above it
+  function subTop() {
+    var r = sub.getBoundingClientRect(), pr = pi.getBoundingClientRect();
+    return r.height ? r.top - pr.top : 0;
+  }
   function placeLogo() {
     var p = eye.pupil(), d = Math.max(64, Math.round(p.r * 2.1 / 8) * 8);
     logoBtn.style.left = Math.round(p.x) + 'px'; logoBtn.style.top = Math.round(p.y) + 'px';
@@ -131,7 +136,7 @@
     pi.className = eye ? 'pi has-eye' : 'pi';
     pi.hidden = false;
     root.classList.add('pi-on');
-    if (eye) eye.start(placeLogo); // from inside the pupil, out to the whole eye
+    if (eye) eye.start(placeLogo, subTop); // from inside the pupil, out to the whole eye
     pi.offsetWidth; // start the fade from transparent
     pi.classList.add('is-white');
     later(speak, reduce ? 150 : eye ? 2300 : 1200);
