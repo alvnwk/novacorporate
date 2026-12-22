@@ -93,10 +93,18 @@
 
   // follow the voice while it really plays; if the phone holds it back
   // (still loading, blocked, silent), the subtitles run on their own time
+  // The voice leads while it really advances. If it stalls (still loading,
+  // or an iPhone busy drawing the eye), the subtitles go on with the clock
+  // instead of freezing on the first words; the clock never goes backwards.
+  var lastT = 0, audioT = 0, audioMovedAt = 0;
   function clock() {
-    if (audio.currentTime > 0) return audio.currentTime; // the voice leads as soon as it is heard
-    return (performance.now() - fakeStart) / 1000;
+    var now = performance.now(), a = audio.currentTime || 0;
+    if (a !== audioT) { audioT = a; audioMovedAt = now; }
+    var wall = (now - fakeStart) / 1000 - 0.3;
+    lastT = Math.max(lastT, a, wall);
+    return lastT;
   }
+  function voiceMoving() { return !audio.paused && !audio.ended && performance.now() - audioMovedAt < 700; }
 
   function tick() {
     var t = clock(), ci = -1;
@@ -109,8 +117,7 @@
     var last = cues[cues.length - 1].words.slice(-1)[0][1];
     // never cut the voice: the logo waits until it has finished; without
     // sound, it comes once the subtitles have run their course
-    var playing = !audio.paused && !audio.ended && audio.currentTime > 0;
-    var ended = audio.ended || (!playing && audio.paused && t > last + 1.2);
+    var ended = audio.ended || (!voiceMoving() && t > last + 1.2);
     if (ended) finish(); else raf = requestAnimationFrame(tick);
   }
 
@@ -153,7 +160,8 @@
     var start = function () {
       if (started || !speaking) return;
       started = true;
-      fakeStart = performance.now();
+      fakeStart = performance.now() - (audio.currentTime || 0) * 1000;
+      lastT = 0; audioT = audio.currentTime || 0; audioMovedAt = performance.now();
       raf = requestAnimationFrame(tick);
     };
     onPlaying = start;
