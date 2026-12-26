@@ -67,7 +67,6 @@
   const signed = (e) => (e.type === 'in' ? 1 : -1) * (Number(e.amount) || 0);
   const monthKey = (s) => String(s || '').slice(0, 7);
   const catsFor = (kind, field, defaults) => uniq([...(defaults || []), ...rows(kind).map((r) => r[field])]);
-  const money0 = (n) => (Number(n) % 1 ? fmtMoney(n) : N.fmtMoney0(n));
 
   async function create(kind, data) { const row = await N.api.createItem(PID, kind, data); S.items.push(row); return row; }
   async function update(id, data) {
@@ -120,17 +119,21 @@
     visiblePages().forEach((k) => { const g = PAGES[k].group; let grp = groups.find((x) => x.name === g); if (!grp) groups.push((grp = { name: g, pages: [] })); grp.pages.push(k); });
     const app = document.getElementById('app');
     app.innerHTML = `
-      ${N.topbar({ me: S.me, current: PID, menuButton: true })}
-      <div class="layout">
-        <aside class="card side" id="side" aria-label="Pages of the ${esc(P.name)} workspace">
+      <div class="shell">
+        <aside class="side" id="side" aria-label="Pages of the ${esc(P.name)} workspace">
           <div class="side-head"><span class="pbadge">${esc(P.mark)}</span><div><b>${esc(P.name)}</b><small>${esc(P.tagline)}</small></div></div>
           ${groups.map((g) => `
             <p class="side-label mono">${esc(g.name)}</p>
             <nav class="side-nav">${g.pages.map((k) => `<a class="side-item" href="#${PAGES[k].slug}" data-page="${k}">${icon(PAGES[k].icon)}<span>${esc(PAGES[k].short || PAGES[k].label)}</span><em class="side-count" data-count="${k}"></em></a>`).join('')}</nav>`).join('')}
+          <div class="side-next" hidden></div>
           <div class="side-foot"><a class="side-item" href="/saas/">${icon('home')}<span>Home</span></a></div>
         </aside>
-        <main class="main" id="main" tabindex="-1"><div id="view"><div class="boot" style="min-height:50vh"><span class="spinner"></span></div></div></main>
+        <div class="stage">
+          ${N.topbar({ me: S.me, current: PID, menuButton: true })}
+          <main class="main" id="main" tabindex="-1"><div id="view"><div class="boot" style="min-height:50vh"><span class="spinner"></span></div></div></main>
+        </div>
       </div>`;
+    app.querySelector('.side-next').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) { closeSide(); openEvent(b.dataset.id); } });
     N.bindTopbar(app);
     app.querySelector('[data-action="side"]').addEventListener('click', () => document.body.classList.toggle('side-open'));
     document.addEventListener('click', (e) => { if (document.body.classList.contains('side-open') && !e.target.closest('#side') && !e.target.closest('[data-action="side"]')) closeSide(); });
@@ -145,6 +148,11 @@
       const kind = PAGES[k].kind;
       el.textContent = kind ? rows(kind).length || '' : '';
     });
+    /* sidebar card: the next calendar event */
+    const box = document.querySelector('.side-next'), next = upcoming()[0];
+    if (!box) return;
+    box.hidden = !next;
+    if (next) box.innerHTML = `<small>Next event</small><b>${esc(next.title)}</b><small>${esc(N.cap(relDay(next.date)))} · ${esc(timeRange(next))}</small><button type="button" data-id="${next.id}">See details</button>`;
   }
 
   /* Pages this person may see (admin-only pages are hidden from members). */
@@ -213,28 +221,23 @@
     entries.forEach((e) => { const m = months.find((x) => x.key === monthKey(e.date)); if (m) e.type === 'in' ? (m.inc += +e.amount || 0) : (m.out += +e.amount || 0); });
     return months;
   }
-  /* Income = filled dots going up; expenses = hollow dots going down. */
-  function dotChart(months, maxDots, width) {
-    maxDots = maxDots || 7;
+  /* Two bars per month: income and expenses. Values on hover, focus and for screen readers. */
+  function barChart(months) {
     const max = Math.max(0, ...months.map((m) => Math.max(m.inc, m.out)));
-    const unit = niceStep(max / maxDots);
-    const sp = 11, r = 3.8, W = width || 720, colW = W / months.length, top = 22;
-    const H = top + sp * (maxDots * 2 + 1) + 22, base = top + sp * (maxDots + 0.5);
-    let svg = `<svg class="dots" viewBox="0 0 ${W} ${H}" role="img" aria-label="Income and expenses over the last ${months.length} months">`;
-    svg += `<line class="d-base" x1="0" x2="${W}" y1="${base}" y2="${base}"/>`;
-    months.forEach((m, i) => {
-      const cx = i * colW + colW / 2;
-      const nIn = m.inc > 0 ? Math.max(1, Math.round(m.inc / unit)) : 0;
-      const nOut = m.out > 0 ? Math.max(1, Math.round(m.out / unit)) : 0;
-      if (m.now) svg += `<g class="d-now"><line x1="${cx}" x2="${cx}" y1="${top - 4}" y2="${H - 18}"/><rect x="${cx - 34}" y="0" width="68" height="15" rx="7.5"/><text x="${cx}" y="10.5" text-anchor="middle">THIS MONTH</text></g>`;
-      svg += `<g class="d-col"><title>${esc(`${m.label} ${m.year} — income ${fmtMoney(m.inc)} · expenses ${fmtMoney(m.out)}`)}</title><rect class="d-hit" x="${i * colW}" y="${top}" width="${colW}" height="${H - top - 18}"/>`;
-      for (let k = 0; k < Math.min(nIn, maxDots); k++) svg += `<circle class="d-in" cx="${cx}" cy="${base - sp * (k + 1)}" r="${r}"/>`;
-      for (let k = 0; k < Math.min(nOut, maxDots); k++) svg += `<circle class="d-out" cx="${cx}" cy="${base + sp * (k + 1)}" r="${r - 0.6}"/>`;
-      svg += '</g>';
-      svg += `<text class="d-lbl" x="${cx}" y="${H - 4}" text-anchor="middle">${esc(m.label)}</text>`;
-    });
-    return { svg: svg + '</svg>', unit };
+    const step = niceStep(max / 4), n = Math.max(1, Math.ceil(max / step - 1e-9)), top = step * n;
+    const tick = (v) => (v >= 1000 ? `€${fmtNum(v / 1000)}K` : `€${fmtNum(v)}`);
+    const bar = (v, cls) => `<i class="${cls}${v > 0 ? '' : ' zero'}" style="height:${((v / top) * 100).toFixed(1)}%"></i>`;
+    return `<div class="bars bars--${months.length}" role="group" aria-label="Income and expenses per month">
+      <div class="bars-y" aria-hidden="true">${Array.from({ length: n + 1 }, (_, k) => `<span>${tick(step * k)}</span>`).join('')}</div>
+      <div class="bars-plot">${months.map((m) => `
+        <div class="bars-col${m.now ? ' is-now' : ''}" tabindex="0" role="img" aria-label="${esc(`${m.label} ${m.year}: income ${fmtMoney(m.inc)}, expenses ${fmtMoney(m.out)}`)}">
+          <div class="bars-pair">${bar(m.inc, 'in')}${bar(m.out, 'out')}</div>
+          <span class="bars-lbl">${m.label}</span>
+          <div class="bars-tip"><b>${m.label} ${m.year}</b><span>Income <em>${esc(fmtMoney(m.inc))}</em></span><span>Expenses <em>${esc(fmtMoney(m.out))}</em></span></div>
+        </div>`).join('')}</div>
+    </div>`;
   }
+  const LEGEND = '<span class="legend"><span><i></i>Income</span><span><i class="out"></i>Expenses</span></span>';
   function sparkline(values) {
     if (values.length < 2) return '';
     const W = 200, H = 40, pad = 4;
@@ -274,9 +277,8 @@
     const months = monthlyFlows(entries, 12);
     const cur = months[months.length - 1];
     const net = cur.inc - cur.out;
-    const chart = dotChart(months);
+    const prev = months[months.length - 2];
     const up = upcoming();
-    const soon = up.find((e) => (N.parseDay(e.date) - N.parseDay(today())) / 86400000 <= 7);
     const metrics = metricsSummary().slice(0, 4);
     const docsKinds = ['legal', 'admin_doc'].filter((k) => P.pages.includes(k === 'legal' ? 'legal' : 'admin_docs'));
     const recentRaw = S.items.filter((i) => ['note', 'link', 'stat', 'legal', 'admin_doc', 'member', 'entry'].includes(i.kind))
@@ -298,35 +300,26 @@
     view.innerHTML = `
       ${head('Overview', esc(N.fmtLong()))}
       <div class="stack">
-        <section class="card hero">
-          <div class="card-head">
-            <h2 class="card-title">Cash</h2>
-            <span class="legend mono"><span><i></i>Income</span><span><i class="o"></i>Expenses</span></span>
-            <span class="grow"></span>
-            <a class="card-link" href="#accounting">Open accounting ${icon('arrow-right')}</a>
+        <div class="kpis">
+          <div class="card kpi"><p class="kpi-label">Balance</p><p class="kpi-value">${esc(fmtMoney(bal))}</p>
+            <p class="kpi-foot">${net ? `<span class="trend ${net > 0 ? 'pos' : 'neg'}">${icon(net > 0 ? 'trend-up' : 'trend-down')}${esc(fmtMoney(Math.abs(net)))}</span> this month` : 'No movement this month'}</p></div>
+          <div class="card kpi"><p class="kpi-label">Income this month</p><p class="kpi-value">${esc(fmtMoney(cur.inc))}</p><p class="kpi-foot">${versus(cur.inc, prev.inc, true)}</p></div>
+          <div class="card kpi"><p class="kpi-label">Expenses this month</p><p class="kpi-value">${esc(fmtMoney(cur.out))}</p><p class="kpi-foot">${versus(cur.out, prev.out, false)}</p></div>
+          ${P.pages.includes('directory')
+            ? `<div class="card kpi"><p class="kpi-label">Members</p><p class="kpi-value">${rows('member').length}</p><p class="kpi-foot">${rows('member').filter((m) => m.exec).length} on the executive board</p></div>`
+            : `<div class="card kpi"><p class="kpi-label">Documents</p><p class="kpi-value">${nDocs}</p><p class="kpi-foot">${plural(rows('note').length, 'note')} in this workspace</p></div>`}
+        </div>
+
+        <div class="cols cols--main">
+          <section class="card pad">
+            <div class="card-head"><h2 class="card-title">Income and expenses</h2><span class="grow"></span>${entries.length ? LEGEND : ''}<a class="round-link" href="#accounting" title="Open accounting" aria-label="Open accounting">${icon('arrow-up-right')}</a></div>
+            ${entries.length ? barChart(months.slice(-6)) : empty('wallet', 'No transactions yet', 'Add your income and expenses in Accounting to see the trend here.', '<a class="btn" href="#accounting">Open accounting</a>')}
+          </section>
+          <div class="side-stack">
+            <section class="card pad" data-week>${weekCard()}</section>
+            ${spentCard(entries)}
           </div>
-          <div class="hero-grid">
-            <div>
-              <div class="hero-big" title="${esc(fmtMoney(bal))}">${esc(N.fmtMoney0(bal))}</div>
-              <p class="hero-note">${net === 0 ? '<span class="badge">No movement this month</span>' : `<span class="badge ${net > 0 ? 'badge--hl' : 'badge--danger'}">${net > 0 ? '+' : '−'}${esc(fmtMoney(Math.abs(net)))}</span> this month`}<br>balance as of ${esc(fmtDate(today(), { day: 'numeric', month: 'long' }))}, ${plural(entries.length, 'transaction')}</p>
-              <dl class="hero-lines">
-                <div><dt>Income this month</dt><dd>${esc(fmtMoney(cur.inc))}</dd></div>
-                <div><dt>Expenses this month</dt><dd>${esc(fmtMoney(cur.out))}</dd></div>
-                <div><dt>${P.pages.includes('directory') ? 'Members' : 'Documents'}</dt><dd>${P.pages.includes('directory') ? rows('member').length : nDocs}</dd></div>
-              </dl>
-            </div>
-            <div>
-              ${entries.length ? chart.svg + `<div class="chart-foot mono"><span>Last 12 months</span><span>1 dot ≈ ${esc(money0(chart.unit))}</span></div>` : empty('wallet', 'No transactions yet', 'Add your income and expenses in Accounting to see the trend here.', '<a class="btn" href="#accounting">Open accounting</a>')}
-            </div>
-          </div>
-          ${soon ? `
-            <div class="alert">
-              <span class="alert-ico">${icon('calendar')}</span>
-              <p><b>${esc(soon.title)}</b> ${esc(relDay(soon.date))} — ${esc(fmtDate(soon.date, { weekday: 'long', day: 'numeric', month: 'long' }))}${soon.start ? ', ' + esc(timeRange(soon)) : ''}${soon.place ? ' · ' + esc(soon.place) : ''}</p>
-              <button class="btn btn-primary btn-sm" type="button" data-act="open-ev" data-id="${soon.id}">See details</button>
-              <a class="btn btn-quiet btn-sm" href="#calendar">Calendar ${icon('arrow-right')}</a>
-            </div>` : ''}
-        </section>
+        </div>
 
         <div class="cols">
           <section class="card pad">
@@ -358,8 +351,57 @@
       const b = e.target.closest('[data-act]');
       if (!b) return;
       if (b.dataset.act === 'open-ev') openEvent(b.dataset.id);
+      if (b.dataset.act.startsWith('week-')) {
+        const wk = S.ui.week, a = b.dataset.act;
+        if (a === 'week-day') wk.day = b.dataset.day;
+        else { const d = N.parseDay(wk.day); d.setDate(d.getDate() + (a === 'week-next' ? 7 : -7)); wk.day = N.isoDay(d); }
+        view.querySelector('[data-week]').innerHTML = weekCard();
+        const again = view.querySelector(a === 'week-day' ? `[data-day="${wk.day}"]` : `[data-act="${a}"]`);
+        if (again) again.focus();
+      }
       if (b.dataset.act === 'metric') { S.ui.stats = Object.assign(S.ui.stats || { q: '' }, { metric: b.dataset.metric }); location.hash = 'statistics'; }
     };
+  }
+
+  /* "+12% from last month", in green when it goes the right way. */
+  function versus(now, before, upIsGood) {
+    if (now === before) return 'Same as last month';
+    if (!before) return 'Nothing last month';
+    const up = now > before, pct = Math.round((Math.abs(now - before) / before) * 100);
+    return `<span class="trend ${up === upIsGood ? 'pos' : 'neg'}">${icon(up ? 'trend-up' : 'trend-down')}${fmtNum(pct)}%</span> from last month`;
+  }
+
+  /* One week of the calendar, with the events of the chosen day. */
+  function weekCard() {
+    const wk = (S.ui.week = S.ui.week || { day: today() });
+    const evs = rows('event');
+    const mon = N.parseDay(wk.day); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+    const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return d; });
+    const list = eventsOn(wk.day, evs);
+    const next = upcoming().find((e) => e.date > wk.day);
+    const item = (e, when) => `<button type="button" data-act="open-ev" data-id="${e.id}"><i class="dot" style="--c:${evColor(e.category)}"></i><span><b>${esc(e.title)}</b><small>${esc(when)}${e.place ? ' · ' + esc(e.place) : ''}</small></span></button>`;
+    return `
+      <div class="week-head">
+        <button class="icon-btn" type="button" data-act="week-prev" aria-label="Previous week">${icon('chevron-left')}</button>
+        <h2>${esc(N.parseDay(wk.day).toLocaleDateString(N.LOCALE, { month: 'long', year: 'numeric' }))}</h2>
+        <button class="icon-btn" type="button" data-act="week-next" aria-label="Next week">${icon('chevron-right')}</button>
+      </div>
+      <div class="week-days">${days.map((d) => {
+        const iso = N.isoDay(d), n = eventsOn(iso, evs).length;
+        return `<button class="week-day${iso === today() ? ' is-today' : ''}${n ? ' has-ev' : ''}" type="button" data-act="week-day" data-day="${iso}" aria-pressed="${iso === wk.day}" aria-label="${esc(fmtDate(iso, { weekday: 'long', day: 'numeric', month: 'long' }))}${n ? ', ' + plural(n, 'event') : ''}">${d.toLocaleDateString(N.LOCALE, { weekday: 'short' })}<b>${d.getDate()}</b></button>`;
+      }).join('')}</div>
+      <div class="week-list">${list.length ? list.slice(0, 3).map((e) => item(e, timeRange(e))).join('')
+        : next ? item(next, `Next: ${relDay(next.date)}, ${timeRange(next)}`) : '<p>Nothing planned.</p>'}</div>`;
+  }
+
+  /* Share of this year's income already spent. */
+  function spentCard(entries) {
+    const y = today().slice(0, 4), sum = (t) => entries.filter((e) => e.type === t && String(e.date).startsWith(y)).reduce((s, e) => s + (+e.amount || 0), 0);
+    const inc = sum('in'), out = sum('out');
+    if (!inc) return '';
+    const pct = Math.round((out / inc) * 100), len = 2 * Math.PI * 20;
+    return `<section class="card pad spent"><div><h2>Spent in ${y}</h2><p>${esc(fmtMoney(out))} of ${esc(fmtMoney(inc))} income</p></div>
+      <div class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/>${pct ? `<circle cx="24" cy="24" r="20" stroke-dasharray="${((Math.min(pct, 100) / 100) * len).toFixed(1)} ${len.toFixed(1)}"/>` : ''}</svg><b>${pct}%</b></div></section>`;
   }
 
   function metricCard(m, pressed) {
@@ -905,7 +947,6 @@
     const inc = period.filter((e) => e.type === 'in').reduce((s, e) => s + (+e.amount || 0), 0);
     const out = period.filter((e) => e.type === 'out').reduce((s, e) => s + (+e.amount || 0), 0);
     const bal = all.reduce((s, e) => s + signed(e), 0);
-    const chart = dotChart(monthlyFlows(all, 12), 6, 1100);
     const periodLabel = ui.period === 'all' ? 'since the start' : ui.period === 'year' ? `in ${ui.year}` : 'this month';
     const cats = uniq(period.map((e) => e.category || 'Uncategorised')).sort((a, b) => a.localeCompare(b, 'en'));
     if (ui.cat && !cats.includes(ui.cat)) ui.cat = '';
@@ -929,9 +970,8 @@
         </div>
         ${all.length ? `
           <section class="card pad">
-            <div class="card-head"><h2 class="card-title">Last 12 months</h2><span class="legend mono"><span><i></i>Income</span><span><i class="o"></i>Expenses</span></span></div>
-            ${chart.svg}
-            <div class="chart-foot mono"><span>Hover over a column for details</span><span>1 dot ≈ ${esc(money0(chart.unit))}</span></div>
+            <div class="card-head"><h2 class="card-title">Last 12 months</h2>${LEGEND}</div>
+            ${barChart(monthlyFlows(all, 12))}
           </section>` : ''}
         <section class="card pad">
           ${all.length ? `<div class="toolbar">

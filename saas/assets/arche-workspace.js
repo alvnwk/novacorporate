@@ -250,13 +250,13 @@
           { ic: 'edit', t: 'Readers’ suggestions', when: 'As soon as one is sent', next: null, what: 'Sent by Supabase when a reader uses “Suggest an edit” on a profile. Opens the Suggestions page here.' },
         ];
         body = `<p class="page-sub" style="margin:0 0 12px">Notifications reach your phone through the ntfy app. The subscription name is a secret stored in GitHub (Settings → Secrets → NTFY_TOPIC): it is never shown here. GitHub can start scheduled runs a few minutes late.</p>
-          <div class="ngrid">${runs.map((r) => `
-            <div class="ncard">
-              <div class="ncard-top">${icon(r.ic)}<b>${esc(r.t)}</b></div>
-              <p class="ncard-when mono">${esc(r.when)}</p>
+          <div class="agrid">${runs.map((r) => `
+            <div class="acard">
+              <div class="acard-top">${icon(r.ic)}<b>${esc(r.t)}</b></div>
+              <p class="acard-when mono">${esc(r.when)}</p>
               <p>${esc(r.what)}</p>
               ${r.preview ? `<p class="sugg-note">${icon('eye')}${esc(r.preview)}</p>` : ''}
-              ${r.next ? `<small class="ncard-next">Next run ${esc(paris(r.next, { weekday: 'short', day: 'numeric', month: 'short' }))}</small>` : ''}
+              ${r.next ? `<small class="acard-next">Next run ${esc(paris(r.next, { weekday: 'short', day: 'numeric', month: 'short' }))}</small>` : ''}
             </div>`).join('')}</div>
           <div class="toolbar" style="margin:16px 0 0">
             <a class="btn" href="${REPO}/actions/workflows/arche-notify.yml" target="_blank" rel="noopener">${icon('external')}Runs on GitHub</a>

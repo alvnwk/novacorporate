@@ -14,14 +14,14 @@
   const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js';
   const LOCALE = 'en-GB';
 
-  /* Light / dark mode: remembered per browser, dark by default (like the site). */
+  /* Light / dark mode: remembered per browser, light by default. */
   const THEME_KEY = 'nova-theme';
-  function getTheme() { try { return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } }
+  function getTheme() { try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } }
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
     document.documentElement.style.colorScheme = t;
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = t === 'light' ? '#e9e9e6' : '#0e0e0e';
+    if (m) m.content = t === 'light' ? '#e7e6e8' : '#101112';
   }
   applyTheme(getTheme());
 
