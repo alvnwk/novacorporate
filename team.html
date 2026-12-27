@@ -57,8 +57,10 @@
     .m-text + .m-text { margin-top: 12px; }
     .m-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; list-style: none; }
     .m-tags li { font-size: 12px; padding: 6px 12px; border-radius: 999px; background: #0e0e0e; color: #ffffff; }
-    .m-links { display: flex; gap: 22px; margin-top: 24px; font-size: 14px; }
-    .m-links a { border-bottom: 1px solid var(--dim); transition: opacity 0.3s; }
+    .m-links { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 24px; font-size: 14px; }
+    .m-links a { display: inline-flex; align-items: center; gap: 9px; transition: opacity 0.3s; }
+    .m-links a span, .m-links a:not(:has(span)) { border-bottom: 1px solid var(--dim); }
+    .m-links svg { flex: none; width: 19px; height: 19px; }
     .m-links a:hover { opacity: 0.55; }
     @media (max-width: 760px) {
       .member, .member:nth-child(even) { grid-template-columns: 1fr; justify-content: stretch; }
@@ -95,7 +97,7 @@
       </section>
 
       <ul class="team" role="list">
-        <li class="member rv"><figure class="m-photo"><img src="img/team/alvin-nowakowski-nb.jpg" alt="Portrait of Alvin Nowakowski" width="640" height="640" loading="lazy"></figure><div class="m-body"><p class="eyebrow m-role">Founder</p><h2 class="m-name">Alvin Nowakowski</h2><p class="m-text">Founder of Nova Corporate. Driven by law, diplomacy and creation, he imagines Nova's ventures and guides them until they find their own voice.</p><ul class="m-tags"><li>Nova Corporate</li><li>ESCLD</li><li>Auralys</li><li>Archè</li></ul><p class="m-links"><a href="https://www.linkedin.com/in/alvin-nowakowski" target="_blank" rel="noopener">LinkedIn</a></p></div></li>
+        <li class="member rv"><figure class="m-photo"><img src="img/team/alvin-nowakowski-nb.jpg" alt="Portrait of Alvin Nowakowski" width="640" height="640" loading="lazy"></figure><div class="m-body"><p class="eyebrow m-role">Founder</p><h2 class="m-name">Alvin Nowakowski</h2><p class="m-text">Founder of Nova Corporate. Driven by law, diplomacy and creation, he imagines Nova's ventures and guides them until they find their own voice.</p><ul class="m-tags"><li>Nova Corporate</li><li>ESCLD</li><li>Auralys</li><li>Archè</li></ul><p class="m-links"><a href="https://anowakowski.eu" target="_blank" rel="noopener" data-goatcounter-click="out-anowakowski"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.2" ry="9.6"/><path d="M2.4 12h19.2"/></svg><span>anowakowski.eu</span></a><a href="https://www.linkedin.com/in/alvin-nowakowski" target="_blank" rel="noopener" data-goatcounter-click="linkedin-alvin"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1.2 7.6v9.2h2.9V9.6H5.2ZM6.65 5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM9.9 9.6v9.2h2.9v-4.7c0-1.3.6-2.1 1.7-2.1s1.5.8 1.5 2.1v4.7h2.9v-5.2c0-2.7-1.4-4.2-3.4-4.2-1.3 0-2.2.6-2.7 1.4V9.6H9.9Z"/></svg><span>LinkedIn</span></a></p></div></li>
         <li class="member rv"><figure class="m-photo m-photo--open" aria-hidden="true"><span>+</span></figure><div class="m-body"><p class="eyebrow m-role">Coming soon</p><h2 class="m-name">Open seat</h2><p class="m-text">A new member will join the team soon.</p></div></li>
         <li class="member rv"><figure class="m-photo m-photo--claude" aria-hidden="true"><span>C</span></figure><div class="m-body"><p class="eyebrow m-role">Artificial intelligence</p><h2 class="m-name">Claude</h2><p class="m-text">An AI model made by Anthropic. It works with Nova on Archè: researching and checking sources, writing country profiles and coding the site.</p><p class="m-text">Everything it produces is reviewed and published under Nova Corporate's responsibility.</p><ul class="m-tags"><li>Archè</li><li>Research</li><li>Writing</li><li>Code</li></ul><p class="m-links"><a href="ai.html">AI notice</a></p></div></li>
       </ul>
