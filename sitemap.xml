@@ -149,4 +149,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/solipsism/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/solipsism/"/>
   </url>
+  <url>
+    <loc>https://novacorporate.eu/team.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/team.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/equipe.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/team.html"/>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/fr/equipe.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/team.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/equipe.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/team.html"/>
+  </url>
 </urlset>
