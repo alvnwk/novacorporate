@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="css/nova.css?v=20261205b">
   <style>
     .page-team { --p-bg: radial-gradient(90% 80% at 85% 10%, #2a2a2a 0%, #161616 55%, #0e0e0e 100%); --p-fg: #f1f0ec; --p-line: rgba(255,255,255,0.18); }
-    .page-team { --cut: clamp(56px, 11vw, 190px); }
+    .page-team { --cut: 11vw; }
     .page-team .page-head { padding-bottom: 5vh; }
     /* full-width bands, white then black then white, cut by a clean diagonal */
     .team { list-style: none; padding: 0; margin: 0; }
@@ -33,9 +33,17 @@
     .member:nth-child(even) { justify-content: end; grid-template-columns: minmax(0, 580px) minmax(200px, 400px); }
     .member:nth-child(even) .m-photo { order: 2; }
     .member:nth-child(odd) {
+      position: relative; z-index: 1; isolation: isolate;
       padding-top: calc(var(--cut) + clamp(36px, 4vw, 70px)); padding-bottom: calc(var(--cut) + clamp(36px, 4vw, 70px));
-      background: #ffffff; color: #0e0e0e; --fg: #0e0e0e; --soft: #4a4a47; --mute: #6f6e6a; --dim: #0e0e0e; --line: rgba(14,14,14,0.22);
-      clip-path: polygon(0 var(--cut), 100% 0, 100% calc(100% - var(--cut)), 0 100%);
+      color: #0e0e0e; --fg: #0e0e0e; --soft: #4a4a47; --mute: #6f6e6a; --dim: #0e0e0e; --line: rgba(14,14,14,0.22);
+    }
+    /* the raised panel of the home page (cream, rounded, set in from the edges), on a slant */
+    .member:nth-child(odd)::before {
+      content: ""; position: absolute; z-index: -1;
+      top: calc(var(--cut) / 2); bottom: calc(var(--cut) / 2); left: clamp(5px, 0.8vw, 12px); right: clamp(5px, 0.8vw, 12px);
+      background: #f4f3ef; border-radius: clamp(24px, 3vw, 44px);
+      transform: skewY(-6.28deg);
+      box-shadow: 0 -1px 0 rgba(255,255,255,0.9), 0 2px 0 #c9c8c2, 0 30px 80px -20px rgba(0,0,0,0.9), 0 0 90px -10px rgba(244,243,239,0.16);
     }
     .m-photo { margin: 0; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: #0e0e0e; color: #ffffff; box-shadow: 0 0 0 1px var(--line); display: grid; place-items: center; }
     .m-photo img { width: 100%; height: 100%; object-fit: cover; }
