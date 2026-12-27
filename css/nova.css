@@ -680,3 +680,12 @@ html[lang="fr"] .lens-text { line-height: 0.98; }
 .p-play-btn svg { width: 42%; fill: #1a1533; margin-left: 8%; }
 .p-video a:hover .p-play-btn, .p-video a:focus-visible .p-play-btn { transform: translate(-50%, -50%) scale(1.08); }
 .p-shot.p-video { margin-bottom: 8vh; aspect-ratio: 16 / 9; border-radius: 16px; box-shadow: 0 20px 80px -30px rgba(0,0,0,0.6), 0 0 0 1px var(--p-line); }
+
+/* ---------------------------------- five menu items on a small phone */
+@media (max-width: 480px) {
+  .hd-nav { gap: 0; padding: 4px 3px; }
+  .hd-nav a, .hd-nav button { padding: 0 7px; letter-spacing: 0.02em; }
+}
+@media (max-width: 374px) {
+  .hd-nav a, .hd-nav button { padding: 0 4px; letter-spacing: 0; font-size: 9px; }
+}
