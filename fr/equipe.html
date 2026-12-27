@@ -25,30 +25,32 @@
   <link rel="stylesheet" href="../css/nova.css?v=20261205b">
   <style>
     .page-team { --p-bg: radial-gradient(90% 80% at 85% 10%, #2a2a2a 0%, #161616 55%, #0e0e0e 100%); --p-fg: #f1f0ec; --p-line: rgba(255,255,255,0.18); }
-    .page-team .page-head { padding-bottom: 4vh; }
-    .team { list-style: none; padding: 4vh var(--pad) 16vh; display: grid; gap: clamp(64px, 12vh, 140px); }
-    .member { display: grid; grid-template-columns: minmax(180px, 340px) minmax(0, 560px); gap: clamp(24px, 4vw, 56px); align-items: center; width: min(100%, 960px); }
-    .member:nth-child(even) { justify-self: end; grid-template-columns: minmax(0, 560px) minmax(180px, 340px); }
+    .page-team .page-head { padding-bottom: 8vh; }
+    /* checkerboard: a black picture facing a white text, sides swapped at each member */
+    .team { list-style: none; padding: 0; margin: 0; }
+    .member { display: grid; grid-template-columns: 1fr 1fr; background: #ffffff; color: #0e0e0e; --fg: #0e0e0e; --soft: #4a4a47; --mute: #6f6e6a; --dim: #0e0e0e; --line: rgba(14,14,14,0.22); }
     .member:nth-child(even) .m-photo { order: 2; }
-    .m-photo { margin: 0; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 30px 90px -40px rgba(0,0,0,0.8); display: grid; place-items: center; }
-    .m-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .m-photo--open { background: transparent; border: 1px dashed var(--dim); box-shadow: none; }
-    .m-photo--open span { font-size: 80px; font-weight: 300; color: var(--dim); }
-    .m-photo--claude { background: radial-gradient(80% 80% at 30% 20%, #2b2b2b 0%, #151515 70%); }
-    .m-photo--claude span { font-size: clamp(96px, 12vw, 150px); font-weight: 700; letter-spacing: -0.06em; color: var(--fg); }
+    .m-photo { margin: 0; aspect-ratio: 1 / 1; width: 100%; max-height: 760px; overflow: hidden; background: #0e0e0e; color: #ffffff; display: grid; place-items: center; }
+    .m-photo img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 35%; }
+    .m-photo span { font-size: clamp(120px, 20vw, 300px); line-height: 1; letter-spacing: -0.06em; }
+    .m-photo--open span { font-weight: 200; }
+    .m-photo--claude span { font-weight: 700; }
+    .m-body { align-self: center; padding: clamp(44px, 7vw, 110px) var(--pad) clamp(52px, 7vw, 110px) clamp(24px, 5vw, 84px); }
+    .member:nth-child(even) .m-body { padding-left: var(--pad); padding-right: clamp(24px, 5vw, 84px); }
     .m-role { margin-bottom: 14px; }
-    .m-name { font-size: clamp(36px, 4.6vw, 68px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; margin-bottom: 18px; }
+    .m-name { font-size: clamp(38px, 5vw, 80px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; margin-bottom: 20px; }
     .m-text { color: var(--soft); max-width: 46ch; }
     .m-text + .m-text { margin-top: 12px; }
-    .m-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; list-style: none; }
-    .m-tags li { font-size: 12px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--soft); }
-    .m-links { display: flex; gap: 22px; margin-top: 22px; font-size: 14px; }
-    .m-links a { border-bottom: 1px solid var(--dim); transition: border-color 0.3s; }
-    .m-links a:hover { border-color: currentColor; }
+    .m-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; list-style: none; }
+    .m-tags li { font-size: 12px; padding: 6px 12px; border-radius: 999px; background: #0e0e0e; color: #ffffff; }
+    .m-links { display: flex; gap: 22px; margin-top: 24px; font-size: 14px; }
+    .m-links a { border-bottom: 1px solid var(--dim); transition: opacity 0.3s; }
+    .m-links a:hover { opacity: 0.55; }
     @media (max-width: 760px) {
-      .member, .member:nth-child(even) { grid-template-columns: 1fr; justify-self: stretch; }
+      .member { grid-template-columns: 1fr; }
       .member:nth-child(even) .m-photo { order: 0; }
-      .m-photo { max-width: 300px; }
+      .m-photo--open, .m-photo--claude { aspect-ratio: 16 / 10; }
+      .m-body, .member:nth-child(even) .m-body { padding: 40px var(--pad) 56px; }
     }
   </style>
   <script>document.documentElement.classList.add('js', 'is-site', 'no-intro');</script>
@@ -78,9 +80,9 @@
       </section>
 
       <ul class="team" role="list">
-        <li class="member rv"><figure class="m-photo"><img src="../img/team/alvin-nowakowski.webp" alt="Portrait d'Alvin Nowakowski" width="900" height="900" loading="lazy"></figure><div><p class="eyebrow m-role">Fondateur</p><h2 class="m-name">Alvin Nowakowski</h2><p class="m-text">Fondateur de Nova Corporate. Passionné de droit, de diplomatie et de création, il imagine les projets de Nova et les accompagne jusqu'à ce qu'ils trouvent leur propre voix.</p><ul class="m-tags"><li>Nova Corporate</li><li>ESCLD</li><li>Auralys</li><li>Archè</li></ul><p class="m-links"><a href="https://www.linkedin.com/in/alvin-nowakowski" target="_blank" rel="noopener">LinkedIn</a></p></div></li>
-        <li class="member rv"><figure class="m-photo m-photo--open" aria-hidden="true"><span>+</span></figure><div><p class="eyebrow m-role">Bientôt</p><h2 class="m-name">Place réservée</h2><p class="m-text">Un nouveau membre rejoindra bientôt l'équipe.</p></div></li>
-        <li class="member rv"><figure class="m-photo m-photo--claude" aria-hidden="true"><span>C</span></figure><div><p class="eyebrow m-role">Intelligence artificielle</p><h2 class="m-name">Claude</h2><p class="m-text">Un modèle d'intelligence artificielle conçu par Anthropic. Il travaille avec Nova sur Archè : recherche et vérification des sources, rédaction des fiches et code du site.</p><p class="m-text">Chaque contenu qu'il produit est relu et publié sous la responsabilité de Nova Corporate.</p><ul class="m-tags"><li>Archè</li><li>Recherche</li><li>Rédaction</li><li>Code</li></ul><p class="m-links"><a href="ia.html">Notice IA</a></p></div></li>
+        <li class="member rv"><figure class="m-photo"><img src="../img/team/alvin-nowakowski-nb.jpg" alt="Portrait d'Alvin Nowakowski" width="640" height="640" loading="lazy"></figure><div class="m-body"><p class="eyebrow m-role">Fondateur</p><h2 class="m-name">Alvin Nowakowski</h2><p class="m-text">Fondateur de Nova Corporate. Passionné de droit, de diplomatie et de création, il imagine les projets de Nova et les accompagne jusqu'à ce qu'ils trouvent leur propre voix.</p><ul class="m-tags"><li>Nova Corporate</li><li>ESCLD</li><li>Auralys</li><li>Archè</li></ul><p class="m-links"><a href="https://www.linkedin.com/in/alvin-nowakowski" target="_blank" rel="noopener">LinkedIn</a></p></div></li>
+        <li class="member rv"><figure class="m-photo m-photo--open" aria-hidden="true"><span>+</span></figure><div class="m-body"><p class="eyebrow m-role">Bientôt</p><h2 class="m-name">Place réservée</h2><p class="m-text">Un nouveau membre rejoindra bientôt l'équipe.</p></div></li>
+        <li class="member rv"><figure class="m-photo m-photo--claude" aria-hidden="true"><span>C</span></figure><div class="m-body"><p class="eyebrow m-role">Intelligence artificielle</p><h2 class="m-name">Claude</h2><p class="m-text">Un modèle d'intelligence artificielle conçu par Anthropic. Il travaille avec Nova sur Archè : recherche et vérification des sources, rédaction des fiches et code du site.</p><p class="m-text">Chaque contenu qu'il produit est relu et publié sous la responsabilité de Nova Corporate.</p><ul class="m-tags"><li>Archè</li><li>Recherche</li><li>Rédaction</li><li>Code</li></ul><p class="m-links"><a href="ia.html">Notice IA</a></p></div></li>
       </ul>
     </main>
 
@@ -103,6 +105,7 @@
           <p class="eyebrow">Société</p>
           <a href="index.html#vision">Vision</a>
           <a href="index.html#approach">Approche</a>
+          <a href="/fr/equipe.html">Équipe</a>
           <a href="/brand/#fr">Charte graphique</a>
           <a href="mentions-legales.html">Mentions légales</a>
           <a href="ia.html">Notice IA</a>
