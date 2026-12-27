@@ -68,6 +68,44 @@
       .m-photo { width: 100%; max-width: 300px; }
       .m-photo--open, .m-photo--claude { max-width: 200px; }
     }
+    /* partners and beta testers: short spacing, unlike the big member bands */
+    .crew { padding: clamp(40px, 6vw, 72px) var(--pad) 0; }
+    .crew:last-of-type { padding-bottom: clamp(48px, 7vw, 88px); }
+    .crew h2 { font-size: clamp(28px, 3.4vw, 48px); font-weight: 700; letter-spacing: -0.045em; line-height: 1; margin-bottom: 20px; }
+    .testers { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .testers a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; border: 1px dashed var(--p-line); border-radius: 16px; font-size: clamp(18px, 2vw, 24px); font-weight: 700; transition: border-color 0.3s; }
+    .testers a:hover { border-color: currentColor; }
+    /* a real beta tester: <li class="tester"><img src="…" alt="">First name</li> */
+    .tester { display: flex; align-items: center; gap: 16px; padding: 12px; border: 1px solid var(--p-line); border-radius: 16px; font-size: 20px; font-weight: 700; }
+    .tester img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
+    #beta { scroll-margin-top: 90px; }
+    .b-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .b-form label { display: grid; gap: 6px; font-size: 13px; color: var(--soft); }
+    .b-form input, .b-form textarea { width: 100%; font: inherit; font-size: 16px; color: inherit; background: transparent; border: 1px solid var(--p-line); border-radius: 12px; padding: 13px 14px; }
+    .b-form textarea { resize: vertical; }
+    .b-form input:focus, .b-form textarea:focus { border-color: currentColor; }
+    .b-wide { grid-column: 1 / -1; }
+    .b-form button { justify-self: start; font: inherit; font-weight: 700; color: #0e0e0e; background: #f4f3ef; border: 0; border-radius: 999px; padding: 14px 28px; cursor: pointer; }
+    .b-form button:disabled { opacity: 0.5; }
+    .b-note { font-size: 13px; color: var(--soft); }
+    .b-hp { position: absolute; left: -9999px; }
+    @media (max-width: 760px) { .b-form { grid-template-columns: 1fr; } }
+    .p-card { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 30px); padding: clamp(18px, 2.4vw, 28px); border-radius: 26px; background: #f4f3ef; color: #0e0e0e; }
+    .p-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .p-card--open { transition: opacity 0.3s; }
+    .p-card--open:hover { opacity: 0.85; }
+    .p-card--open .p-logo { color: #f4f3ef; font-size: 80px; font-weight: 200; }
+    .p-card--open .p-name { font-size: clamp(28px, 3vw, 42px); margin: 0; }
+    .p-logo { flex: none; width: 150px; height: 150px; border-radius: 16px; background: #0e0e0e; display: grid; place-items: center; }
+    .p-logo img { width: 84%; height: 84%; filter: grayscale(1); }
+    .p-name { font-size: clamp(38px, 4.4vw, 60px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; margin-bottom: 10px; }
+    .p-card p { font-size: 14px; color: #4a4a47; max-width: 36ch; }
+    .p-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 14px; font-size: 14px; transition: opacity 0.3s; }
+    .p-link span { border-bottom: 1px solid currentColor; }
+    .p-link svg { width: 19px; height: 19px; }
+    .p-link:hover { opacity: 0.55; }
+    @media (max-width: 1000px) { .p-cards { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .p-card { flex-direction: column; align-items: flex-start; } .p-logo { width: 130px; height: 130px; } }
   </style>
   <script>document.documentElement.classList.add('js', 'is-site', 'no-intro');</script>
 </head>
@@ -101,6 +139,44 @@
         <li class="member rv"><figure class="m-photo m-photo--open" aria-hidden="true"><span>+</span></figure><div class="m-body"><p class="eyebrow m-role">Coming soon</p><h2 class="m-name">Open seat</h2><p class="m-text">A new member will join the team soon.</p></div></li>
         <li class="member rv"><figure class="m-photo m-photo--claude" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></figure><div class="m-body"><p class="eyebrow m-role">Artificial intelligence</p><h2 class="m-name">Claude</h2><p class="m-text">An AI model made by Anthropic. It works with Nova on the ventures: researching and checking sources, writing and coding.</p><p class="m-text">Everything it produces is reviewed and published under Nova Corporate's responsibility.</p><ul class="m-tags"><li>Ventures</li><li>Research</li><li>Writing</li><li>Code</li></ul><p class="m-links"><a href="ai.html">AI notice</a></p></div></li>
       </ul>
+
+      <section class="crew" aria-labelledby="partners-title">
+        <h2 id="partners-title" class="rv">Our partners</h2>
+        <div class="p-cards">
+        <article class="p-card rv">
+          <div class="p-logo"><img src="img/brand/escld-logo.svg" alt="" width="144" height="144" loading="lazy"></div>
+          <div>
+            <h3 class="p-name">ESCLD</h3>
+            <p>A student council that opens up dialogue on law, diplomacy and European affairs.</p>
+            <a class="p-link" href="https://escld.eu" target="_blank" rel="noopener" data-goatcounter-click="out-escld"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.2" ry="9.6"/><path d="M2.4 12h19.2"/></svg><span>escld.eu</span></a>
+          </div>
+        </article>
+        <a class="p-card p-card--open rv" href="mailto:contact@novacorporate.eu" data-goatcounter-click="contact-partner">
+          <span class="p-logo" aria-hidden="true">+</span>
+          <span class="p-name">Why not you?</span>
+        </a>
+        </div>
+      </section>
+
+      <section class="crew" aria-labelledby="testers-title">
+        <h2 id="testers-title" class="rv">Those who bring Nova to life</h2>
+        <ul class="testers rv" role="list">
+          <li><a href="#beta"><span>Why not you?</span><span aria-hidden="true">+</span></a></li>
+        </ul>
+      </section>
+
+      <section class="crew" id="beta" aria-labelledby="beta-title">
+        <h2 id="beta-title" class="rv">Become a beta tester</h2>
+        <form class="b-form rv" id="beta-form" data-ok="Thank you, your application has been sent." data-error="Sending failed. Write to us at contact@novacorporate.eu.">
+          <label>First and last name<input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <label class="b-wide">Why you? (optional)<textarea name="message" rows="4" maxlength="1000"></textarea></label>
+          <input class="b-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="b-note b-wide">Your details are only used to answer your application. See the <a href="legal-notice.html#data"><u>legal notice</u></a>.</p>
+          <button type="submit" class="b-wide">Send</button>
+          <p class="b-status b-wide" role="status"></p>
+        </form>
+      </section>
     </main>
 
     <footer class="ft">
@@ -139,6 +215,7 @@
       </div>
     </footer>
   </div>
+  <script src="js/beta.js" defer></script>
   <script src="js/site.js?v=20261205b"></script>
   <script src="js/stats.js?v=20261205b" defer></script>
 </body>
