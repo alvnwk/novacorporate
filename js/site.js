@@ -35,25 +35,43 @@
   }
 
   /* ------------------------------------------------------------ cursor */
-  // White dot + ring that grows over anything clickable.
+  // White dot + ring that grows over anything clickable. The system cursor is
+  // hidden only while ours is really following the mouse: it comes back outside
+  // the window, over an embedded frame, during a drag and before the first move.
   if (fine && !reduce && document.querySelector('.cursor')) {
-    root.classList.add('has-cursor');
     var cur = document.querySelector('.cursor');
     var dot = cur.querySelector('.cursor-dot'), ring = cur.querySelector('.cursor-ring');
-    var mx = -100, my = -100, rx = -100, ry = -100;
+    var mx = 0, my = 0, rx = 0, ry = 0, live = false, frame = 0;
+    var follow = function () {
+      rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
+      var near = Math.abs(mx - rx) + Math.abs(my - ry) < 0.2;
+      if (near) { rx = mx; ry = my; }
+      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+      frame = live && !near ? requestAnimationFrame(follow) : 0;
+    };
+    var rest = function () {
+      live = false;
+      root.classList.remove('has-cursor');
+      cur.classList.remove('is-hot');
+    };
+    var heat = function (t) {
+      cur.classList.toggle('is-hot', !!(t && t.closest && t.closest('a, button, .slide, .card, .row, .car-track')));
+    };
     window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return rest();
       mx = e.clientX; my = e.clientY;
       dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+      if (!live) { live = true; rx = mx; ry = my; root.classList.add('has-cursor'); heat(e.target); }
+      if (!frame) frame = requestAnimationFrame(follow);
     }, { passive: true });
     document.addEventListener('pointerover', function (e) {
-      var hot = e.target.closest && e.target.closest('a, button, .slide, .card, .row, .car-track');
-      cur.classList.toggle('is-hot', !!hot);
+      if (e.target.nodeName === 'IFRAME') rest();
+      else if (live) heat(e.target);
     });
-    (function follow() {
-      rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
-      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-      requestAnimationFrame(follow);
-    })();
+    root.addEventListener('mouseleave', rest);
+    window.addEventListener('pointercancel', rest);
+    window.addEventListener('dragstart', rest);
+    window.addEventListener('pagehide', rest);
   }
 
   /* ----------------------------------------------------------- details */

@@ -211,6 +211,9 @@ html.is-pole { background: #ffffff; color-scheme: light; }
 .page-pole .cursor, .pi-on .cursor { mix-blend-mode: normal; }
 .page-pole .cursor-dot, .pi-on .cursor-dot { background: #0e0e0e; }
 .page-pole .cursor-ring, .pi-on .cursor-ring { border-color: #0e0e0e; }
+/* a thin light edge, unseen on white, keeps it visible over the black menu and photos */
+.page-pole .cursor-dot, .pi-on .cursor-dot { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9); }
+.page-pole .cursor-ring, .pi-on .cursor-ring { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9); }
 
 /* "Replay the scene", bottom right, level with the other poles */
 .pp-replay {
