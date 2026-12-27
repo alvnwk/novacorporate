@@ -37,6 +37,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/solipsism/auralys/"/>
   </url>
   <url>
+    <loc>https://novacorporate.eu/solipsism/kymea/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/solipsism/kymea/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/solipsism/kymea/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/solipsism/kymea/"/>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/fr/solipsism/kymea/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/solipsism/kymea/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/solipsism/kymea/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/solipsism/kymea/"/>
+  </url>
+  <url>
     <loc>https://novacorporate.eu/stoicism/escld/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/stoicism/escld/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/stoicism/escld/"/>
