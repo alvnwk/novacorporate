@@ -161,4 +161,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/equipe.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/team.html"/>
   </url>
+  <url>
+    <loc>https://novacorporate.eu/creation.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/creation.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/creation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/creation.html"/>
+  </url>
+  <url>
+    <loc>https://novacorporate.eu/fr/creation.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novacorporate.eu/creation.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://novacorporate.eu/fr/creation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://novacorporate.eu/creation.html"/>
+  </url>
 </urlset>

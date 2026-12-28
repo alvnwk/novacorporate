@@ -689,3 +689,7 @@ html[lang="fr"] .lens-text { line-height: 0.98; }
 @media (max-width: 374px) {
   .hd-nav a, .hd-nav button { padding: 0 4px; letter-spacing: 0; font-size: 9px; }
 }
+
+/* ---------------------------------- Creation button under Approach: usual size, plain cream */
+.make-cta { display: flex; justify-content: center; margin-top: clamp(32px, 6vh, 64px); }
+.make-cta .btn--solid { background: #f4f3ef; border-color: #f4f3ef; color: #0e0e0e; box-shadow: none; }
