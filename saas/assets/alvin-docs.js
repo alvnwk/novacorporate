@@ -21,12 +21,25 @@
 
   /* ------------------------------------------------------------- settings */
   const settingsItem = () => C.rows('doc_settings')[0];
+  /* Settings saved before the prices of 29/12/2026 (no "rev") kept a copy of every
+     starting value: the untouched ones are dropped, so that they follow the new ones. */
+  const REV = 2;
+  function upgrade(s) {
+    if (s.rev >= REV) return s;
+    const out = Object.assign({}, s);
+    Object.keys(T.previous).forEach((g) => {
+      if (!s[g]) return;
+      out[g] = Object.assign({}, s[g]);
+      Object.keys(T.previous[g]).forEach((k) => { if (out[g][k] === T.previous[g][k]) delete out[g][k]; });
+    });
+    return out;
+  }
   function config() {
-    const s = settingsItem() || {};
+    const s = upgrade(settingsItem() || {});
     return { biz: Object.assign({}, T.biz, s.biz), terms: Object.assign({}, T.terms, s.terms), prices: Object.assign({}, T.prices, s.prices), texts: Object.assign({}, T.texts, s.texts) };
   }
   async function saveSettings(patch) {
-    const it = settingsItem(), data = Object.assign({ title: 'Quote and contract settings' }, it ? C.clean(it) : {});
+    const it = settingsItem(), data = Object.assign({ title: 'Quote and contract settings' }, it ? upgrade(C.clean(it)) : {}, { rev: REV });
     Object.keys(patch).forEach((k) => { data[k] = Object.assign({}, data[k], patch[k]); });
     if (it) await C.update(it.id, data); else await C.create('doc_settings', data);
   }
@@ -124,6 +137,8 @@
     return { id: null, client: { type: 'pro', name: '', address: '', siret: '', rep: '', email: '', phone: '' }, project: o.project, date, valid_until: addDays(date, cfg.terms.validity), delay: cfg.terms.delay, deposit: cfg.terms.deposit, balance_days: cfg.terms.balance, lines: [line(Object.assign({}, o, { price: cfg.prices[o.key] }))] };
   }
   const isOffer = (l) => T.offers.some((o) => o.key === l.key);
+  const isAnim = (l) => T.animations.some((a) => a.key === l.key);
+  const includes = (offerKey, key) => { const o = T.offers.find((x) => x.key === offerKey); return !!o && o.includes.includes(key); };
 
   function renderEditor(view, id) {
     if (!E.draft || (E.draft.id || null) !== (id || null)) {
@@ -133,9 +148,11 @@
         const d = JSON.parse(JSON.stringify(q));
         E.draft = Object.assign(blank(), d, { client: Object.assign(blank().client, d.client), lines: d.lines.map(line) });
       } else E.draft = blank();
+      E.anims = E.draft.lines.some(isAnim);
     }
     const d = E.draft, c = d.client, cfg = config(), pro = c.type !== 'person';
-    const offer = d.lines.find(isOffer), known = {};
+    const offer = d.lines.find(isOffer), anims = d.lines.filter(isAnim).length, animIn = !!offer && includes(offer.key, 'animations'), known = {};
+    const from = N.fmtMoney0(Math.min(...T.sizes.map((z) => Number(cfg.prices[z.key]))));
     quotes().forEach((q) => { if (q.client && q.client.name && !(q.client.name in known)) known[q.client.name] = q.client; });
     const f = (name, label, o) => { o = o || {}; const v = o.client ? c[name] : d[name]; const at = `id="q-${name}" data-${o.client ? 'c' : 'f'}="${name}"`; return `<div class="field${o.wide ? ' span-2' : ''}"><label for="q-${name}">${label}${o.opt ? '<em>optional</em>' : ''}</label>${o.area ? `<textarea ${at} rows="2" placeholder="${esc(o.ph || '')}">${esc(v)}</textarea>` : `<input ${at} type="${o.type || 'text'}" value="${esc(v)}" placeholder="${esc(o.ph || '')}"${o.attrs || ''} autocomplete="off">`}${o.hint ? `<small class="hint">${o.hint}</small>` : ''}</div>`; };
     view.innerHTML = `
@@ -164,7 +181,13 @@
               <label class="offer"><input type="radio" name="q-offer" data-offer value=""${offer ? '' : ' checked'}><span><b>Custom</b><small>Write your own lines</small><em>—</em></span></label>
             </div>
             <h3 class="group-title mono" style="margin:20px 0 6px">Options</h3>
-            <div class="opt-grid">${T.options.map((o) => { const on = d.lines.some((l) => l.key === o.key); return `<label class="check"><input type="checkbox" data-opt="${o.key}"${on ? ' checked' : ''}><span class="check-box">${icon('check')}</span><span>${esc(o.name)}<small class="hint">${esc(N.fmtMoney(cfg.prices[o.key]))}${o.many ? ' each' : ''}</small></span></label>`; }).join('')}</div>
+            <div class="opt-grid">${T.options.map((o) => { const on = d.lines.some((l) => l.key === o.key), inc = !on && offer && includes(offer.key, o.key); return `<label class="check${inc ? ' is-inc' : ''}"><input type="checkbox" data-opt="${o.key}"${on || inc ? ' checked' : ''}${inc ? ' disabled' : ''}><span class="check-box">${icon('check')}</span><span>${esc(o.name)}<small class="hint">${inc ? (o.key === 'online' ? 'Included if the client takes a host and gives you access' : 'Included in this offer') : `${esc(N.fmtMoney(cfg.prices[o.key]))}${o.many ? ' each' : ''}`}</small></span></label>`; }).join('')}</div>
+            <div class="anim-head"><h3 class="group-title mono">Animations</h3><a class="btn btn-sm" href="${T.animationsUrl}" target="_blank" rel="noopener noreferrer">See the animations</a></div>
+            ${animIn && !anims ? '<p class="hint">Included in this offer</p>' : `
+            <details class="anims" data-anims${E.anims ? ' open' : ''}><summary><span>Choose animations</span><span class="hint">${anims ? `${anims} chosen` : `from ${from} each`}</span></summary>
+              <p class="hint">Paid once. Approximate prices: adjust them in the lines below if needed.</p>
+              <div class="opt-grid">${T.animations.map((a) => `<label class="check"><input type="checkbox" data-anim="${a.key}"${d.lines.some((l) => l.key === a.key) ? ' checked' : ''}><span class="check-box">${icon('check')}</span><span>${esc(a.name)}<small class="hint">${esc(N.fmtMoney0(cfg.prices[a.size]))}</small></span></label>`).join('')}</div>
+            </details>`}
           </section>
 
           <section class="card pad">
@@ -222,6 +245,7 @@
         const o = T.offers.find((x) => x.key === t.value), i = d.lines.findIndex(isOffer), old = i >= 0 && T.offers.find((x) => x.key === d.lines[i].key);
         if (i >= 0) d.lines.splice(i, 1);
         if (o) { d.lines.unshift(line(Object.assign({}, o, { price: cfg.prices[o.key] }))); if (!d.project || (old && d.project === old.project)) d.project = o.project; }
+        if (o) d.lines = d.lines.filter((l) => !o.includes.includes(l.key) && !(o.includes.includes('animations') && isAnim(l)));
         again(`[data-offer][value="${t.value}"]`);
       }
       if (t.dataset.opt) {
@@ -229,9 +253,16 @@
         if (t.checked) d.lines.push(line(Object.assign({}, o, { price: cfg.prices[o.key] }))); else d.lines = d.lines.filter((l) => l.key !== o.key);
         again(`[data-opt="${o.key}"]`);
       }
+      if (t.dataset.anim) {
+        const a = T.animations.find((x) => x.key === t.dataset.anim);
+        E.anims = true;
+        if (t.checked) d.lines.push(line(Object.assign({}, a, { price: cfg.prices[a.size] }))); else d.lines = d.lines.filter((l) => l.key !== a.key);
+        again(`[data-anim="${a.key}"]`);
+      }
     };
     view.onclick = async (e) => {
       if (e.target.closest('[data-cancel]')) { E.draft = null; return; }
+      if (e.target.closest('[data-anims] > summary')) E.anims = !e.target.closest('[data-anims]').open;
       const b = e.target.closest('[data-act]');
       if (!b) return;
       if (b.dataset.act === 'add-line') { d.lines.push(line({})); again(); view.querySelector(`#l-${d.lines[d.lines.length - 1].k}`).focus(); }
@@ -266,7 +297,7 @@
   const INK = [26, 26, 25];
   const mySign = () => { const s = (settingsItem() || {}).sign; return s && (s.path || s.img) ? s : null; };
   async function saveSign(sign) {
-    const it = settingsItem(), data = Object.assign({ title: 'Quote and contract settings' }, it ? C.clean(it) : {});
+    const it = settingsItem(), data = Object.assign({ title: 'Quote and contract settings' }, it ? upgrade(C.clean(it)) : {}, { rev: REV });
     if (sign) data.sign = sign; else delete data.sign;
     if (it) await C.update(it.id, data); else await C.create('doc_settings', data);
   }
@@ -543,7 +574,7 @@
     const cards = [
       ['biz', 'users', 'My details', kv('Address', String(cfg.biz.address).replace(/\n/g, ', ')) + kv('Phone', cfg.biz.phone) + kv('Email', cfg.biz.email) + kv('SIRET', cfg.biz.siret) + kv('Mediator', cfg.biz.mediator)],
       ['terms', 'calendar', 'Usual terms', kv('Quote valid for', `${cfg.terms.validity} days`) + kv('Delivery time', `${cfg.terms.delay} days`) + kv('Deposit', `${cfg.terms.deposit}%`) + kv('Balance paid within', `${cfg.terms.balance} days`)],
-      ['prices', 'wallet', 'Prices', T.offers.concat(T.options).map((o) => kv(esc(o.name), N.fmtMoney(cfg.prices[o.key]))).join('')],
+      ['prices', 'wallet', 'Prices', T.offers.concat(T.options, T.sizes).map((o) => kv(esc(o.name), N.fmtMoney(cfg.prices[o.key]))).join('')],
     ];
     const texts = [['quote', 'Conditions of the quote'], ['contract', 'Contract'], ['annex', 'Consumer page']];
     view.innerHTML = `
@@ -581,7 +612,7 @@
           { name: 'mediator', label: 'Consumer mediator', type: 'textarea', rows: 2, span: 2, hint: 'Name, address and website. Needed before working for individuals.' },
         ],
         terms: [num('validity', 'Quote valid for (days)', 1), num('delay', 'Delivery time (days)', 1), num('deposit', 'Deposit (%)'), num('balance', 'Balance paid within (days)')],
-        prices: T.offers.concat(T.options).map((o) => num(o.key, `${o.name} (€)`)),
+        prices: T.offers.concat(T.options, T.sizes).map((o) => num(o.key, `${o.name} (€)`)),
       }[k];
       N.formModal({ title: cards.find((x) => x[0] === k)[2], fields, values: cfg[k], onSubmit: async (v) => { if (k === 'terms' && v.deposit > 100) throw new Error('The deposit must be between 0 and 100%.'); await saveSettings({ [k]: v }); N.toast('Settings saved.'); C.route(); } });
     };

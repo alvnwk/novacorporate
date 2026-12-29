@@ -105,7 +105,9 @@
 
   function varsFor(q, contract, cfg) {
     const t = totals(q), b = cfg.biz, balanceDays = days(q.balance_days == null ? cfg.terms.balance : q.balance_days);
-    const signature = (optionKey(q, 'signature') ? T.signature.removed : T.signature.kept).replace('{prix_signature}', eur(cents(cfg.prices.signature)).replace(',00', ''));
+    /* The contract follows what the quote says: option chosen, or removal written in the offer. */
+    const inOffer = (q.lines || []).some((l) => T.offers.some((o) => o.key === l.key) && /retrait de la signature/i.test(l.desc || ''));
+    const signature = (optionKey(q, 'signature') ? T.signature.removed : inOffer ? T.signature.included : T.signature.kept).replace('{prix_signature}', eur(cents(cfg.prices.signature)).replace(',00', ''));
     return {
       adresse: b.address ? oneLine(b.address) : todo('votre adresse'),
       telephone: b.phone ? oneLine(b.phone) : todo('votre téléphone'),

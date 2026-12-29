@@ -13,27 +13,58 @@ window.NovaAlvin = {
     address: '', phone: '', mediator: '',
     email: 'contact@anowakowski.eu',
     siret: '134 676 741 00017',
-    vat: 'TVA non applicable, article L. 233-3 du CIBS (ancien article 293 B du CGI).',
+    vat: 'TVA non applicable, art. 293 B du CGI.',
   },
   terms: { validity: 30, delay: 7, deposit: 30, balance: 15 },
-  prices: { simple: 450, vitrine: 670, premium: 925, online: 45, signature: 75, language: 125, page: 90, retouche: 40 },
+  /* Prices published on anowakowski.eu (Services → Tarifs), checked on 2026-12-29. */
+  prices: { simple: 450, vitrine: 670, premium: 925, language: 125, page: 90, signature: 75, retouche: 60, online: 45, anim_s: 20, anim_m: 40, anim_l: 60 },
+  /* Earlier starting values: settings saved with them follow the new ones. */
+  previous: { prices: { retouche: 40 }, biz: { vat: 'TVA non applicable, article L. 233-3 du CIBS (ancien article 293 B du CGI).' } },
 
+  /* includes: options already part of the offer, so that they are never charged twice. */
   offers: [
-    { key: 'simple', name: 'Simple site', note: '2 pages, 1 language', project: 'Site simple', label: 'Site simple', desc: 'Deux pages maximum. Design épuré, adapté à l’image du client, lisible sur téléphone et sur ordinateur, lien de contact. Une langue et une série de retouches comprises.' },
-    { key: 'vitrine', name: 'Showcase site', note: '4 pages, 2 languages', project: 'Site vitrine', label: 'Site vitrine classique', desc: 'Quatre pages maximum : accueil, présentation, services, contact. Design adapté à l’image du client, lisible sur téléphone et sur ordinateur, lien de contact. Deux langues et deux séries de retouches comprises.' },
-    { key: 'premium', name: 'Premium site', note: '6 pages, 2 languages', project: 'Site premium', label: 'Site premium', desc: 'Six pages maximum. Design adapté à l’image du client, lisible sur téléphone et sur ordinateur, lien de contact, animations au défilement, mode nuit et couleurs au choix. Deux langues et trois séries de retouches comprises.' },
+    { key: 'simple', name: 'Simple site', note: '2 pages, 1 language, 1 round of changes', includes: [], project: 'Site simple', label: 'Site simple', desc: 'Deux pages maximum, hors mentions légales. Design épuré, adapté à l’image du client, lisible sur téléphone et sur ordinateur, lien de contact. Une langue et une série de retouches comprises.' },
+    { key: 'vitrine', name: 'Showcase site', note: '4 pages, 2 languages, 2 rounds of changes', includes: ['online'], project: 'Site vitrine', label: 'Site vitrine classique', desc: 'Quatre pages maximum, hors mentions légales : accueil, présentation, services, contact. Design adapté à l’image du client, lisible sur téléphone et sur ordinateur, lien de contact. Deux langues et deux séries de retouches comprises. Mise en ligne comprise si le client souscrit à un hébergeur et y laisse l’accès au prestataire.' },
+    { key: 'premium', name: 'Premium site', note: '6 pages, 2 languages, 3 rounds of changes', includes: ['signature', 'online', 'animations'], project: 'Site premium', label: 'Site premium', desc: 'Six pages maximum, hors mentions légales. Design adapté à l’image du client, lisible sur téléphone et sur ordinateur, lien de contact, animations, mode nuit et couleurs au choix. Retrait de la signature du prestataire compris. Deux langues et trois séries de retouches comprises. Mise en ligne comprise si le client souscrit à un hébergeur et y laisse l’accès au prestataire.' },
   ],
   options: [
-    { key: 'online', name: 'Going online and hosting help', label: 'Mise en ligne et aide à l’hébergement', desc: 'Hors prix du nom de domaine et de l’hébergement, payés directement par le client.' },
-    { key: 'signature', name: 'Signature removed', label: 'Retrait de la signature en bas du site', desc: '' },
     { key: 'language', name: 'Extra language', many: true, label: 'Langue supplémentaire', desc: 'Traduction comprise.' },
     { key: 'page', name: 'Extra page', many: true, label: 'Page supplémentaire', desc: '' },
+    { key: 'signature', name: 'Signature removed', label: 'Retrait de la signature en bas du site', desc: '' },
     { key: 'retouche', name: 'Extra round of changes', many: true, label: 'Série de retouches supplémentaire', desc: '' },
+    { key: 'online', name: 'Going online and hosting help', label: 'Mise en ligne et aide à l’hébergement', desc: 'Hors prix du nom de domaine et de l’hébergement, payés directement par le client.' },
+  ],
+  /* The animations of anowakowski.eu/services/animations. The price depends on the
+     size and is an estimate: the exact amount is the one written on the quote. */
+  animationsUrl: 'https://anowakowski.eu/services/animations/',
+  sizes: [
+    { key: 'anim_s', name: 'Simple animation' },
+    { key: 'anim_m', name: 'Medium animation' },
+    { key: 'anim_l', name: 'Elaborate animation' },
+  ],
+  animations: [
+    { key: 'anim-confirmation', size: 'anim_s', name: 'Confirmation pulse', label: 'Animation : confirmation qui pulse', desc: 'Le bouton confirme que l’action a bien été prise en compte. Payée une seule fois.' },
+    { key: 'anim-grow', size: 'anim_m', name: 'Grow in place', label: 'Animation : agrandissement', desc: 'L’élément s’ouvre au lieu d’être remplacé. Payée une seule fois.' },
+    { key: 'anim-icon', size: 'anim_s', name: 'Morphing icon', label: 'Animation : icône qui se transforme', desc: 'Une icône devient une autre dans un léger flou. Payée une seule fois.' },
+    { key: 'anim-listend', size: 'anim_s', name: 'Elastic list end', label: 'Animation : fin de liste élastique', desc: 'La liste dépasse un peu puis revient, comme sur un téléphone. Payée une seule fois.' },
+    { key: 'anim-reveal', size: 'anim_s', name: 'Image reveal', label: 'Animation : image révélée', desc: 'La photo apparaît derrière un volet. Payée une seule fois.' },
+    { key: 'anim-focus', size: 'anim_s', name: 'Single focal point', label: 'Animation : un seul point d’attention', desc: 'Le fond s’efface quand une fenêtre s’ouvre. Payée une seule fois.' },
+    { key: 'anim-heart', size: 'anim_l', name: 'Liquid heart', label: 'Animation : cœur liquide', desc: 'Le cœur se remplit comme un verre. Payée une seule fois.' },
+    { key: 'anim-magnet', size: 'anim_m', name: 'Magnetic button', label: 'Animation : bouton magnétique', desc: 'Le bouton suit légèrement la souris. Payée une seule fois.' },
+    { key: 'anim-switch', size: 'anim_s', name: 'Elastic switch', label: 'Animation : interrupteur élastique', desc: 'Le bouton s’étire puis se cale. Payée une seule fois.' },
+    { key: 'anim-menu', size: 'anim_m', name: 'Menu from its button', label: 'Animation : menu qui sort du bouton', desc: 'Le menu s’ouvre depuis l’endroit où l’on a cliqué. Payée une seule fois.' },
+    { key: 'anim-search', size: 'anim_m', name: 'Expanding search', label: 'Animation : recherche qui se déplie', desc: 'La loupe se déroule en champ de recherche. Payée une seule fois.' },
+    { key: 'anim-progress', size: 'anim_l', name: 'Button to progress bar', label: 'Animation : bouton devenu barre', desc: 'Le bouton se change en barre de chargement, puis revient. Payée une seule fois.' },
+    { key: 'anim-skeleton', size: 'anim_m', name: 'Skeleton loading', label: 'Animation : chargement en squelette', desc: 'La forme de la page s’affiche avant son contenu. Payée une seule fois.' },
+    { key: 'anim-selector', size: 'anim_m', name: 'Trailing selector', label: 'Animation : sélecteur à deux temps', desc: 'La pastille glisse, suivie de son ombre. Payée une seule fois.' },
+    { key: 'anim-bubble', size: 'anim_l', name: 'Tilting bubble', label: 'Animation : bulle qui penche', desc: 'La valeur du curseur s’incline selon la vitesse. Payée une seule fois.' },
+    { key: 'anim-bounce', size: 'anim_m', name: 'Elastic bounce', label: 'Animation : rebond élastique', desc: 'L’élément déplacé revient à sa place en rebondissant. Payée une seule fois.' },
   ],
 
   signature: {
     kept: 'Une signature discrète du prestataire figure en bas du site. Le client ne peut pas la retirer sans avoir choisi l’option de retrait ({prix_signature}).',
     removed: 'Le client a choisi l’option de retrait : aucune signature du prestataire ne figure en bas du site.',
+    included: 'Le retrait de la signature est compris dans l’offre : aucune signature du prestataire ne figure en bas du site.',
   },
 
   texts: {

@@ -1435,6 +1435,17 @@ body:not(:has(.auth)) {
 .offer input:checked + span { background: var(--pill); color: var(--pill-ink); }
 .offer input:checked + span small { color: inherit; opacity: 0.75; }
 .offer input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.anim-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 8px; }
+.anim-head .group-title { margin: 0; padding: 0; }
+.anims > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 16px; border-radius: 14px; background: var(--field); cursor: pointer; font-weight: 500; list-style: none; }
+.anims > summary::-webkit-details-marker { display: none; }
+.anims > summary::after { content: '+'; margin-left: 2px; color: var(--mute); }
+.anims[open] > summary::after { content: '–'; }
+.anims > summary > .hint { margin-left: auto; }
+.anims > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.anims > p { margin: 12px 0 8px; }
+.check.is-inc { cursor: default; }
+.check.is-inc .check-box { opacity: 0.45; }
 .opt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; }
 .qline { display: grid; grid-template-columns: minmax(0, 1fr) 92px 124px 38px; gap: 8px 10px; align-items: end; padding: 14px 0; border-top: 1px solid var(--line); }
 .qline .icon-btn { margin-bottom: 2px; }
