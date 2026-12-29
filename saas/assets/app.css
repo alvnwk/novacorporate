@@ -1502,7 +1502,7 @@ body:not(:has(.auth)) {
 .pp-sign { margin-top: 32px; }
 .pp-sign > div { border-top: 1px solid #dedbd3; padding-top: 12px; min-height: 112px; }
 .pp-sign b, .pp-sign small { display: block; }
-.pp-sign img { display: block; max-width: min(100%, 200px); max-height: 66px; margin-top: 20px; }
+.pp-sign :is(img, .sg) { display: block; width: auto; height: auto; max-width: min(100%, 200px); max-height: 66px; margin-top: 20px; }
 /* my signature: always black ink on white */
 .sign-pad { position: relative; background: #fff; border: 1px solid #d5d5da; border-radius: 16px; overflow: hidden; }
 .sign-pad canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
@@ -1511,7 +1511,7 @@ body:not(:has(.auth)) {
 .sign-tools label { cursor: pointer; }
 .sign-tools label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sign-view { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 14px; display: grid; place-items: center; }
-.sign-view img { max-width: min(100%, 260px); max-height: 90px; }
+.sign-view :is(img, .sg) { width: auto; height: auto; max-width: min(100%, 260px); max-height: 90px; }
 .sign-ok { display: flex; align-items: center; gap: 8px; }
 .sign-ok .i { width: 16px; height: 16px; flex: none; }
 @container (max-width: 520px) {

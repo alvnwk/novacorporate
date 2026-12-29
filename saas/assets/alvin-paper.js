@@ -74,8 +74,15 @@
     };
   }
   /* The provider's half of the signature block: the hint, or the date and the signature. */
+  /* A signature is a vector drawing { w, h, path } (or a picture, for the first ones). */
+  const okPath = (s) => !!s && s.w > 0 && s.h > 0 && /^(M-?[\d.]+ -?[\d.]+(C(-?[\d.]+ ?){6})+Z)+$/.test(s.path || '');
+  const okImg = (s) => !!s && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(s.img || '');
+  function signHtml(s) {
+    if (okPath(s)) return `<svg class="sg" viewBox="0 0 ${Number(s.w)} ${Number(s.h)}" width="${Number(s.w)}" height="${Number(s.h)}" role="img" aria-label="Signature"><path d="${s.path}" fill="#1a1a19" fill-rule="evenodd"/></svg>`;
+    return okImg(s) ? `<img src="${esc(s.img)}" alt="Signature">` : '';
+  }
   function mine(signed, hint) {
-    if (!signed || !/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(signed.img || '')) return ['Le prestataire', hint];
+    if (!okPath(signed) && !okImg(signed)) return ['Le prestataire', hint];
     const place = oneLine(signed.place);
     return ['Le prestataire', `${place ? `À ${place}, le` : 'Le'} ${frDate(signed.date)}`, signed];
   }
@@ -148,7 +155,7 @@
       case 'check': return `<p class="pp-check">${inline(b.text)}</p>`;
       case 'gap': return '<div class="pp-gap"></div>';
       case 'box': return `<div class="pp-form">${b.lines.map((l) => `<p>${inline(l)}</p>`).join('')}</div>`;
-      case 'sign': return `<div class="pp-two pp-sign">${b.cols.map(([a, c, sg]) => `<div><b>${esc(a)}</b><small>${esc(typo(c))}</small>${sg ? `<img src="${esc(sg.img)}" alt="Signature">` : ''}</div>`).join('')}</div>`;
+      case 'sign': return `<div class="pp-two pp-sign">${b.cols.map(([a, c, sg]) => `<div><b>${esc(a)}</b><small>${esc(typo(c))}</small>${sg ? signHtml(sg) : ''}</div>`).join('')}</div>`;
       default: return `<p>${inline(b.text)}</p>`;
     }
   }
@@ -267,6 +274,14 @@
 
     const hair = (x1, x2, yy) => { d.setDrawColor(LINE); d.setLineWidth(0.2); d.line(x1, yy, x2, yy); };
     const SIGN = 31;
+    function drawSign(sg, x, yy, k) {
+      d.setFillColor(INK);
+      sg.path.split('Z').filter(Boolean).forEach((loop) => {
+        const [start, ...curves] = loop.slice(1).split('C').map((c) => c.trim().split(' ').map((v, i) => (i % 2 ? yy : x) + Number(v) * k));
+        d.moveTo(...start); curves.forEach((c) => d.curveTo(...c)); d.close();
+      });
+      d.fillEvenOdd();
+    }
     /* Room a block needs so that the title before it is not left alone at the bottom of a page. */
     function keepOf(b, after) {
       if (!b) return 0;
@@ -366,7 +381,7 @@
           const x = L + i * (w + gap);
           hair(x, x + w, y);
           text(a, x, y + 5.4, { size: 9, bold: true }); text(typo(c), x, y + 9.6, { size: 8.4, color: MUTE });
-          if (sg) { const k = Math.min(52 / sg.w, 16 / sg.h); d.addImage(sg.img, 'PNG', x, y + 15, sg.w * k, sg.h * k); }
+          if (sg) { const k = Math.min(52 / sg.w, 16 / sg.h); if (okPath(sg)) drawSign(sg, x, y + 15, k); else d.addImage(sg.img, 'PNG', x, y + 15, sg.w * k, sg.h * k); }
         });
         y += SIGN;
       },
@@ -397,5 +412,5 @@
     return { file: d, name: `${doc.name}.pdf`, pages: n, replaced };
   }
 
-  window.NovaPaper = { charWidth, html, pdf, quoteDoc, contractDoc, totals, eur, cents, frDate };
+  window.NovaPaper = { charWidth, signHtml, html, pdf, quoteDoc, contractDoc, totals, eur, cents, frDate };
 })();

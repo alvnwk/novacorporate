@@ -264,30 +264,84 @@
 
   /* ======================================================== my signature */
   const INK = [26, 26, 25];
-  const mySign = () => { const s = (settingsItem() || {}).sign; return s && s.img ? s : null; };
+  const mySign = () => { const s = (settingsItem() || {}).sign; return s && (s.path || s.img) ? s : null; };
   async function saveSign(sign) {
     const it = settingsItem(), data = Object.assign({ title: 'Quote and contract settings' }, it ? C.clean(it) : {});
     if (sign) data.sign = sign; else delete data.sign;
     if (it) await C.update(it.id, data); else await C.create('doc_settings', data);
   }
-  /* Keeps the ink only, on a transparent background, cut to its edges. */
-  function trim(src) {
-    const w = src.width, h = src.height, px = src.getContext('2d').getImageData(0, 0, w, h).data;
-    let x0 = w, y0 = h, x1 = -1, y1 = -1;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 60) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    if (x1 - x0 < 12 && y1 - y0 < 12) return null;
-    const cw = x1 - x0 + 1, ch = y1 - y0 + 1, k = Math.min(1, 640 / cw, 260 / ch), out = document.createElement('canvas');
-    out.width = Math.max(1, Math.round(cw * k)); out.height = Math.max(1, Math.round(ch * k));
-    const g = out.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, x0, y0, cw, ch, 0, 0, out.width, out.height);
-    return { img: out.toDataURL('image/png'), w: out.width, h: out.height };
+  /* Turns the ink of a canvas into a vector drawing { w, h, path }: outline at half
+     opacity (marching squares), then few points joined by smooth curves. */
+  function trace(cv) {
+    const w = cv.width + 2, h = cv.height + 2, px = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+    const a = new Float32Array(w * h);
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) a[y * w + x] = px[((y - 1) * cv.width + x - 1) * 4 + 3] / 255 - 0.5;
+    for (let x = 0; x < w; x++) a[x] = a[(h - 1) * w + x] = -0.5;
+    for (let y = 0; y < h; y++) a[y * w] = a[y * w + w - 1] = -0.5;
+    /* each crossed cell gives segments between its edges; edge ids: 2 x cell (top side), 2 x cell + 1 (left side) */
+    const next = new Map(), at = (id) => {
+      const c = id >> 1, x = c % w, y = (c / w) | 0, v = a[c];
+      if (id & 1) { const u = a[c + w]; return [x, y + v / (v - u)]; }
+      const u = a[c + 1]; return [x + v / (v - u), y];
+    };
+    for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) {
+      const c = y * w + x, k = (a[c] > 0) | ((a[c + 1] > 0) << 1) | ((a[c + w + 1] > 0) << 2) | ((a[c + w] > 0) << 3);
+      if (!k || k === 15) continue;
+      const T0 = 2 * c, L0 = 2 * c + 1, R0 = 2 * (c + 1) + 1, B0 = 2 * (c + w);
+      ({ 1: [[L0, T0]], 2: [[T0, R0]], 3: [[L0, R0]], 4: [[R0, B0]], 5: [[L0, T0], [R0, B0]], 6: [[T0, B0]], 7: [[L0, B0]], 8: [[B0, L0]], 9: [[B0, T0]], 10: [[T0, R0], [B0, L0]], 11: [[B0, R0]], 12: [[R0, L0]], 13: [[R0, T0]], 14: [[T0, L0]] })[k].forEach(([p, q]) => next.set(p, q));
+    }
+    const loops = [];
+    while (next.size) {
+      const first = next.keys().next().value, pts = []; let id = first;
+      while (next.has(id)) { const n = next.get(id); next.delete(id); pts.push(at(id)); id = n; }
+      let area = 0; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; area += p[0] * q[1] - q[0] * p[1]; });
+      if (Math.abs(area) / 2 > 14) loops.push(pts);
+    }
+    if (!loops.length) return null;
+    const thin = (p, i, j, keep) => { /* Douglas-Peucker */
+      const stack = [[i, j]];
+      while (stack.length) {
+        const [s0, e0] = stack.pop(), A = p[s0], B = p[e0], dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy); let m = 0.3, k = -1;
+        for (let n = s0 + 1; n < e0; n++) { const t = len ? Math.max(0, Math.min(1, ((p[n][0] - A[0]) * dx + (p[n][1] - A[1]) * dy) / (len * len))) : 0, r = Math.hypot(p[n][0] - A[0] - t * dx, p[n][1] - A[1] - t * dy); if (r > m) { m = r; k = n; } }
+        if (k > 0) { keep[k] = 1; stack.push([s0, k], [k, e0]); }
+      }
+    };
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    const lines = loops.map((raw) => {
+      let p = raw;
+      for (let r = 0; r < 3; r++) p = p.map((c, i) => { const b = p[(i + p.length - 1) % p.length], n = p[(i + 1) % p.length]; return [(b[0] + 2 * c[0] + n[0]) / 4, (b[1] + 2 * c[1] + n[1]) / 4]; });
+      p.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+      let far = 0, best = 0; p.forEach((c, i) => { const r = Math.hypot(c[0] - p[0][0], c[1] - p[0][1]); if (r > best) { best = r; far = i; } });
+      const ring = p.concat([p[0]]), keep = new Uint8Array(ring.length); keep[0] = keep[far] = 1;
+      thin(ring, 0, far, keep); thin(ring, far, ring.length - 1, keep);
+      return p.filter((c, i) => keep[i]);
+    }).filter((p) => p.length > 2);
+    if (!lines.length || (x1 - x0 < 12 && y1 - y0 < 12)) return null;
+    const f = (v) => String(Math.round(v * 10) / 10), P = (x, y) => `${f(x - x0)} ${f(y - y0)}`;
+    const path = lines.map((p) => {
+      const n = p.length, dir = p.map((c, i) => {
+        const b = p[(i + n - 1) % n], e = p[(i + 1) % n], l1 = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1, l2 = Math.hypot(e[0] - c[0], e[1] - c[1]) || 1;
+        const u = [(c[0] - b[0]) / l1, (c[1] - b[1]) / l1], v = [(e[0] - c[0]) / l2, (e[1] - c[1]) / l2];
+        if (u[0] * v[0] + u[1] * v[1] < 0.55) return null; /* a real corner stays sharp */
+        const tx = u[0] * l1 + v[0] * l2, ty = u[1] * l1 + v[1] * l2, t = Math.hypot(tx, ty) || 1;
+        return [tx / t, ty / t];
+      });
+      return `M${P(...p[0])}` + p.map((c, i) => {
+        /* handles are shortened so that a curve never leaves its chord by more than about half a pixel */
+        const k = (i + 1) % n, e = p[k], l = Math.hypot(e[0] - c[0], e[1] - c[1]) || 1, u = [(e[0] - c[0]) / l, (e[1] - c[1]) / l];
+        const [s1, s2] = [dir[i], dir[k]].map((t) => { const d = t || u, m = Math.min(l / 3, 0.7 / (Math.abs(d[0] * u[1] - d[1] * u[0]) + 1e-6)); return [d[0] * m, d[1] * m]; });
+        return `C${P(c[0] + s1[0], c[1] + s1[1])} ${P(e[0] - s2[0], e[1] - s2[1])} ${P(...e)}`;
+      }).join('') + 'Z';
+    }).join('');
+    return { w: Math.ceil(x1 - x0), h: Math.ceil(y1 - y0), path };
   }
   /* A photo or a scan: the paper becomes transparent, the ink becomes black. */
   async function fromFile(file) {
     const url = URL.createObjectURL(file), im = new Image();
     try { im.src = url; await im.decode(); } catch (e) { throw new Error('This image cannot be read. Use a PNG or JPG file.'); } finally { URL.revokeObjectURL(url); }
-    const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    const k = Math.min(4, 1400 / Math.max(im.naturalWidth, im.naturalHeight, 1)), c = document.createElement('canvas');
     c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
-    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, c.width, c.height);
+    const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height);
     const data = g.getImageData(0, 0, c.width, c.height), p = data.data, n = p.length / 4, lum = new Float32Array(n), hist = new Uint32Array(256);
     let clear = 0;
     for (let i = 0; i < n; i++) { if (p[i * 4 + 3] < 40) clear++; lum[i] = 0.299 * p[i * 4] + 0.587 * p[i * 4 + 1] + 0.114 * p[i * 4 + 2]; hist[Math.round(lum[i])]++; }
@@ -298,7 +352,7 @@
       for (let j = 0; j < 3; j++) p[i * 4 + j] = INK[j];
     }
     g.putImageData(data, 0, 0);
-    const out = trim(c);
+    const out = trace(c);
     if (!out) throw new Error('No signature was found in this image.');
     return out;
   }
@@ -319,7 +373,7 @@
     return N.modal({
       title: 'My signature', subtitle: 'Draw it below, or import a photo of your signature on white paper.', submit: 'Save', noFocus: true,
       body: `<div class="sign-pad"><canvas width="${W}" height="${H}" role="img" aria-label="Area to draw your signature"></canvas><span aria-hidden="true"></span></div>
-        <div class="sign-tools"><button class="btn btn-sm" type="button" data-clear>Clear</button><label class="btn btn-sm">${icon('upload')}Import an image<input type="file" accept="image/png,image/jpeg,image/webp" class="sr-only"></label></div>
+        <div class="sign-tools"><button class="btn btn-sm" type="button" data-clear>Clear</button><label class="btn btn-sm">${icon('upload')}Import an image<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="sr-only"></label></div>
         <p class="hint">Stored in the private database, never on the public site.</p>`,
       onOpen: (form) => {
         cv = form.querySelector('canvas'); g = cv.getContext('2d', { willReadFrequently: true });
@@ -334,27 +388,34 @@
           if (!f) return;
           err.hidden = true;
           try {
-            const got = await fromFile(f), im = new Image(); im.src = got.img; await im.decode();
+            const got = await fromFile(f), k = Math.min((W * 0.8) / got.w, (H * 0.8) / got.h);
             strokes = []; paint(); file = got;
-            const k = Math.min((W * 0.8) / got.w, (H * 0.8) / got.h); g.drawImage(im, (W - got.w * k) / 2, (H - got.h * k) / 2, got.w * k, got.h * k);
+            g.save(); g.translate((W - got.w * k) / 2, (H - got.h * k) / 2); g.scale(k, k); g.fill(new Path2D(got.path), 'evenodd'); g.restore();
           } catch (ex) { err.textContent = N.humanError(ex); err.hidden = false; }
         });
       },
       onSubmit: async () => {
-        const sign = file || (strokes.length ? trim(cv) : null);
+        const sign = file || (strokes.length ? trace(cv) : null);
         if (!sign) throw new Error('Draw your signature or import an image.');
         await saveSign(sign); N.toast('Signature saved.');
       },
     });
   }
+  /* A signature saved as a picture (first version) becomes a vector drawing. */
+  async function upgradeSign() {
+    const s = mySign();
+    if (!s || s.path) return;
+    try { await saveSign(await fromFile(await (await fetch(s.img)).blob())); } catch (e) { /* the picture still works */ }
+  }
   async function signDoc(kind, d) {
     const cfg = cfgOf(d), miss = missing(cfg, d, kind);
     if (miss.length && !(await N.confirm({ title: 'Some details are missing', text: `This document does not show ${listAnd(miss)}. Sign it anyway?`, submit: 'Sign it anyway', danger: false }))) return;
     if (!mySign() && !(await signaturePad())) return;
+    await upgradeSign();
     const town = String(cfg.biz.address || '').trim().split('\n').pop().replace(/^\s*\d{5}\s*/, '').trim();
     await N.formModal({
       title: kind === 'quote' ? 'Sign the quote' : 'Sign the contract', kicker: d.number, raw: 'kicker', small: true, submit: 'Sign',
-      intro: `<div class="sign-view"><img src="${esc(mySign().img)}" alt="My signature"></div>`,
+      intro: `<div class="sign-view">${Paper.signHtml(mySign())}</div>`,
       fields: [{ name: 'date', label: 'Signed on', type: 'date', required: true, span: 2 }].concat(kind === 'contract' ? [{ name: 'place', label: 'Signed at', required: true, span: 2 }] : []),
       values: { date: C.today(), place: town },
       onSubmit: async (v) => {
@@ -492,7 +553,7 @@
       <div class="set-grid">
         ${cards.map(([k, ic, t, body]) => `<section class="card pad"><div class="card-head"><h2 class="card-title">${icon(ic)}${t}</h2><button class="btn btn-sm" type="button" data-act="${k}" aria-label="Edit ${t.toLowerCase()}">Edit</button></div>${body}</section>`).join('')}
         <section class="card pad"><div class="card-head"><h2 class="card-title">${icon('sign')}My signature</h2><button class="btn btn-sm" type="button" data-sign="edit">${mySign() ? 'Replace' : 'Add'}</button></div>
-          ${mySign() ? `<div class="sign-view"><img src="${esc(mySign().img)}" alt="My signature"></div><button class="btn btn-sm btn-quiet-danger" type="button" data-sign="del">${icon('trash')}Delete</button>` : '<p class="hint">Draw it once: you can then sign each quote and contract in one click.</p>'}
+          ${mySign() ? `<div class="sign-view">${Paper.signHtml(mySign())}</div><button class="btn btn-sm btn-quiet-danger" type="button" data-sign="del">${icon('trash')}Delete</button>` : '<p class="hint">Draw it once: you can then sign each quote and contract in one click.</p>'}
         </section>
         <section class="card pad"><div class="card-head"><h2 class="card-title">${icon('note')}Texts</h2></div>
           ${texts.map(([k, l]) => `<p class="sum-l"><span>${l}${cfg.texts[k] !== T.texts[k] ? ' <span class="badge">Changed</span>' : ''}</span><button class="btn btn-sm" type="button" data-text="${k}" aria-label="Edit: ${l.toLowerCase()}">Edit</button></p>`).join('')}
