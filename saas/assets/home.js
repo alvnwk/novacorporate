@@ -167,7 +167,7 @@
   function projCard(P, i) {
     return `
       <a class="proj-card" data-p="${P.id}" href="${P.path}">
-        <div class="proj-top"><span class="proj-badge">${esc(P.mark)}</span><span class="mono">Workspace ${String(i + 1).padStart(2, '0')}</span></div>
+        <div class="proj-top"><span class="proj-badge">${N.projMark(P)}</span><span class="mono">Workspace ${String(i + 1).padStart(2, '0')}</span></div>
         <h3>${esc(P.name)}</h3>
         <p>${esc(P.tagline)}</p>
         <ul class="proj-meta" data-meta="${P.id}"><li>${icon('clock')}Loading…</li></ul>

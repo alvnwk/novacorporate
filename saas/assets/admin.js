@@ -39,7 +39,7 @@
           <section class="card pad">
             <div class="card-head"><h2 class="card-title">${icon('key')}How to give access</h2></div>
             <ol class="steps3">
-              <li><b>Add the person</b>Their email address and the workspaces they are allowed into (Auralys, ESCLD or both).</li>
+              <li><b>Add the person</b>Their email address and the workspaces they are allowed into.</li>
               <li><b>Send them the message</b>Button ${icon('copy')}: they go to the sign-in page, choose "First sign-in" and create their password.</li>
               <li><b>Close it whenever you want</b>Switch off a workspace or all access: the person loses access on their next click.</li>
             </ol>

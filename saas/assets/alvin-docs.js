@@ -1,0 +1,409 @@
+/* ==========================================================================
+   Alvin Nowakowski (EI) — pages "Quotes" and "Contracts" of /saas-alvin/.
+   Wording and prices: alvin-texts.js · preview and PDF: alvin-paper.js.
+   Stored as items: kind "quote", "contract" and one "doc_settings".
+   A draft always follows the current settings; once marked as sent, a document
+   keeps the wording and details it had that day (field "frozen").
+   ========================================================================== */
+(function () {
+  'use strict';
+  const N = window.Nova, T = window.NovaAlvin, Paper = window.NovaPaper;
+  const { esc, icon } = N;
+  const E = { draft: null, seq: 0 };
+  let C = null;
+
+  const Q_STATUS = [['draft', 'Draft'], ['sent', 'Sent'], ['accepted', 'Accepted'], ['declined', 'Declined']];
+  const C_STATUS = [['draft', 'Draft'], ['sent', 'Sent'], ['signed', 'Signed'], ['ended', 'Ended']];
+  const TONE = { accepted: ' badge--ok', signed: ' badge--ok', sent: ' badge--warn', declined: ' badge--danger' };
+
+  /* ------------------------------------------------------------- settings */
+  const settingsItem = () => C.rows('doc_settings')[0];
+  function config() {
+    const s = settingsItem() || {};
+    return { biz: Object.assign({}, T.biz, s.biz), terms: Object.assign({}, T.terms, s.terms), prices: Object.assign({}, T.prices, s.prices), texts: Object.assign({}, T.texts, s.texts) };
+  }
+  async function saveSettings(patch) {
+    const it = settingsItem(), data = Object.assign({ title: 'Quote and contract settings' }, it ? C.clean(it) : {});
+    Object.keys(patch).forEach((k) => { data[k] = Object.assign({}, data[k], patch[k]); });
+    if (it) await C.update(it.id, data); else await C.create('doc_settings', data);
+  }
+  const cfgOf = (doc) => doc.frozen || config();
+  const quotes = () => C.rows('quote').sort((a, b) => String(b.number).localeCompare(String(a.number)));
+  const contracts = () => C.rows('contract').sort((a, b) => String(b.number).localeCompare(String(a.number)));
+  const contractFor = (id) => contracts().find((c) => c.quote_id === id);
+  const paperOf = (kind, d) => (kind === 'quote' ? Paper.quoteDoc(d, cfgOf(d)) : Paper.contractDoc(d, cfgOf(d)));
+
+  /* -------------------------------------------------------------- helpers */
+  const addDays = (iso, n) => { const d = N.parseDay(iso); d.setDate(d.getDate() + (Number(n) || 0)); return N.isoDay(d); };
+  function nextNumber(kind, letter, date) {
+    const pre = `${letter}-${String(date).slice(0, 4)}-`;
+    const max = C.rows(kind).reduce((m, r) => (String(r.number).startsWith(pre) ? Math.max(m, parseInt(String(r.number).slice(pre.length), 10) || 0) : m), 0);
+    return pre + String(max + 1).padStart(3, '0');
+  }
+  const money = (cents) => N.fmtMoney(cents / 100);
+  const expired = (q) => q.status === 'sent' && q.valid_until && q.valid_until < C.today();
+  function badge(d, list) {
+    if (expired(d)) return '<span class="badge badge--danger">Expired</span>';
+    return `<span class="badge${TONE[d.status] || ''}">${esc((list.find((s) => s[0] === d.status) || list[0])[1])}</span>`;
+  }
+  const crumb = (page, last) => `<p class="crumb mono">${esc(C.P.name)} <span>/</span> <a href="#${page}">${N.cap(page)}</a> <span>/</span> ${esc(last)}</p>`;
+  const titleFor = (number, client) => `${number} · ${client || 'No name'}`;
+  const settingsBtn = () => `<a class="btn" href="#quotes/settings">${icon('sliders')}Settings</a>`;
+
+  function missing(cfg, d, kind) {
+    const out = [];
+    if (!cfg.biz.address) out.push('your address');
+    if (!cfg.biz.phone) out.push('your phone number');
+    if (kind === 'contract' && d && d.annex && !cfg.biz.mediator) out.push('the consumer mediator');
+    const c = d && (kind === 'contract' ? d.quote.client : d.client);
+    if (c && !c.address) out.push('the client’s address');
+    return out;
+  }
+  const listAnd = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+  function notice(list) {
+    return list.length ? `<div class="card doc-note">${icon('alert')}<p>Missing on this document: <b>${esc(listAnd(list))}</b>. ${list.some((x) => x.startsWith('your') || x.includes('mediator')) ? '<a href="#quotes/settings">Fill in the settings</a>' : ''}</p></div>` : '';
+  }
+
+  /* ================================================================= lists */
+  function listPage(view, o) {
+    const all = o.all, sums = o.sums ? o.sums(all) : '';
+    view.innerHTML = `
+      ${C.head(o.title, sums || C.plural(all.length, o.one), `${settingsBtn()}${all.length || o.canAdd ? C.addBtn(o.add) : ''}`)}
+      <section class="card pad">
+        ${all.length ? `<div class="rows">${all.map((d) => `
+          <div class="row">
+            <span class="doc-ico">${icon(o.icon)}</span>
+            <button class="row-main" type="button" data-act="open" data-id="${d.id}"><b>${esc(o.client(d).name || 'No name')}</b><small>${esc(d.number)} · ${esc(N.fmtDate(d.date))}${o.quote(d).project ? ' · ' + esc(o.quote(d).project) : ''}</small></button>
+            <span class="doc-amount">${esc(money(Paper.totals(o.quote(d)).total))}</span>
+            ${badge(d, o.status)}
+          </div>`).join('')}</div>` : o.empty}
+      </section>`;
+    view.onclick = (e) => {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      if (b.dataset.act === 'open') C.go(`${o.page}/${b.dataset.id}`);
+      if (b.dataset.act === 'add') o.onAdd();
+    };
+  }
+
+  function renderQuotes(view, ctx) {
+    C = ctx;
+    const sub = C.sub();
+    if (sub === 'settings') return renderSettings(view);
+    if (sub === 'new' || /\/edit$/.test(sub)) return renderEditor(view, sub === 'new' ? null : sub.replace(/\/edit$/, ''));
+    if (sub) { const q = quotes().find((x) => x.id === sub); if (q) return renderDoc(view, 'quote', q); return C.go('quotes'); }
+    listPage(view, {
+      title: 'Quotes', one: 'quote', page: 'quotes', icon: 'file', all: quotes(), status: Q_STATUS, add: 'New quote', canAdd: false,
+      client: (q) => q.client || {}, quote: (q) => q,
+      sums: (all) => { const wait = all.filter((q) => q.status === 'sent' && !expired(q)); return `${C.plural(all.length, 'quote')}${wait.length ? ` · ${esc(money(wait.reduce((s, q) => s + Paper.totals(q).total, 0)))} waiting for an answer` : ''}`; },
+      empty: C.empty('file', 'No quotes yet', 'Choose an offer, its options and the client: the quote is written for you, ready to save as a PDF.', C.addBtn('Create the first quote')),
+      onAdd: () => { E.draft = null; C.go('quotes/new'); },
+    });
+  }
+
+  function renderContracts(view, ctx) {
+    C = ctx;
+    const sub = C.sub();
+    if (sub) { const c = contracts().find((x) => x.id === sub); if (c) return renderDoc(view, 'contract', c); return C.go('contracts'); }
+    const ready = quotes().filter((q) => ['sent', 'accepted'].includes(q.status) && !contractFor(q.id));
+    listPage(view, {
+      title: 'Contracts', one: 'contract', page: 'contracts', icon: 'sign', all: contracts(), status: C_STATUS, add: 'New contract', canAdd: false,
+      client: (c) => c.quote.client || {}, quote: (c) => c.quote,
+      empty: C.empty('sign', 'No contracts yet', ready.length ? 'A contract is written from a quote that was sent or accepted.' : 'A contract is written from a quote. Create a quote first, then mark it as sent or accepted.', ready.length ? C.addBtn('Create a contract') : '<a class="btn" href="#quotes">Open quotes</a>'),
+      onAdd: () => (ready.length ? newContract(ready) : N.toast('First mark a quote as sent or accepted.', 'error')),
+    });
+  }
+
+  /* ======================================================== quote editor */
+  const line = (o) => ({ k: ++E.seq, key: o.key || '', label: o.label || '', desc: o.desc || '', qty: o.qty == null ? 1 : o.qty, price: o.price == null ? '' : o.price });
+  function blank() {
+    const cfg = config(), date = C.today(), o = T.offers[1];
+    return { id: null, client: { type: 'pro', name: '', address: '', siret: '', rep: '', email: '', phone: '' }, project: o.project, date, valid_until: addDays(date, cfg.terms.validity), delay: cfg.terms.delay, deposit: cfg.terms.deposit, balance_days: cfg.terms.balance, lines: [line(Object.assign({}, o, { price: cfg.prices[o.key] }))] };
+  }
+  const isOffer = (l) => T.offers.some((o) => o.key === l.key);
+
+  function renderEditor(view, id) {
+    if (!E.draft || (E.draft.id || null) !== (id || null)) {
+      if (id) {
+        const q = quotes().find((x) => x.id === id);
+        if (!q || q.status !== 'draft') return C.go(q ? `quotes/${id}` : 'quotes');
+        const d = JSON.parse(JSON.stringify(q));
+        E.draft = Object.assign(blank(), d, { client: Object.assign(blank().client, d.client), lines: d.lines.map(line) });
+      } else E.draft = blank();
+    }
+    const d = E.draft, c = d.client, cfg = config(), pro = c.type !== 'person';
+    const offer = d.lines.find(isOffer), known = {};
+    quotes().forEach((q) => { if (q.client && q.client.name && !(q.client.name in known)) known[q.client.name] = q.client; });
+    const f = (name, label, o) => { o = o || {}; const v = o.client ? c[name] : d[name]; const at = `id="q-${name}" data-${o.client ? 'c' : 'f'}="${name}"`; return `<div class="field${o.wide ? ' span-2' : ''}"><label for="q-${name}">${label}${o.opt ? '<em>optional</em>' : ''}</label>${o.area ? `<textarea ${at} rows="2" placeholder="${esc(o.ph || '')}">${esc(v)}</textarea>` : `<input ${at} type="${o.type || 'text'}" value="${esc(v)}" placeholder="${esc(o.ph || '')}"${o.attrs || ''} autocomplete="off">`}${o.hint ? `<small class="hint">${o.hint}</small>` : ''}</div>`; };
+    view.innerHTML = `
+      ${crumb('quotes', d.id ? d.number : 'New quote')}
+      <div class="page-head"><div><h1 class="page-title">${d.id ? `Edit ${esc(d.number)}` : 'New quote'}</h1><p class="page-sub">The document itself is written in French.</p></div></div>
+      <div class="cols cols--side doc-edit">
+        <div class="stack builder">
+          <section class="card pad">
+            <div class="card-head"><h2 class="card-title">${icon('users')}Client</h2></div>
+            <div class="form-grid">
+              ${Object.keys(known).length && !d.id ? `<div class="field span-2"><label for="q-known">Existing client</label><select id="q-known" data-known><option value="">New client</option>${Object.keys(known).sort().map((k) => `<option${k === c.name ? ' selected' : ''}>${esc(k)}</option>`).join('')}</select></div>` : ''}
+              <div class="field span-2"><span class="label">Type</span><div class="segctl" role="radiogroup" aria-label="Type of client">
+                <label><input type="radio" name="q-type" data-type value="pro"${pro ? ' checked' : ''}><span>Business or association</span></label>
+                <label><input type="radio" name="q-type" data-type value="person"${pro ? '' : ' checked'}><span>Individual</span></label></div></div>
+              ${f('name', pro ? 'Name of the business' : 'First and last name', { client: 1, wide: 1 })}
+              ${f('address', 'Address', { client: 1, wide: 1, area: 1, ph: 'Street\nPostcode and town' })}
+              ${pro ? f('siret', 'SIRET', { client: 1, opt: 1 }) + f('rep', 'Represented by', { client: 1, opt: 1, ph: 'Name, position' }) : ''}
+              ${f('email', 'Email', { client: 1, opt: 1, type: 'email' })}${f('phone', 'Phone', { client: 1, opt: 1, type: 'tel' })}
+            </div>
+          </section>
+
+          <section class="card pad">
+            <div class="card-head"><h2 class="card-title">${icon('grid')}Offer</h2></div>
+            <div class="offer-grid" role="radiogroup" aria-label="Offer">${T.offers.map((o) => `
+              <label class="offer"><input type="radio" name="q-offer" data-offer value="${o.key}"${offer && offer.key === o.key ? ' checked' : ''}><span><b>${esc(o.name)}</b><small>${esc(o.note)}</small><em>${esc(N.fmtMoney0 ? N.fmtMoney0(cfg.prices[o.key]) : N.fmtMoney(cfg.prices[o.key]))}</em></span></label>`).join('')}
+              <label class="offer"><input type="radio" name="q-offer" data-offer value=""${offer ? '' : ' checked'}><span><b>Custom</b><small>Write your own lines</small><em>—</em></span></label>
+            </div>
+            <h3 class="group-title mono" style="margin:20px 0 6px">Options</h3>
+            <div class="opt-grid">${T.options.map((o) => { const on = d.lines.some((l) => l.key === o.key); return `<label class="check"><input type="checkbox" data-opt="${o.key}"${on ? ' checked' : ''}><span class="check-box">${icon('check')}</span><span>${esc(o.name)}<small class="hint">${esc(N.fmtMoney(cfg.prices[o.key]))}${o.many ? ' each' : ''}</small></span></label>`; }).join('')}</div>
+          </section>
+
+          <section class="card pad">
+            <div class="card-head"><h2 class="card-title">${icon('list')}Lines of the quote</h2></div>
+            <p class="hint" style="margin:-6px 0 14px">Filled in by your choices above. You can change every text, quantity and price.</p>
+            ${d.lines.map((l) => `
+              <div class="qline" data-k="${l.k}">
+                <div class="field qline-l"><label for="l-${l.k}">Service</label><input id="l-${l.k}" data-l="label" value="${esc(l.label)}"></div>
+                <div class="field"><label for="n-${l.k}">Quantity</label><input id="n-${l.k}" data-l="qty" type="number" min="0" step="any" inputmode="decimal" value="${esc(l.qty)}"></div>
+                <div class="field"><label for="p-${l.k}">Unit price (€)</label><input id="p-${l.k}" data-l="price" type="number" step="0.01" inputmode="decimal" value="${esc(l.price)}"></div>
+                <button class="icon-btn danger" type="button" data-act="del-line" aria-label="Remove ${esc(l.label || 'this line')}" title="Remove">${icon('trash')}</button>
+                <div class="field qline-d"><textarea data-l="desc" rows="2" aria-label="Description" placeholder="Description (optional)">${esc(l.desc)}</textarea></div>
+              </div>`).join('') || '<p class="muted">No lines yet.</p>'}
+            <button class="btn" type="button" data-act="add-line">${icon('plus')}Add a line</button>
+          </section>
+
+          <section class="card pad">
+            <div class="card-head"><h2 class="card-title">${icon('calendar')}Terms</h2></div>
+            <div class="form-grid">
+              ${f('project', 'Project', { wide: 1 })}
+              ${f('date', 'Date', { type: 'date' })}${f('valid_until', 'Valid until', { type: 'date' })}
+              ${f('delay', 'Delivery time (days)', { type: 'number', attrs: ' min="1" step="1"', hint: 'Allow more during your exams.' })}
+              ${f('deposit', 'Deposit (%)', { type: 'number', attrs: ' min="0" max="100" step="1"' })}
+              ${f('balance_days', 'Days to pay the balance', { type: 'number', attrs: ' min="0" step="1"', hint: 'Used in the contract.' })}
+            </div>
+          </section>
+        </div>
+        <aside class="card pad doc-sum">
+          <div data-sum></div>
+          <p class="form-error" role="alert" data-err hidden></p>
+          <button class="btn btn-primary" type="button" data-act="save">${d.id ? 'Save the quote' : 'Create the quote'}</button>
+          <a class="btn" href="#quotes${d.id ? '/' + d.id : ''}" data-cancel>Cancel</a>
+        </aside>
+      </div>`;
+
+    const sum = () => { const t = Paper.totals(d); view.querySelector('[data-sum]').innerHTML = `<p class="kpi-label">Total</p><p class="kpi-value">${esc(money(t.total))}</p><p class="sum-l"><span>Deposit</span><b>${esc(money(t.deposit))}</b></p><p class="sum-l"><span>Balance</span><b>${esc(money(t.balance))}</b></p>`; };
+    const again = (focus) => { const y = window.scrollY; renderEditor(view, id); window.scrollTo(0, y); const el = focus && view.querySelector(focus); if (el) el.focus({ preventScroll: true }); };
+    sum();
+
+    view.oninput = (e) => {
+      const t = e.target;
+      if (t.dataset.c) c[t.dataset.c] = t.value;
+      if (t.dataset.f) {
+        d[t.dataset.f] = t.value;
+        if (t.dataset.f === 'date' && t.value) { d.valid_until = addDays(t.value, cfg.terms.validity); view.querySelector('#q-valid_until').value = d.valid_until; }
+      }
+      if (t.dataset.l) { const l = d.lines.find((x) => x.k === Number(t.closest('[data-k]').dataset.k)); if (l) l[t.dataset.l] = t.value; }
+      sum();
+    };
+    view.onchange = (e) => {
+      const t = e.target;
+      if (t.dataset.known != null) { Object.assign(c, blank().client, known[t.value] || {}); again('#q-known'); }
+      if (t.dataset.type != null) { c.type = t.value; again(`[data-type][value="${t.value}"]`); }
+      if (t.dataset.offer != null) {
+        const o = T.offers.find((x) => x.key === t.value), i = d.lines.findIndex(isOffer), old = i >= 0 && T.offers.find((x) => x.key === d.lines[i].key);
+        if (i >= 0) d.lines.splice(i, 1);
+        if (o) { d.lines.unshift(line(Object.assign({}, o, { price: cfg.prices[o.key] }))); if (!d.project || (old && d.project === old.project)) d.project = o.project; }
+        again(`[data-offer][value="${t.value}"]`);
+      }
+      if (t.dataset.opt) {
+        const o = T.options.find((x) => x.key === t.dataset.opt);
+        if (t.checked) d.lines.push(line(Object.assign({}, o, { price: cfg.prices[o.key] }))); else d.lines = d.lines.filter((l) => l.key !== o.key);
+        again(`[data-opt="${o.key}"]`);
+      }
+    };
+    view.onclick = async (e) => {
+      if (e.target.closest('[data-cancel]')) { E.draft = null; return; }
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      if (b.dataset.act === 'add-line') { d.lines.push(line({})); again(); view.querySelector(`#l-${d.lines[d.lines.length - 1].k}`).focus(); }
+      if (b.dataset.act === 'del-line') { const k = Number(b.closest('[data-k]').dataset.k); d.lines = d.lines.filter((l) => l.k !== k); again(); }
+      if (b.dataset.act === 'save') {
+        const err = view.querySelector('[data-err]'), fail = (m, sel) => { err.textContent = m; err.hidden = false; const el = sel && view.querySelector(sel); if (el) el.focus(); };
+        err.hidden = true;
+        if (!c.name.trim()) return fail('Enter the client’s name.', '#q-name');
+        if (!d.lines.length) return fail('Add at least one line.');
+        const bad = d.lines.find((l) => !String(l.label).trim() || l.price === '' || isNaN(Number(l.price)) || !(Number(l.qty) > 0));
+        if (bad) return fail('Each line needs a service, a quantity and a price.', `#${!String(bad.label).trim() ? 'l' : bad.price === '' || isNaN(Number(bad.price)) ? 'p' : 'n'}-${bad.k}`);
+        if (Paper.totals(d).total < 0) return fail('The total cannot be negative.');
+        if (!d.date || !d.valid_until) return fail('Enter the date and the end of validity.', d.date ? '#q-valid_until' : '#q-date');
+        if (d.valid_until < d.date) return fail('The quote must be valid until a later date.', '#q-valid_until');
+        if (!(Number(d.delay) >= 1)) return fail('Enter the delivery time, in days.', '#q-delay');
+        const dep = Number(d.deposit); if (d.deposit === '' || !(dep >= 0 && dep <= 100)) return fail('The deposit must be between 0 and 100%.', '#q-deposit');
+        if (d.balance_days === '' || !(Number(d.balance_days) >= 0)) return fail('Enter the number of days to pay the balance.', '#q-balance_days');
+        const client = {}; Object.keys(c).forEach((k) => { client[k] = String(c[k] || '').trim(); });
+        if (client.type === 'person') { client.siret = ''; client.rep = ''; }
+        const number = d.number || nextNumber('quote', 'D', d.date);
+        const data = { title: titleFor(number, client.name), number, status: 'draft', client, project: String(d.project || '').trim(), date: d.date, valid_until: d.valid_until, delay: Number(d.delay), deposit: dep, balance_days: Number(d.balance_days), lines: d.lines.map((l) => ({ key: l.key, label: String(l.label).trim(), desc: String(l.desc).trim(), qty: Number(l.qty), price: Number(l.price) })) };
+        b.disabled = true; b.classList.add('is-loading');
+        try {
+          const row = d.id ? await C.update(d.id, data) : await C.create('quote', data);
+          E.draft = null; C.updateCounts(); N.toast('Quote saved.'); C.go(`quotes/${row.id}`);
+        } catch (ex) { b.disabled = false; b.classList.remove('is-loading'); fail(N.humanError(ex)); }
+      }
+    };
+  }
+
+  /* ================================================= one quote or contract */
+  function renderDoc(view, kind, d) {
+    const isQ = kind === 'quote', page = isQ ? 'quotes' : 'contracts', list = isQ ? Q_STATUS : C_STATUS;
+    const q = isQ ? d : d.quote, client = q.client || {}, linked = isQ ? contractFor(d.id) : quotes().find((x) => x.id === d.quote_id);
+    const draft = d.status === 'draft', cfg = cfgOf(d), miss = missing(cfg, d, kind);
+    view.innerHTML = `
+      ${crumb(page, d.number)}
+      <div class="page-head"><div><h1 class="page-title">${esc(client.name || 'No name')}</h1><p class="page-sub">${isQ ? 'Quote' : 'Contract'} ${esc(d.number)} · ${esc(money(Paper.totals(q).total))}</p></div>
+        <div class="page-actions">${draft ? `<button class="btn" type="button" data-act="edit">${icon('edit')}${isQ ? 'Edit' : 'Edit the text'}</button>` : ''}<button class="btn btn-primary" type="button" data-act="pdf">${icon('download')}Download PDF</button></div></div>
+      ${notice(miss)}
+      <div class="cols cols--side doc-view">
+        <div class="card doc-sheet">${Paper.html(paperOf(kind, d))}</div>
+        <aside class="stack">
+          <section class="card pad doc-side">
+            <h2 class="card-title">Status ${expired(d) ? badge(d, list) : ''}</h2>
+            <div class="field"><select data-status aria-label="Status">${list.map(([v, l]) => `<option value="${v}"${v === d.status ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+            <p class="hint">${draft ? 'A draft follows your settings. Once sent, its wording no longer changes.' : 'This document is locked. Set it back to draft to change it.'}</p>
+          </section>
+          <section class="card pad doc-side">
+            <h2 class="card-title">Next steps</h2>
+            ${isQ ? (linked ? `<a class="btn" href="#contracts/${linked.id}">${icon('sign')}Open contract ${esc(linked.number)}</a>` : ['sent', 'accepted'].includes(d.status) ? `<button class="btn" type="button" data-act="contract">${icon('sign')}Create the contract</button>` : '<p class="hint">Mark the quote as sent or accepted to create its contract.</p>')
+              : linked ? `<a class="btn" href="#quotes/${linked.id}">${icon('file')}Open quote ${esc(linked.number)}</a>` : ''}
+            ${client.email ? `<a class="btn" href="${esc(mail(kind, d, client))}">${icon('external')}Write to the client</a><p class="hint">Opens your mail app with a message ready. Attach the PDF yourself.</p>` : ''}
+            ${isQ ? `<button class="btn" type="button" data-act="copy">${icon('copy')}Duplicate</button>` : ''}
+            <button class="btn btn-quiet-danger" type="button" data-act="del">${icon('trash')}Delete</button>
+          </section>
+        </aside>
+      </div>`;
+
+    view.onchange = async (e) => {
+      if (e.target.dataset.status == null) return;
+      const to = e.target.value, back = () => { e.target.value = d.status; };
+      if (to === 'draft' && isQ && linked) { back(); return N.toast('Delete its contract first to change this quote.', 'error'); }
+      if (draft && miss.length) {
+        const ok = await N.confirm({ title: 'Some details are missing', text: `This document does not show ${listAnd(miss)}. Lock it anyway?`, submit: 'Lock it anyway', danger: false });
+        if (!ok) return back();
+      }
+      const data = C.clean(d); data.status = to;
+      if (to === 'draft') delete data.frozen; else if (!data.frozen) data.frozen = config();
+      try { await C.update(d.id, data); N.toast('Status updated.'); C.route(); } catch (ex) { back(); N.toast(N.humanError(ex), 'error'); }
+    };
+    view.onclick = async (e) => {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      const a = b.dataset.act;
+      if (a === 'pdf') {
+        b.disabled = true; b.classList.add('is-loading');
+        try { const r = await Paper.pdf(paperOf(kind, d)); r.file.save(r.name); if (r.replaced) N.toast('Some accented letters could not be written in the PDF: check the names.', 'error'); }
+        catch (ex) { N.toast(N.humanError(ex), 'error'); }
+        b.disabled = false; b.classList.remove('is-loading');
+      }
+      if (a === 'edit') { if (isQ) { E.draft = null; C.go(`quotes/${d.id}/edit`); } else editText({ title: `Text of ${d.number}`, subtitle: 'For this contract only. The template is in Settings.', value: d.text || config().texts.contract, original: config().texts.contract, save: async (v) => { const data = C.clean(d); if (v) data.text = v; else delete data.text; await C.update(d.id, data); } }); }
+      if (a === 'contract') newContract([d]);
+      if (a === 'copy') { const n = JSON.parse(JSON.stringify(d)), fresh = blank(); E.draft = Object.assign(fresh, { client: Object.assign(fresh.client, n.client), project: n.project, delay: n.delay, deposit: n.deposit, balance_days: n.balance_days, lines: n.lines.map(line) }); C.go('quotes/new'); }
+      if (a === 'del') {
+        if (isQ && linked) return N.toast('Delete its contract first.', 'error');
+        C.askDelete(d.id, `${isQ ? 'quote' : 'contract'} ${d.number}`);
+      }
+    };
+  }
+
+  function mail(kind, d, client) {
+    const isQ = kind === 'quote', what = isQ ? `devis n° ${d.number}` : `contrat n° ${d.number}`;
+    const body = isQ
+      ? `Bonjour,\n\nVous trouverez ci-joint le ${what}${d.project ? ` pour votre projet (${d.project.toLowerCase()})` : ''}. Il est valable jusqu’au ${Paper.frDate(d.valid_until)}.\n\nS’il vous convient, il suffit de me le renvoyer daté et signé, avec la mention « Bon pour accord ».\n\nBien cordialement,\nAlvin Nowakowski`
+      : `Bonjour,\n\nVous trouverez ci-joint le ${what}, accompagné du devis n° ${d.quote.number}. Merci de me le renvoyer daté et signé, avec la mention « Lu et approuvé ».\n\nBien cordialement,\nAlvin Nowakowski`;
+    return `mailto:${encodeURIComponent(client.email).replace('%40', '@')}?subject=${encodeURIComponent(N.cap(what))}&body=${encodeURIComponent(body.replace(/\u00a0/g, ' '))}`;
+  }
+
+  function newContract(list) {
+    return N.formModal({
+      title: 'New contract', submit: 'Create the contract',
+      fields: [
+        list.length > 1 ? { name: 'quote', label: 'Quote', type: 'select', span: 2, options: list.map((q) => ({ value: q.id, label: titleFor(q.number, q.client.name) })) } : { name: 'date', label: 'Date', type: 'date', required: true, span: 2, value: C.today() },
+        list.length > 1 ? { name: 'date', label: 'Date', type: 'date', required: true, span: 2, value: C.today() } : null,
+        { name: 'annex', label: 'Add the consumer page', type: 'checkbox', span: 2, value: list[0].client.type === 'person', hint: 'Right to change their mind, legal guarantee, mediator. Always added for an individual; tick it for a small business that has the same rights.' },
+      ].filter(Boolean),
+      onSubmit: async (v) => {
+        const q = list.find((x) => x.id === v.quote) || list[0], number = nextNumber('contract', 'C', v.date);
+        const snap = C.clean(q); delete snap.frozen; delete snap.status; delete snap.title;
+        const row = await C.create('contract', { title: titleFor(number, q.client.name), number, status: 'draft', date: v.date, quote_id: q.id, quote: snap, annex: !!v.annex || q.client.type === 'person' });
+        C.updateCounts(); C.go(`contracts/${row.id}`);
+      },
+    });
+  }
+
+  /* ============================================================== settings */
+  const MARKUP = '<b>## Title</b> · <b>- bullet</b> · <b>**bold**</b> · <b>[ ] tick box</b> · <b>&gt; boxed line</b>. Words between braces, such as <b>{total}</b> or <b>{delai}</b>, are filled in automatically: keep them.';
+  function editText(o) {
+    return N.modal({
+      title: o.title, subtitle: o.subtitle, wide: true, submit: 'Save', noFocus: true,
+      body: `<div class="field"><textarea name="text" class="doc-text" rows="20" lang="fr" spellcheck="true" aria-label="${esc(o.title)}">${esc(o.value)}</textarea><small class="hint">${MARKUP}</small></div>`,
+      extra: '<button type="button" class="btn btn-quiet" data-original>Restore the original</button>',
+      onOpen: (form) => form.querySelector('[data-original]').addEventListener('click', () => { form.elements.text.value = o.original; }),
+      onSubmit: async (form) => {
+        const v = form.elements.text.value.trim();
+        if (!v) throw new Error('The text cannot be empty.');
+        await o.save(v === o.original.trim() ? '' : v);
+        N.toast('Text saved.'); C.route();
+      },
+    });
+  }
+
+  function renderSettings(view) {
+    const cfg = config(), miss = missing(cfg).concat(cfg.biz.mediator ? [] : ['the consumer mediator (for individuals)']);
+    const kv = (l, v) => `<p class="sum-l"><span>${l}</span><b>${esc(v || 'Missing')}</b></p>`;
+    const cards = [
+      ['biz', 'users', 'My details', kv('Address', String(cfg.biz.address).replace(/\n/g, ', ')) + kv('Phone', cfg.biz.phone) + kv('Email', cfg.biz.email) + kv('SIRET', cfg.biz.siret) + kv('Mediator', cfg.biz.mediator)],
+      ['terms', 'calendar', 'Usual terms', kv('Quote valid for', `${cfg.terms.validity} days`) + kv('Delivery time', `${cfg.terms.delay} days`) + kv('Deposit', `${cfg.terms.deposit}%`) + kv('Balance paid within', `${cfg.terms.balance} days`)],
+      ['prices', 'wallet', 'Prices', T.offers.concat(T.options).map((o) => kv(esc(o.name), N.fmtMoney(cfg.prices[o.key]))).join('')],
+    ];
+    const texts = [['quote', 'Conditions of the quote'], ['contract', 'Contract'], ['annex', 'Consumer page']];
+    view.innerHTML = `
+      ${crumb('quotes', 'Settings')}
+      <div class="page-head"><div><h1 class="page-title">Settings</h1><p class="page-sub">Used by new quotes and contracts, and by drafts. Documents already sent do not change.</p></div></div>
+      ${miss.length ? `<div class="card doc-note">${icon('alert')}<p>Still to fill in: <b>${esc(listAnd(miss))}</b>.</p></div>` : ''}
+      <div class="set-grid">
+        ${cards.map(([k, ic, t, body]) => `<section class="card pad"><div class="card-head"><h2 class="card-title">${icon(ic)}${t}</h2><button class="btn btn-sm" type="button" data-act="${k}" aria-label="Edit ${t.toLowerCase()}">Edit</button></div>${body}</section>`).join('')}
+        <section class="card pad"><div class="card-head"><h2 class="card-title">${icon('note')}Texts</h2></div>
+          ${texts.map(([k, l]) => `<p class="sum-l"><span>${l}${cfg.texts[k] !== T.texts[k] ? ' <span class="badge">Changed</span>' : ''}</span><button class="btn btn-sm" type="button" data-text="${k}" aria-label="Edit: ${l.toLowerCase()}">Edit</button></p>`).join('')}
+        </section>
+      </div>`;
+    const num = (name, label, min) => ({ name, label, type: 'number', required: true, min: min || 0, step: 'any', inputmode: 'decimal' });
+    view.onclick = (e) => {
+      const tx = e.target.closest('[data-text]');
+      if (tx) { const k = tx.dataset.text; return void editText({ title: texts.find((x) => x[0] === k)[1], subtitle: 'Template used for every new document.', value: cfg.texts[k], original: T.texts[k], save: async (v) => { const it = settingsItem(), now = Object.assign({}, it && it.texts); if (v) now[k] = v; else delete now[k]; const data = Object.assign({ title: 'Quote and contract settings' }, it ? C.clean(it) : {}, { texts: now }); if (it) await C.update(it.id, data); else await C.create('doc_settings', data); } }); }
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      const k = b.dataset.act;
+      const fields = {
+        biz: [
+          { name: 'address', label: 'Address', type: 'textarea', rows: 2, span: 2, hint: 'Shown on your quotes and contracts only. Stored in the private database.' },
+          { name: 'phone', label: 'Phone', type: 'tel' }, { name: 'email', label: 'Email', type: 'email', required: true },
+          { name: 'siret', label: 'SIRET', required: true, span: 2 },
+          { name: 'vat', label: 'VAT line', required: true, span: 2 },
+          { name: 'mediator', label: 'Consumer mediator', type: 'textarea', rows: 2, span: 2, hint: 'Name, address and website. Needed before working for individuals.' },
+        ],
+        terms: [num('validity', 'Quote valid for (days)', 1), num('delay', 'Delivery time (days)', 1), num('deposit', 'Deposit (%)'), num('balance', 'Balance paid within (days)')],
+        prices: T.offers.concat(T.options).map((o) => num(o.key, `${o.name} (€)`)),
+      }[k];
+      N.formModal({ title: cards.find((x) => x[0] === k)[2], fields, values: cfg[k], onSubmit: async (v) => { if (k === 'terms' && v.deposit > 100) throw new Error('The deposit must be between 0 and 100%.'); await saveSettings({ [k]: v }); N.toast('Settings saved.'); C.route(); } });
+    };
+  }
+
+  const X = (window.NovaExtraPages = window.NovaExtraPages || {});
+  X.quotes = { meta: { slug: 'quotes', label: 'Quotes', icon: 'file', group: 'Clients', kind: 'quote' }, render: renderQuotes };
+  X.contracts = { meta: { slug: 'contracts', label: 'Contracts', icon: 'sign', group: 'Clients', kind: 'contract' }, render: renderContracts };
+})();

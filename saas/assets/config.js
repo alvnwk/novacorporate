@@ -49,4 +49,17 @@ window.NOVA_PROJECTS = {
     color: '#c9a96e',
     pages: ['overview', 'alerts', 'suggestions', 'recheck', 'instagram', 'calendar', 'notes', 'links', 'stats', 'legal'],
   },
+  /* Alvin Nowakowski, sole proprietor (EI): website design.
+     Quotes and contracts: alvin-texts.js, alvin-paper.js, alvin-docs.js. */
+  alvin: {
+    id: 'alvin',
+    name: 'Alvin Nowakowski',
+    short: 'AN',  // name of the tab on small screens
+    mark: 'AN',
+    logo: '/img/brand/an-logo.svg',
+    tagline: 'Website design',
+    path: '/saas-alvin/',
+    color: '#8b857a',
+    pages: ['overview', 'calendar', 'notes', 'links', 'quotes', 'contracts', 'stats', 'accounting', 'admin_docs', 'legal'],
+  },
 };

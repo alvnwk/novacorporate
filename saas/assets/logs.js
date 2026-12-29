@@ -14,6 +14,7 @@
   const KIND = {
     note: 'the note', event: 'the event', link: 'the link', stat: 'the statistic', entry: 'the transaction',
     legal: 'the legal document', admin_doc: 'the administrative document', member: 'the directory entry', poll: 'the vote',
+    quote: 'the quote', contract: 'the contract', doc_settings: 'the quote and contract settings',
   };
   const FIELD = {
     title: 'title', content: 'text', category: 'category', pinned: 'pin', date: 'date', end_date: 'end date', start: 'start time', end: 'end time',

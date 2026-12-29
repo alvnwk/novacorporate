@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Nova — private workspace · project workspace (/saas-auralys/, /saas-escld/, /saas-arche/)
+   Nova — private workspace · project workspace (/saas-auralys/, /saas-escld/, /saas-arche/, /saas-alvin/)
    Sidebar = the project's pages; top bar = switching workspace.
    ========================================================================== */
 (function () {
@@ -30,11 +30,16 @@
     legal: {
       auralys: ['Articles of association', 'Shareholders’ agreement', 'Contract', 'Terms / T&Cs', 'GDPR / data', 'Intellectual property', 'Minutes', 'Other'],
       escld: ['Articles of association', 'Internal rules', 'Charter', 'Agreement / partnership', 'Contract', 'GDPR / data', 'Intellectual property', 'Other'],
+      alvin: ['Client contract', 'Terms / T&Cs', 'Legal notice', 'GDPR / data', 'Intellectual property', 'Other'],
     },
-    admin_doc: ['Minutes', 'Meeting notes', 'Declaration / receipt', 'Certificate', 'Insurance', 'Bank', 'Grant', 'Letter', 'Other'],
+    admin_doc: {
+      escld: ['Minutes', 'Meeting notes', 'Declaration / receipt', 'Certificate', 'Insurance', 'Bank', 'Grant', 'Letter', 'Other'],
+      alvin: ['Quote', 'Invoice', 'Registration', 'URSSAF declaration', 'Taxes', 'Insurance', 'Bank', 'Letter', 'Other'],
+    },
     entry: {
       auralys: ['Contribution', 'Sales', 'Grant / prize', 'Hosting & tools', 'Marketing', 'Design', 'Legal', 'Bank fees', 'Other'],
       escld: ['Membership fees', 'Grants', 'Donations', 'Partnerships', 'Events', 'Venue & logistics', 'Communication', 'Insurance', 'Bank fees', 'Other'],
+      alvin: ['Website sales', 'Deposits', 'Maintenance', 'Domains & hosting', 'Tools', 'Equipment', 'URSSAF contributions', 'Taxes', 'Insurance', 'Bank fees', 'Other'],
     },
     link: ['Tools', 'Legal', 'Administration', 'Communication', 'Product', 'Finance'],
     note: ['Meeting notes', 'Ideas', 'To-do', 'Contacts', 'Other'],
@@ -121,7 +126,7 @@
     app.innerHTML = `
       <div class="shell">
         <aside class="side" id="side" aria-label="Pages of the ${esc(P.name)} workspace">
-          <div class="side-head"><span class="pbadge">${esc(P.mark)}</span><div><b>${esc(P.name)}</b><small>${esc(P.tagline)}</small></div></div>
+          <div class="side-head"><span class="pbadge">${N.projMark(P)}</span><div><b>${esc(P.name)}</b><small>${esc(P.tagline)}</small></div></div>
           ${groups.map((g) => `
             <p class="side-label mono">${esc(g.name)}</p>
             <nav class="side-nav">${g.pages.map((k) => `<a class="side-item" href="#${PAGES[k].slug}" data-page="${k}">${icon(PAGES[k].icon)}<span>${esc(PAGES[k].short || PAGES[k].label)}</span><em class="side-count" data-count="${k}"></em></a>`).join('')}</nav>`).join('')}
@@ -281,10 +286,10 @@
     const up = upcoming();
     const metrics = metricsSummary().slice(0, 4);
     const docsKinds = ['legal', 'admin_doc'].filter((k) => P.pages.includes(k === 'legal' ? 'legal' : 'admin_docs'));
-    const recentRaw = S.items.filter((i) => ['note', 'link', 'stat', 'legal', 'admin_doc', 'member', 'entry'].includes(i.kind))
+    const recentRaw = S.items.filter((i) => ['note', 'link', 'stat', 'legal', 'admin_doc', 'member', 'entry', 'quote', 'contract'].includes(i.kind))
       .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).slice(0, 5);
-    const pageOf = { note: 'notes', link: 'links', stat: 'stats', legal: 'legal', admin_doc: 'admin_docs', member: 'directory', entry: 'accounting' };
-    const kindLabel = { note: 'Note', link: 'Link', stat: 'Statistic', legal: 'Legal', admin_doc: 'Administrative', member: 'Member', entry: 'Accounting' };
+    const pageOf = { note: 'notes', link: 'links', stat: 'stats', legal: 'legal', admin_doc: 'admin_docs', member: 'directory', entry: 'accounting', quote: 'quotes', contract: 'contracts' };
+    const kindLabel = { note: 'Note', link: 'Link', stat: 'Statistic', legal: 'Legal', admin_doc: 'Administrative', member: 'Member', entry: 'Accounting', quote: 'Quote', contract: 'Contract' };
     const titleOf = (i) => (i.kind === 'note' ? noteTitle(i.data) : i.data.title || i.data.name || i.data.label || i.data.metric || '—');
     const subOf = (i) => {
       const d = i.data;
@@ -293,6 +298,7 @@
       if (i.kind === 'entry') return `${d.type === 'in' ? '+' : '−'}${fmtMoney(d.amount)} · ${fmtDate(d.date)}`;
       if (i.kind === 'link') return N.domainOf(d.url);
       if (i.kind === 'member') return d.role || '';
+      if (i.kind === 'quote' || i.kind === 'contract') return N.cap(d.status || 'draft');
       return d.category || '';
     };
     const nDocs = docsKinds.reduce((s, k) => s + rows(k).length, 0);
@@ -819,6 +825,10 @@
     legal: { title: 'Legal documents', one: 'legal document', icon: 'scale', intro: 'Articles of association, contracts, terms, intellectual property… Files are stored privately; you can also point to a private GitHub repository or a Drive.' },
     admin_doc: { title: 'Administrative documents', one: 'administrative document', icon: 'folder', intro: 'Minutes, meeting notes, certificates, letters… Uploaded file or external link (GitHub, Drive…).' },
   };
+  if (PID === 'alvin') {
+    DOC_META.legal.intro = 'Client contracts, terms, legal notice, intellectual property… Files are stored privately; you can also link to a Drive.';
+    DOC_META.admin_doc.intro = 'Quotes, invoices, registration, URSSAF declarations, insurance… Uploaded file or external link.';
+  }
   function fileBadge(d) {
     if (d.file) {
       const ext = (d.file.name.split('.').pop() || '').slice(0, 4).toUpperCase();
@@ -828,7 +838,7 @@
   }
 
   function editDoc(kind, item) {
-    const defaults = kind === 'legal' ? DEFAULTS.legal[PID] || DEFAULTS.legal.escld : DEFAULTS.admin_doc;
+    const defaults = DEFAULTS[kind][PID] || DEFAULTS[kind].escld;
     const fields = [
       { name: 'title', label: 'Document title', required: true, span: 2, placeholder: kind === 'legal' ? 'E.g. Updated articles of association' : 'E.g. General assembly minutes' },
       { name: 'category', label: 'Category', list: catsFor(kind, 'category', defaults), placeholder: 'Choose or type' },
@@ -1131,7 +1141,7 @@
 
   /* What extra pages can use. */
   const CTX = {
-    N, P, PID, S, PAGES, head, empty, addBtn, actions, searchBox, chips, plural, relDay, rows, route, today, esc, icon, updateCounts,
+    N, P, PID, S, PAGES, head, empty, addBtn, actions, searchBox, chips, plural, relDay, rows, route, today, esc, icon, updateCounts, create, update, clean, askDelete,
     sub: () => S.sub,
     go: (path) => { const h = '#' + path; if (location.hash === h) route(); else location.hash = h; },
   };

@@ -230,7 +230,7 @@
   };
 
   /* ====================================================== data: local demo */
-  const DEMO_KEY = 'nova-space-demo-v3';
+  const DEMO_KEY = 'nova-space-demo-v4';
   let demoMem = null;
   function demoState() {
     if (demoMem) return demoMem;
@@ -598,13 +598,29 @@
     add('escld', 'note', { title: 'To do before the general assembly', category: 'To-do', pinned: true, content: '- Book the room (done)\n- Send the invitation 15 days before\n- Prepare the financial report\n- Print the attendance sheet' });
     add('escld', 'note', { title: 'Partnership contacts', category: 'Contacts', pinned: false, content: 'Faculty: international relations office\nBar association: student liaison\nMEP office: to contact in January' });
 
+    /* ---- Alvin Nowakowski (EI) */
+    [
+      ['anowakowski.eu', 'https://anowakowski.eu', 'Communication', 'Public website.'],
+      ['URSSAF — micro-entrepreneurs', 'https://www.autoentrepreneur.urssaf.fr', 'Administration', 'Turnover declarations.'],
+      ['Business taxes', 'https://www.impots.gouv.fr', 'Taxes', 'Professional account.'],
+    ].forEach(([title, url, category, description]) => add('alvin', 'link', { title, url, category, description }));
+    [1, 2, 2, 4].forEach((v, i) => add('alvin', 'stat', { metric: 'Quote requests', value: v, unit: 'requests', date: mon(i - 3, 28), source: '', comment: '' }));
+    add('alvin', 'event', { title: 'Call with a client', date: day(2), start: '17:00', end: '17:30', place: 'Phone', category: 'Meeting', description: '' });
+    add('alvin', 'event', { title: 'Showcase site delivery', date: day(8), category: 'Deadline', description: '' });
+    add('alvin', 'entry', { type: 'in', label: 'Deposit — showcase site', amount: 134, date: mon(-1, 12), category: 'Deposits', method: 'Bank transfer', notes: '' });
+    add('alvin', 'entry', { type: 'in', label: 'Balance — one-page site', amount: 360, date: mon(0, 6), category: 'Website sales', method: 'Bank transfer', notes: '' });
+    add('alvin', 'entry', { type: 'out', label: 'Domain name', amount: 12, date: mon(-1, 3), category: 'Domains & hosting', method: 'Card', notes: '' });
+    add('alvin', 'admin_doc', { title: 'Quote — showcase site', category: 'Quote', date: mon(-1, 10), source: 'link', link: 'https://anowakowski.eu', notes: '' });
+    add('alvin', 'legal', { title: 'Client contract template', category: 'Client contract', date: mon(-1, 2), source: 'link', link: 'https://anowakowski.eu', notes: '' });
+    add('alvin', 'note', { title: 'Before each delivery', category: 'To-do', pinned: true, content: '- Test on a phone\n- Check the legal notice\n- Send the balance invoice' });
+
     return {
       v: 3,
       session: null,
       files: {},
       items,
       members: [
-        { email: 'admin@demo.local', full_name: 'Alex Demo', is_admin: true, projects: ['auralys', 'escld', 'arche'], active: true, created_at: stamp, last_seen: null },
+        { email: 'admin@demo.local', full_name: 'Alex Demo', is_admin: true, projects: ['auralys', 'escld', 'arche', 'alvin'], active: true, created_at: stamp, last_seen: null },
         { email: 'auralys@demo.local', full_name: 'Auralys Member', is_admin: false, projects: ['auralys'], active: true, created_at: stamp, last_seen: null },
         { email: 'escld@demo.local', full_name: 'ESCLD Member', is_admin: false, projects: ['escld'], active: true, created_at: stamp, last_seen: null },
         { email: 'former@demo.local', full_name: 'Former member', is_admin: false, projects: ['escld'], active: false, created_at: stamp, last_seen: null },
@@ -665,6 +681,8 @@
     moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
     bell: '<path d="M6 10a6 6 0 0 1 12 0c0 4.5 1.8 6.5 2.5 7.2H3.5C4.2 16.5 6 14.5 6 10Z"/><path d="M10 20.2a2.2 2.2 0 0 0 4 0"/>',
     image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 16-5-5-8.5 8.5"/>',
+    sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    sign: '<path d="M4 20.5h16"/><path d="M4.5 16C8 8 10 3.5 11.5 4.5S9 15.5 11 15.5s2.500-3.500 4-3.500.5 3.500 4.500 3.500"/>',
     globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5Z"/>',
   };
   const icon = (name, cls) => `<svg class="i${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
@@ -893,12 +911,15 @@
   window.addEventListener('storage', (e) => { if (e.key === THEME_KEY) { applyTheme(getTheme()); refreshThemeButtons(); } });
 
   /* ================================================================ top bar */
+  /* Workspace badge: its logo if it has one, otherwise its letters. */
+  const projMark = (P) => (P.logo ? `<img src="${esc(P.logo)}" alt="">` : esc(P.mark));
+
   function topbar(o) {
     const me = o.me;
     const mine = PROJECT_IDS.filter((p) => canAccess(me, p));
     const inProject = o.current && PROJECTS[o.current];
     const tabs = inProject && mine.length > 1
-      ? `<nav class="tb-projects" aria-label="Switch workspace">${mine.map((p) => `<a class="tb-proj" href="${PROJECTS[p].path}"${p === o.current ? ' aria-current="page"' : ''} style="--pc:${PROJECTS[p].color}"><i></i>${esc(PROJECTS[p].name)}</a>`).join('')}</nav>`
+      ? `<nav class="tb-projects" aria-label="Switch workspace">${mine.map((p) => `<a class="tb-proj" href="${PROJECTS[p].path}"${p === o.current ? ' aria-current="page"' : ''} style="--pc:${PROJECTS[p].color}"><i></i>${PROJECTS[p].short ? `<span class="tb-long">${esc(PROJECTS[p].name)}</span><span class="tb-short" aria-hidden="true">${esc(PROJECTS[p].short)}</span>` : esc(PROJECTS[p].name)}</a>`).join('')}</nav>`
       : '';
     return `
       <header class="topbar">
@@ -927,6 +948,9 @@
   }
 
   function bindTopbar(root) {
+    const tabs = root.querySelector('.tb-projects');
+    const tab = tabs && tabs.querySelector('[aria-current="page"]');
+    if (tab) tabs.scrollLeft = tab.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2;
     const btn = root.querySelector('.tb-user-btn');
     const menu = root.querySelector('.tb-user .menu');
     if (!btn || !menu) return;
@@ -1017,6 +1041,6 @@
     CFG, PROJECTS, PROJECT_IDS, MODE, LOCALE, api, MARK, newToken, sha256hex, pollStatus,
     uid, esc, cap, safeUrl, domainOf, isoDay, parseDay, fmtDate, fmtLong, fmtMoney, fmtMoney0, fmtNum, fmtSize, ago, initials, firstName, canAccess, humanError,
     icon, fieldHtml, readForm, modal, formModal, confirm: confirmBox, toast, openFile, openLink, csv, download,
-    themeButton, toggleTheme, topbar, bindTopbar, changePassword, boot, renderOff, renderBlocked, renderError, screen,
+    themeButton, toggleTheme, projMark, topbar, bindTopbar, changePassword, boot, renderOff, renderBlocked, renderError, screen,
   };
 })();
