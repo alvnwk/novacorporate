@@ -3,7 +3,7 @@
    These are the starting values: everything here can be changed from the
    workspace (Quotes → Settings) without touching this file.
 
-   Text format:  "## Title"  ·  "- bullet"  ·  "[ ] tick box"  ·  "> boxed line"
+   Text format:  "## Title"  ·  "- bullet"  ·  "[ ] tick box"  ·  "> form line"
                  "**bold**"  ·  {placeholder} replaced by the document's data.
    No private details here (this file is public): the address, the phone number
    and the mediator are typed in the workspace and stay in the database.
@@ -70,7 +70,7 @@ Le nom de domaine et l’hébergement sont souscrits au nom du client et payés 
 Le site est livré lorsque le prestataire le met à la disposition du client, en ligne ou par remise des fichiers. Le client dispose de 7 jours pour signaler par écrit ce qui n’est pas conforme au devis ; le prestataire le corrige sans frais et sans que cela compte comme une série de retouches. Sans remarque dans ce délai, le site est considéré comme validé.
 
 ## 9. Problèmes après la livraison
-Pendant un mois après la livraison, le prestataire corrige gratuitement tout problème qui n’est pas causé par le client ou par un tiers agissant à sa demande. Ensuite, les interventions sont proposées à 40 € de l’heure, sans engagement, ou dans le cadre d’un entretien à 25 € par mois, résiliable à tout moment, pour les petites mises à jour dans la limite d’une heure par mois.
+Pendant un mois après la livraison, le prestataire corrige gratuitement tout problème qui n’est pas causé par le client ou par un tiers agissant à sa demande. Ensuite, les interventions sont proposées à 40 € de l’heure, sans engagement.
 
 ## 10. Propriété du site
 Une fois la totalité du prix payée, le prestataire cède au client, à titre exclusif, ses droits d’auteur sur le site créé pour lui :

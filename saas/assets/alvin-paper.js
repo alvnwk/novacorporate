@@ -21,7 +21,7 @@
   }
   const days = (n) => `${Number(n) || 0}${NB}jour${Number(n) > 1 ? 's' : ''}`;
   /* French spacing: no line break before : ; ! ? » % € nor inside "article L. 1". */
-  const typo = (s) => String(s).replace(/ ([:;!?»%€])/g, NB + '$1').replace(/« /g, '«' + NB).replace(/(\d) (?=(jours?|mois|ans)\b)/g, '$1' + NB).replace(/\b(articles?|n°|L\.|R\.|D\.) (?=[\dLRDC])/g, '$1' + NB);
+  const typo = (s) => String(s).replace(/ ([:;!?»%€])/g, NB + '$1').replace(/« /g, '«' + NB).replace(/(\d) (?=(jours?|mois|ans)\b)/g, '$1' + NB).replace(/(\d) (?=B\b)/g, '$1' + NB).replace(/\b(articles?|n°|L\.|R\.|D\.) (?=[\dLRDC])/g, '$1' + NB);
   const oneLine = (s) => String(s == null ? '' : s).replace(/\s*\n\s*/g, ', ').replace(/\*\*|\[\[|\]\]/g, '').trim();
   const lower = (s) => (/^\p{Lu}\p{Ll}/u.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
   const todo = (label) => `[[${label}]]`;
@@ -73,19 +73,25 @@
       ],
     };
   }
+  /* The provider's half of the signature block: the hint, or the date and the signature. */
+  function mine(signed, hint) {
+    if (!signed || !/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(signed.img || '')) return ['Le prestataire', hint];
+    const place = oneLine(signed.place);
+    return ['Le prestataire', `${place ? `À ${place}, le` : 'Le'} ${frDate(signed.date)}`, signed];
+  }
   const optionKey = (q, key) => (q.lines || []).some((l) => l.key === key);
 
   function quoteDoc(q, cfg) {
     const t = totals(q);
     return {
-      name: `Devis ${q.number}`, siret: oneLine(cfg.biz.siret), size: 9.6, lh: 1.5, sections: [[
+      name: `Devis ${q.number}`, size: 9.4, lh: 1.5, fine: 0.92, sections: [[
         { t: 'header', title: 'Devis', number: q.number },
         parties(cfg.biz, q.client || {}, ['Prestataire', 'Client']),
         { t: 'meta', items: [['Date', frDate(q.date)], ['Valable jusqu’au', frDate(q.valid_until)], ['Délai de réalisation', days(q.delay)], ['Projet', oneLine(q.project)]] },
         { t: 'table', head: ['Prestation', 'Quantité', 'Prix unitaire', 'Total'], rows: (q.lines || []).map((l) => ({ label: oneLine(l.label), desc: oneLine(l.desc), cells: [String(Number(l.qty) || 0).replace('.', ','), eur(cents(l.price)), eur(Math.round(cents(l.price) * (Number(l.qty) || 0)))] })) },
         { t: 'totals', big: ['Total à payer', eur(t.total)], small: t.deposit ? [[`Acompte de ${q.deposit} % à la signature`, eur(t.deposit)], ['Solde à la livraison', eur(t.balance)]] : [['À payer à la livraison', eur(t.total)]], note: oneLine(cfg.biz.vat) },
       ].concat(parse(fill(cfg.texts.quote, varsFor(q, null, cfg)))).concat([
-        { t: 'sign', cols: [['Le prestataire', 'Date et signature'], ['Le client', 'Date, signature et mention « Bon pour accord »']] },
+        { t: 'sign', cols: [mine(q.signed, 'Date et signature'), ['Le client', 'Date, signature et mention « Bon pour accord »']] },
       ])],
     };
   }
@@ -116,22 +122,22 @@
   function contractDoc(c, cfg) {
     const q = c.quote, vars = varsFor(q, c, cfg);
     const sections = [[
-      { t: 'header', title: 'Contrat', number: c.number },
-      { t: 'h1', text: 'Contrat de création de site internet' },
+      { t: 'header', title: 'Contrat de création de site internet', number: c.number },
       parties(cfg.biz, q.client || {}, ['Le prestataire', 'Le client']),
     ].concat(parse(fill(c.text || cfg.texts.contract, vars))).concat([
-      { t: 'sign', cols: [['Le prestataire', 'Lieu, date et signature'], ['Le client', 'Lieu, date, signature et mention « Lu et approuvé »']] },
+      { t: 'sign', cols: [mine(c.signed, 'Lieu, date et signature'), ['Le client', 'Lieu, date, signature et mention « Lu et approuvé »']] },
     ])];
     if (c.annex) sections.push(parse(fill(cfg.texts.annex, vars)));
-    return { name: `Contrat ${c.number}`, siret: oneLine(cfg.biz.siret), size: 9.1, lh: 1.45, sections };
+    return { name: `Contrat ${c.number}`, size: 9, lh: 1.48, sections };
   }
 
   /* =============================================================== preview */
-  const LOGO = [[[0, 100], [53, 0], [71, 0], [71, 100], [56, 100], [56, 70], [33.9, 70], [18, 100]], [[109, 100], [56, 0], [74, 0], [127, 100]], [[112, 0], [127, 0], [127, 100], [112, 100]]];
+  /* The AN logo: white letters on a black square of 100 x 100 with rounded corners (22). */
+  const LOGO = [[[16.79, 74], [38.23, 27], [47.03, 27], [25.58, 74]], [[41.03, 27], [49.97, 27], [73.47, 74], [64.53, 74]], [[40, 27], [48, 27], [48, 74], [40, 74]], [[68, 27], [76, 27], [76, 74], [68, 74]], [[30, 57], [44, 57], [44, 63], [30, 63]]];
   const inline = (text) => runs(text).map((r) => (r.b ? `<b>${esc(r.s)}</b>` : r.todo ? `<mark>${esc(r.s)}</mark>` : esc(r.s))).join('');
   function blockHtml(b) {
     switch (b.t) {
-      case 'header': return `<header class="pp-top"><svg viewBox="0 0 127 100" aria-hidden="true">${LOGO.map((p) => `<polygon points="${p.map((x) => x.join(',')).join(' ')}"/>`).join('')}</svg><div><b>EI Alvin Nowakowski</b><small>Création de sites internet</small></div><div class="pp-doc"><b>${esc(b.title)}</b><small>N° ${esc(b.number)}</small></div></header>`;
+      case 'header': return `<header class="pp-top"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/>${LOGO.map((p) => `<polygon points="${p.map((x) => x.join(',')).join(' ')}"/>`).join('')}</svg><p>EI Alvin Nowakowski<small>Création de sites internet</small></p></header><div class="pp-title"><h2>${esc(b.title)}</h2><small>N° ${esc(b.number)}</small></div>`;
       case 'parties': return `<div class="pp-two">${b.cols.map((c) => `<div class="pp-box"><small>${esc(c.label)}</small>${c.lines.map((l) => `<p>${inline(l)}</p>`).join('')}</div>`).join('')}</div>`;
       case 'meta': return `<div class="pp-meta">${b.items.map(([l, v]) => `<div><small>${esc(l)}</small><b>${esc(typo(v)) || '—'}</b></div>`).join('')}</div>`;
       case 'table': return `<table class="pp-table"><thead><tr>${b.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr><td><b>${esc(typo(r.label))}</b>${r.desc ? `<small>${esc(typo(r.desc))}</small>` : ''}</td>${r.cells.map((c, i) => `<td data-l="${esc(b.head[i + 1])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -142,11 +148,23 @@
       case 'check': return `<p class="pp-check">${inline(b.text)}</p>`;
       case 'gap': return '<div class="pp-gap"></div>';
       case 'box': return `<div class="pp-form">${b.lines.map((l) => `<p>${inline(l)}</p>`).join('')}</div>`;
-      case 'sign': return `<div class="pp-two pp-sign">${b.cols.map(([a, c]) => `<div><b>${esc(a)}</b><small>${esc(typo(c))}</small></div>`).join('')}</div>`;
+      case 'sign': return `<div class="pp-two pp-sign">${b.cols.map(([a, c, sg]) => `<div><b>${esc(a)}</b><small>${esc(typo(c))}</small>${sg ? `<img src="${esc(sg.img)}" alt="Signature">` : ''}</div>`).join('')}</div>`;
       default: return `<p>${inline(b.text)}</p>`;
     }
   }
-  const html = (doc) => `<article class="paper" lang="fr">${doc.sections.map((s) => `<section>${s.map(blockHtml).join('')}</section>`).join('')}</article>`;
+  /* A title and the text under it sit side by side: title on the left, text on the right. */
+  function sectionHtml(blocks) {
+    let out = '', open = false;
+    const close = () => { if (open) out += '</div></div>'; open = false; };
+    blocks.forEach((b) => {
+      if (b.t === 'h2') { close(); out += `<div class="pp-art">${blockHtml(b)}<div>`; open = true; return; }
+      if (b.t === 'sign' || b.t === 'h1') close();
+      out += blockHtml(b);
+    });
+    close();
+    return out;
+  }
+  const html = (doc) => `<article class="paper${doc.fine ? ' paper--fine' : ''}" lang="fr">${doc.sections.map((s) => `<section>${sectionHtml(s)}</section>`).join('')}</article>`;
 
   /* =================================================================== PDF */
   let lib = null;
@@ -186,13 +204,14 @@
     '¡': 333, '¢': 556, '£': 556, '¤': 556, '¥': 556, '¦': [260, 280], '§': 556, '¨': 333, '©': 737, 'ª': 370, '«': 556, '¬': 584, '\u00ad': 333, '®': 737, '¯': 333, '°': 400, '±': 584, '²': 333, '³': 333, '´': 333, 'µ': [556, 611], '¶': [537, 556], '·': 278, '¸': 333, '¹': 333, 'º': 365, '»': 556, '¼': 834, '½': 834, '¾': 834, '¿': 611, 'Æ': 1000, 'Ð': 722, '×': 584, 'Ø': 778, 'Þ': 667, 'ß': 611, 'æ': 889, 'ð': [556, 611], '÷': 584, 'ø': 611, 'þ': [556, 611], 'ì': 278, 'í': 278, 'î': 278, 'ï': 278 };
   const charWidth = (ch, bold) => { const w = WIDE[ch]; if (w) return w.length ? w[bold ? 1 : 0] : w; return AFM[bold ? 1 : 0][ch.normalize('NFD').charCodeAt(0) - 32] || 556; };
 
-  const L = 18, R = 192, W = R - L, TOP = 16, BOTTOM = 277, PT = 0.3528;
-  const INK = '#1a1a19', SOFT = '#5d5a54', MUTE = '#75716a', DARK = '#0e0e0e', PAPER = '#f4f3ef', LINE = '#c9c5bb';
+  /* SIDE: width of the left column that holds the titles. */
+  const L = 20, R = 190, W = R - L, SIDE = 46, TOP = 20, BOTTOM = 275, PT = 0.3528;
+  const INK = '#1a1a19', SOFT = '#5d5a54', MUTE = '#75716a', LINE = '#dedbd3';
 
   function layout(JsPDF, doc, scale) {
     const d = new JsPDF({ unit: 'mm', format: 'a4', compress: true });
-    const base = doc.size * scale;
-    let y = TOP;
+    const base = doc.size * scale, body = base * (doc.fine || 1), tone = doc.fine ? SOFT : INK;
+    let y = TOP, side = 0, artEnd = 0; /* side: SIDE once a title is on the left · artEnd: bottom of that title */
     const font = (size, bold) => { d.setFont('helvetica', bold ? 'bold' : 'normal'); d.setFontSize(size); };
     const width = (s, size, bold) => (Array.from(safe(s)).reduce((sum, ch) => sum + charWidth(ch, bold), 0) / 1000) * size * PT;
     const text = (s, x, yy, o) => {
@@ -200,7 +219,8 @@
       const size = o.size || base; font(size, o.bold); d.setTextColor(o.color || INK);
       d.text(safe(s), o.right ? x - width(s, size, o.bold) : x, yy);
     };
-    const newPage = () => { d.addPage(); y = TOP; };
+    const newPage = () => { d.addPage(); y = TOP; artEnd = 0; };
+    const endArt = () => { y = Math.max(y, artEnd); artEnd = 0; side = 0; };
     const room = (h) => { if (y + h > BOTTOM) newPage(); };
 
     /* Cuts runs into lines; a no-break space never cuts. */
@@ -245,103 +265,116 @@
     }
     const heightOf = (rs, w, size, k) => wrap(rs, w, size).length * size * PT * (k || doc.lh);
 
+    const hair = (x1, x2, yy) => { d.setDrawColor(LINE); d.setLineWidth(0.2); d.line(x1, yy, x2, yy); };
+    const SIGN = 31;
+    /* Room a block needs so that the title before it is not left alone at the bottom of a page. */
+    function keepOf(b, after) {
+      if (!b) return 0;
+      if (b.t === 'box') return boxHeight(b);
+      if (!b.text) return 0;
+      const dx = b.t === 'li' ? 4.2 : b.t === 'check' ? 5.4 : 0, lh = body * PT * doc.lh, n = wrap(runs(b.text), W - SIDE - dx, body).length;
+      if (after && after.t === 'sign') return n * lh + SIGN + 8;
+      if (after && after.t === 'gap') return n * lh + after.h;
+      return (n <= 3 ? n : 2) * lh;
+    }
+    const boxHeight = (b) => b.lines.reduce((h, l) => h + heightOf(runs(l), W - SIDE, body) + 1.7, 0);
+
     const draw = {
       header(b) {
-        const h = 19; d.setFillColor(DARK); d.roundedRect(L, y, W, h, 2.6, 2.6, 'F');
-        d.setFillColor(PAPER);
-        const k = 8 / 100, ox = L + 5.8, oy = y + (h - 8) / 2;
-        LOGO.forEach((p) => d.lines(p.slice(1).map((q, i) => [q[0] - p[i][0], q[1] - p[i][1]]), ox + p[0][0] * k, oy + p[0][1] * k, [k, k], 'F', true));
-        text('EI Alvin Nowakowski', L + 20.4, y + 8.7, { size: 11.5, bold: true, color: PAPER });
-        text('Création de sites internet', L + 20.4, y + 13.4, { size: 8.6, color: '#b9b6ae' });
-        text(b.title, R - 5.8, y + 9.4, { size: 17, bold: true, color: PAPER, right: true });
-        text(`N° ${b.number}`, R - 5.8, y + 14.2, { size: 8.6, color: '#b9b6ae', right: true });
-        y += h + 4;
+        const k = 11 / 100;
+        d.setFillColor('#000000'); d.roundedRect(L, y, 11, 11, 2.42, 2.42, 'F');
+        d.setFillColor('#f5f5f2');
+        LOGO.forEach((p) => d.lines(p.slice(1).map((q, i) => [q[0] - p[i][0], q[1] - p[i][1]]), L + p[0][0] * k, y + p[0][1] * k, [k, k], 'F', true));
+        text('EI Alvin Nowakowski', R, y + 4.6, { size: 9, right: true });
+        text('Création de sites internet', R, y + 8.8, { size: 8.4, color: MUTE, right: true });
+        y += 27;
+        text(b.title, L, y, { size: b.title.length > 12 ? 18 : 24, bold: true });
+        text(`N° ${b.number}`, R, y, { size: 9, color: MUTE, right: true });
+        y += 10;
       },
-      h1(b) { y += y > TOP ? 1.5 : 0; room(16); para(runs(b.text).map((r) => Object.assign(r, { b: true })), L, W, { size: 15 * scale, lh: 1.25 }); y += 2; },
+      h1(b) { endArt(); room(16); para(runs(b.text).map((r) => Object.assign(r, { b: true })), L, W, { size: 18 * scale, lh: 1.25 }); y += 4; },
       parties(b) {
-        const gap = 3.8, w = (W - gap) / 2, lh = base * PT * 1.45;
-        const cols = b.cols.map((c) => c.lines.map((l) => wrap(runs(l), w - 8.4, base)).flat());
-        const h = 7.6 + Math.max(...cols.map((c) => c.length)) * lh + 1.8;
+        const gap = 8, w = (W - gap) / 2, lh = base * PT * 1.5;
+        const cols = b.cols.map((c) => c.lines.map((l) => wrap(runs(l), w, base)).flat());
+        const h = 6 + Math.max(...cols.map((c) => c.length)) * lh;
         room(h);
         cols.forEach((lines, i) => {
           const x = L + i * (w + gap);
-          d.setFillColor('#f3f2ee'); d.roundedRect(x, y, w, h, 2.6, 2.6, 'F');
-          text(b.cols[i].label, x + 4.2, y + 5.4, { size: 8.4 * scale, color: MUTE });
-          lines.forEach((ln, k) => drawLine(ln, x + 4.2, y + 7.2 + lh * (k + 0.74), base));
+          text(b.cols[i].label, x, y + 2.6, { size: 8.4 * scale, color: MUTE });
+          lines.forEach((ln, k) => drawLine(ln, x, y + 5 + lh * (k + 0.74), base));
         });
-        y += h + 2;
+        y += h + 3 * scale;
       },
       meta(b) {
-        const w = W / b.items.length, cols = b.items.map(([, v]) => wrap([{ s: typo(v) || '—', b: true }], w - 4, base)), lh = base * PT * 1.35;
-        y += 2.6; room(12);
+        const w = W / b.items.length, cols = b.items.map(([, v]) => wrap([{ s: typo(v) || '—' }], w - 4, base)), lh = base * PT * 1.4;
+        y += 3 * scale; room(12);
         b.items.forEach(([l], i) => { text(l, L + i * w, y + 2.6, { size: 8.4 * scale, color: MUTE }); cols[i].forEach((ln, k) => drawLine(ln, L + i * w, y + 7.4 + k * lh, base)); });
-        y += 7.4 + Math.max(...cols.map((c) => c.length)) * lh;
+        y += 7.4 + Math.max(...cols.map((c) => c.length)) * lh + 4 * scale;
       },
       table(b) {
-        const xs = [R - 52, R - 26, R], w = W - 66, small = 8.7 * scale;
-        const head = () => { b.head.forEach((h, i) => text(h, i ? xs[i - 1] : L, y + 3, { size: 8.4 * scale, color: MUTE, right: i > 0 })); y += 5; d.setDrawColor(INK); d.setLineWidth(0.3); d.line(L, y, R, y); };
+        const xs = [R - 50, R - 25, R], w = W - 66, small = 8.6 * scale;
+        const head = () => { b.head.forEach((h, i) => text(h, i ? xs[i - 1] : L, y + 3, { size: 8.4 * scale, color: MUTE, right: i > 0 })); y += 5.6; hair(L, R, y); };
         y += 1; room(20); head();
         b.rows.forEach((r) => {
           const lab = wrap([{ s: typo(r.label), b: true }], w, base), desc = r.desc ? wrap([{ s: typo(r.desc) }], w, small) : [];
-          const l1 = base * PT * 1.4, l2 = small * PT * 1.45, h = 4.8 + lab.length * l1 + desc.length * l2;
+          const l1 = base * PT * 1.4, l2 = small * PT * 1.5, pad = 3 * scale, h = 2 * pad + lab.length * l1 + (desc.length ? 0.6 : 0) + desc.length * l2;
           if (y + h > BOTTOM) { newPage(); head(); }
-          const y0 = y + 2.4;
+          const y0 = y + pad;
           lab.forEach((ln, k) => drawLine(ln, L, y0 + l1 * (k + 0.74), base));
-          desc.forEach((ln, k) => drawLine(ln, L, y0 + lab.length * l1 + l2 * (k + 0.78), small, SOFT));
+          desc.forEach((ln, k) => drawLine(ln, L, y0 + lab.length * l1 + 0.6 + l2 * (k + 0.78), small, MUTE));
           r.cells.forEach((c, i) => text(c, xs[i], y0 + l1 * 0.74, { right: true }));
-          y += h; d.setDrawColor('#dedbd3'); d.setLineWidth(0.2); d.line(L, y, R, y);
+          y += h; hair(L, R, y);
         });
       },
       totals(b) {
-        const w = 78, x = R - w, step = 6 * scale;
-        y += 3; room(12 + b.small.length * step + 6);
-        d.setFillColor(DARK); d.roundedRect(x, y, w, 10.4, 2, 2, 'F');
-        text(b.big[0], x + 3.8, y + 6.7, { size: 12, bold: true, color: PAPER }); text(b.big[1], R - 3.8, y + 6.7, { size: 12, bold: true, color: PAPER, right: true });
-        y += 11.4;
-        b.small.forEach(([l, v]) => { text(typo(l), x + 3.8, y + 4.2); text(v, R - 3.8, y + 4.2, { right: true }); y += step; });
-        const lines = wrap([{ s: typo(b.note) }], W, 8.7 * scale);
-        lines.forEach((ln) => { const lw = ln.reduce((s, t) => s + t.w, 0); drawLine(ln, R - lw, y + 3.8, 8.7 * scale, SOFT); y += 4.4; });
+        const x = R - 72, step = 5.4 * scale;
+        y += 4 * scale; room(12 + b.small.length * step + 6);
+        text(b.big[0], x, y + 4.6, { size: 13, bold: true }); text(b.big[1], R, y + 4.6, { size: 13, bold: true, right: true });
+        y += 8;
+        b.small.forEach(([l, v]) => { text(typo(l), x, y + 3.8, { color: SOFT }); text(v, R, y + 3.8, { color: SOFT, right: true }); y += step; });
+        y += 1.6;
+        wrap([{ s: typo(b.note) }], W, 8.4 * scale).forEach((ln) => { const lw = ln.reduce((s, t) => s + t.w, 0); drawLine(ln, R - lw, y + 3.4, 8.4 * scale, MUTE); y += 4.2; });
+        y += 3 * scale;
       },
-      h2(b, next) {
-        const size = base * 1.11;
-        if (y > TOP) y += 3.6 * scale;
-        const keep = next && next.text ? Math.min(2, wrap(runs(next.text), W, base).length) * base * PT * doc.lh : 0;
-        room(size * PT * 1.45 + 0.8 + keep);
-        para(runs(b.text).map((r) => Object.assign(r, { b: true })), L, W, { size, lh: 1.45 }); y += 0.6;
+      h2(b, next, prev, after) {
+        endArt();
+        if (y > TOP) y += 4.4 * scale;
+        const lh = body * PT * doc.lh, lines = wrap(runs(b.text).map((r) => Object.assign(r, { b: true })), SIDE - 6, body);
+        room(Math.max(lines.length * lh, keepOf(next, after)) + 0.1);
+        lines.forEach((ln, k) => drawLine(ln, L, y + lh * (k + 0.72), body));
+        artEnd = y + lines.length * lh + 1; side = SIDE;
       },
       p(b, next, prev) {
-        const rs = runs(b.text);
-        if (next && next.t === 'sign') room(heightOf(rs, W, base) + 34); /* the last sentence stays with the signatures */
-        if (next && next.t === 'gap') room(heightOf(rs, W, base) + next.h);
+        const rs = runs(b.text), w = W - side;
+        if (next && next.t === 'sign') room(heightOf(rs, w, body) + SIGN + 8); /* the last sentence stays with the signatures */
+        if (next && next.t === 'gap') room(heightOf(rs, w, body) + next.h);
         if (prev && prev.t === 'li') y += 0.8;
-        para(rs, L, W); y += 1;
+        para(rs, L + side, w, { size: body, color: tone }); y += 1.2;
       },
-      li(b) { para(runs(b.text), L + 4.2, W - 4.2, { first: (yy) => { d.setFillColor(INK); d.circle(L + 1.2, yy - base * PT * 0.3, 0.5, 'F'); } }); y += 0.4; },
-      check(b) { y += 0.6; para(runs(b.text), L + 5.4, W - 5.4, { first: (yy) => { d.setDrawColor(INK); d.setLineWidth(0.25); d.rect(L + 0.2, yy - 2.6, 3, 3); } }); y += 1.4; },
+      li(b) { para(runs(b.text), L + side + 4.2, W - side - 4.2, { size: body, color: tone, first: (yy) => { d.setFillColor(MUTE); d.circle(L + side + 0.8, yy - body * PT * 0.3, 0.4, 'F'); } }); y += 0.6; },
+      check(b) { y += 0.6; para(runs(b.text), L + side + 5.4, W - side - 5.4, { size: body, first: (yy) => { d.setDrawColor(INK); d.setLineWidth(0.2); d.rect(L + side + 0.1, yy - 2.6, 3, 3); } }); y += 1.4; },
       gap(b) { y += b.h; },
       box(b) {
-        const w = W - 10, hs = b.lines.map((l) => heightOf(runs(l), w, base) + 1.7), h = hs.reduce((s, v) => s + v, 0) + 6.6;
-        y += 1; if (h < BOTTOM - TOP) room(h);
-        d.setDrawColor(LINE); d.setLineWidth(0.25); if (y + h <= BOTTOM + 1) d.roundedRect(L, y, W, h, 2.6, 2.6, 'S');
-        const end = y + h; y += 3.6;
-        b.lines.forEach((l, i) => { para(runs(l), L + 5, w, { color: i ? INK : SOFT }); y += 1.7; });
-        if (y < end) y = end;
+        const h = boxHeight(b);
+        if (h < BOTTOM - TOP) room(h);
+        b.lines.forEach((l, i) => { para(runs(l), L + side, W - side, { size: body, color: i ? INK : MUTE }); y += 1.7; });
       },
       sign(b) {
-        const gap = 3.8, w = (W - gap) / 2, h = 31;
-        y += 2; room(h);
-        b.cols.forEach(([a, c], i) => {
+        const gap = 8, w = (W - gap) / 2;
+        endArt(); y += 6; room(SIGN);
+        b.cols.forEach(([a, c, sg], i) => {
           const x = L + i * (w + gap);
-          d.setDrawColor(LINE); d.setLineWidth(0.25); d.roundedRect(x, y, w, h, 2.6, 2.6, 'S');
-          text(a, x + 4.4, y + 6.4, { size: 9.6, bold: true }); text(typo(c), x + 4.4, y + 10.8, { size: 8.6, color: SOFT });
+          hair(x, x + w, y);
+          text(a, x, y + 5.4, { size: 9, bold: true }); text(typo(c), x, y + 9.6, { size: 8.4, color: MUTE });
+          if (sg) { const k = Math.min(52 / sg.w, 16 / sg.h); d.addImage(sg.img, 'PNG', x, y + 15, sg.w * k, sg.h * k); }
         });
-        y += h;
+        y += SIGN;
       },
     };
     let main = 0;
     doc.sections.forEach((s, i) => {
-      if (i) newPage();
-      s.forEach((b, k) => draw[b.t](b, s[k + 1], s[k - 1]));
+      if (i) { endArt(); newPage(); }
+      s.forEach((b, k) => draw[b.t](b, s[k + 1], s[k - 1], s[k + 2]));
       if (!i) main = d.getNumberOfPages();
     });
     return { d, main, text };
@@ -356,7 +389,7 @@
     const { d, text } = best, n = d.getNumberOfPages();
     for (let i = 1; i <= n; i++) {
       d.setPage(i);
-      text(`EI Alvin Nowakowski · SIRET ${doc.siret} · ${doc.name}`, L, 287, { size: 7.5, color: MUTE });
+      text(`EI Alvin Nowakowski · ${doc.name}`, L, 287, { size: 7.5, color: MUTE });
       text(`${i} / ${n}`, R, 287, { size: 7.5, color: MUTE, right: true });
     }
     d.setProperties({ title: doc.name, author: 'EI Alvin Nowakowski', creator: 'EI Alvin Nowakowski' });

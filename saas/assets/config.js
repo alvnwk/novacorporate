@@ -56,7 +56,7 @@ window.NOVA_PROJECTS = {
     name: 'Alvin Nowakowski',
     short: 'AN',  // name of the tab on small screens
     mark: 'AN',
-    logo: '/img/brand/an-logo.svg',
+    logo: '/saas/assets/an-logo.svg?v=1',
     tagline: 'Website design',
     path: '/saas-alvin/',
     color: '#8b857a',

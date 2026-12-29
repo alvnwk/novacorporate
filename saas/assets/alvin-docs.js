@@ -4,6 +4,9 @@
    Stored as items: kind "quote", "contract" and one "doc_settings".
    A draft always follows the current settings; once marked as sent, a document
    keeps the wording and details it had that day (field "frozen").
+   Alvin's own signature is drawn or imported in Settings (private database,
+   never in this public code). Signing a document copies it there with a date
+   (field "signed") and freezes the wording; editing the document removes it.
    ========================================================================== */
 (function () {
   'use strict';
@@ -259,6 +262,110 @@
     };
   }
 
+  /* ======================================================== my signature */
+  const INK = [26, 26, 25];
+  const mySign = () => { const s = (settingsItem() || {}).sign; return s && s.img ? s : null; };
+  async function saveSign(sign) {
+    const it = settingsItem(), data = Object.assign({ title: 'Quote and contract settings' }, it ? C.clean(it) : {});
+    if (sign) data.sign = sign; else delete data.sign;
+    if (it) await C.update(it.id, data); else await C.create('doc_settings', data);
+  }
+  /* Keeps the ink only, on a transparent background, cut to its edges. */
+  function trim(src) {
+    const w = src.width, h = src.height, px = src.getContext('2d').getImageData(0, 0, w, h).data;
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 60) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 - x0 < 12 && y1 - y0 < 12) return null;
+    const cw = x1 - x0 + 1, ch = y1 - y0 + 1, k = Math.min(1, 640 / cw, 260 / ch), out = document.createElement('canvas');
+    out.width = Math.max(1, Math.round(cw * k)); out.height = Math.max(1, Math.round(ch * k));
+    const g = out.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, x0, y0, cw, ch, 0, 0, out.width, out.height);
+    return { img: out.toDataURL('image/png'), w: out.width, h: out.height };
+  }
+  /* A photo or a scan: the paper becomes transparent, the ink becomes black. */
+  async function fromFile(file) {
+    const url = URL.createObjectURL(file), im = new Image();
+    try { im.src = url; await im.decode(); } catch (e) { throw new Error('This image cannot be read. Use a PNG or JPG file.'); } finally { URL.revokeObjectURL(url); }
+    const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, c.width, c.height);
+    const data = g.getImageData(0, 0, c.width, c.height), p = data.data, n = p.length / 4, lum = new Float32Array(n), hist = new Uint32Array(256);
+    let clear = 0;
+    for (let i = 0; i < n; i++) { if (p[i * 4 + 3] < 40) clear++; lum[i] = 0.299 * p[i * 4] + 0.587 * p[i * 4 + 1] + 0.114 * p[i * 4 + 2]; hist[Math.round(lum[i])]++; }
+    let paper = 0; for (let s = 0; paper < 255 && s < n * 0.6; paper++) s += hist[paper];
+    const cut = clear > n * 0.05;
+    for (let i = 0; i < n; i++) {
+      if (!cut) p[i * 4 + 3] = Math.max(0, Math.min(1, (paper * 0.8 - lum[i]) / (paper * 0.3))) * 255;
+      for (let j = 0; j < 3; j++) p[i * 4 + j] = INK[j];
+    }
+    g.putImageData(data, 0, 0);
+    const out = trim(c);
+    if (!out) throw new Error('No signature was found in this image.');
+    return out;
+  }
+  /* Draw with the finger, the trackpad or the mouse, or import an image. Resolves to true once saved. */
+  function signaturePad() {
+    const W = 1200, H = 440;
+    let strokes = [], cur = null, file = null, cv, g;
+    const paint = () => {
+      g.clearRect(0, 0, W, H); g.lineWidth = 7; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = `rgb(${INK})`;
+      strokes.forEach((s) => {
+        g.beginPath();
+        if (s.length < 3) { g.arc(s[0][0], s[0][1], 4, 0, 7); g.fill(); return; }
+        g.moveTo(s[0][0], s[0][1]);
+        for (let i = 1; i < s.length - 1; i++) g.quadraticCurveTo(s[i][0], s[i][1], (s[i][0] + s[i + 1][0]) / 2, (s[i][1] + s[i + 1][1]) / 2);
+        g.lineTo(...s[s.length - 1]); g.stroke();
+      });
+    };
+    return N.modal({
+      title: 'My signature', subtitle: 'Draw it below, or import a photo of your signature on white paper.', submit: 'Save', noFocus: true,
+      body: `<div class="sign-pad"><canvas width="${W}" height="${H}" role="img" aria-label="Area to draw your signature"></canvas><span aria-hidden="true"></span></div>
+        <div class="sign-tools"><button class="btn btn-sm" type="button" data-clear>Clear</button><label class="btn btn-sm">${icon('upload')}Import an image<input type="file" accept="image/png,image/jpeg,image/webp" class="sr-only"></label></div>
+        <p class="hint">Stored in the private database, never on the public site.</p>`,
+      onOpen: (form) => {
+        cv = form.querySelector('canvas'); g = cv.getContext('2d', { willReadFrequently: true });
+        const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * (W / r.width), (e.clientY - r.top) * (H / r.height)]; };
+        cv.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); if (file) { file = null; strokes = []; } cv.setPointerCapture(e.pointerId); cur = [at(e)]; strokes.push(cur); paint(); });
+        cv.addEventListener('pointermove', (e) => { if (!cur) return; (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach((x) => cur.push(at(x))); paint(); });
+        ['pointerup', 'pointercancel'].forEach((t) => cv.addEventListener(t, () => { cur = null; }));
+        form.querySelector('[data-clear]').addEventListener('click', () => { strokes = []; file = null; paint(); });
+        const err = form.querySelector('.form-error');
+        form.querySelector('input[type=file]').addEventListener('change', async (e) => {
+          const f = e.target.files[0]; e.target.value = '';
+          if (!f) return;
+          err.hidden = true;
+          try {
+            const got = await fromFile(f), im = new Image(); im.src = got.img; await im.decode();
+            strokes = []; paint(); file = got;
+            const k = Math.min((W * 0.8) / got.w, (H * 0.8) / got.h); g.drawImage(im, (W - got.w * k) / 2, (H - got.h * k) / 2, got.w * k, got.h * k);
+          } catch (ex) { err.textContent = N.humanError(ex); err.hidden = false; }
+        });
+      },
+      onSubmit: async () => {
+        const sign = file || (strokes.length ? trim(cv) : null);
+        if (!sign) throw new Error('Draw your signature or import an image.');
+        await saveSign(sign); N.toast('Signature saved.');
+      },
+    });
+  }
+  async function signDoc(kind, d) {
+    const cfg = cfgOf(d), miss = missing(cfg, d, kind);
+    if (miss.length && !(await N.confirm({ title: 'Some details are missing', text: `This document does not show ${listAnd(miss)}. Sign it anyway?`, submit: 'Sign it anyway', danger: false }))) return;
+    if (!mySign() && !(await signaturePad())) return;
+    const town = String(cfg.biz.address || '').trim().split('\n').pop().replace(/^\s*\d{5}\s*/, '').trim();
+    await N.formModal({
+      title: kind === 'quote' ? 'Sign the quote' : 'Sign the contract', kicker: d.number, raw: 'kicker', small: true, submit: 'Sign',
+      intro: `<div class="sign-view"><img src="${esc(mySign().img)}" alt="My signature"></div>`,
+      fields: [{ name: 'date', label: 'Signed on', type: 'date', required: true, span: 2 }].concat(kind === 'contract' ? [{ name: 'place', label: 'Signed at', required: true, span: 2 }] : []),
+      values: { date: C.today(), place: town },
+      onSubmit: async (v) => {
+        const data = C.clean(d);
+        data.signed = Object.assign({ date: v.date, place: v.place || '' }, mySign());
+        if (!data.frozen) data.frozen = config();
+        await C.update(d.id, data); N.toast('Document signed.'); C.route();
+      },
+    });
+  }
+
   /* ================================================= one quote or contract */
   function renderDoc(view, kind, d) {
     const isQ = kind === 'quote', page = isQ ? 'quotes' : 'contracts', list = isQ ? Q_STATUS : C_STATUS;
@@ -275,10 +382,12 @@
           <section class="card pad doc-side">
             <h2 class="card-title">Status ${expired(d) ? badge(d, list) : ''}</h2>
             <div class="field"><select data-status aria-label="Status">${list.map(([v, l]) => `<option value="${v}"${v === d.status ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
-            <p class="hint">${draft ? 'A draft follows your settings. Once sent, its wording no longer changes.' : 'This document is locked. Set it back to draft to change it.'}</p>
+            <p class="hint">${draft && d.signed ? 'Signed: its wording no longer changes. Editing it removes your signature.' : draft ? 'A draft follows your settings. Once sent, its wording no longer changes.' : 'This document is locked. Set it back to draft to change it.'}</p>
           </section>
           <section class="card pad doc-side">
             <h2 class="card-title">Next steps</h2>
+            ${d.signed ? `<p class="hint sign-ok">${icon('check')}<span>Signed by you on <span data-raw>${esc(N.fmtDate(d.signed.date))}</span></span></p>${['draft', 'sent'].includes(d.status) ? '<button class="btn" type="button" data-act="unsign">Remove my signature</button>' : ''}`
+              : ['declined', 'ended'].includes(d.status) ? '' : `<button class="btn${draft ? ' btn-primary' : ''}" type="button" data-act="sign">${icon('sign')}Sign</button>`}
             ${isQ ? (linked ? `<a class="btn" href="#contracts/${linked.id}">${icon('sign')}Open contract ${esc(linked.number)}</a>` : ['sent', 'accepted'].includes(d.status) ? `<button class="btn" type="button" data-act="contract">${icon('sign')}Create the contract</button>` : '<p class="hint">Mark the quote as sent or accepted to create its contract.</p>')
               : linked ? `<a class="btn" href="#quotes/${linked.id}">${icon('file')}Open quote ${esc(linked.number)}</a>` : ''}
             ${client.email ? `<a class="btn" href="${esc(mail(kind, d, client))}">${icon('external')}Write to the client</a><p class="hint">Opens your mail app with a message ready. Attach the PDF yourself.</p>` : ''}
@@ -297,7 +406,7 @@
         if (!ok) return back();
       }
       const data = C.clean(d); data.status = to;
-      if (to === 'draft') delete data.frozen; else if (!data.frozen) data.frozen = config();
+      if (to === 'draft') { delete data.frozen; delete data.signed; } else if (!data.frozen) data.frozen = config();
       try { await C.update(d.id, data); N.toast('Status updated.'); C.route(); } catch (ex) { back(); N.toast(N.humanError(ex), 'error'); }
     };
     view.onclick = async (e) => {
@@ -310,8 +419,13 @@
         catch (ex) { N.toast(N.humanError(ex), 'error'); }
         b.disabled = false; b.classList.remove('is-loading');
       }
-      if (a === 'edit') { if (isQ) { E.draft = null; C.go(`quotes/${d.id}/edit`); } else editText({ title: `Text of ${d.number}`, subtitle: 'For this contract only. The template is in Settings.', value: d.text || config().texts.contract, original: config().texts.contract, save: async (v) => { const data = C.clean(d); if (v) data.text = v; else delete data.text; await C.update(d.id, data); } }); }
+      if (a === 'edit') { if (isQ) { E.draft = null; C.go(`quotes/${d.id}/edit`); } else editText({ title: `Text of ${d.number}`, subtitle: 'For this contract only. The template is in Settings.', value: d.text || config().texts.contract, original: config().texts.contract, save: async (v) => { const data = C.clean(d); delete data.signed; delete data.frozen; if (v) data.text = v; else delete data.text; await C.update(d.id, data); } }); }
       if (a === 'contract') newContract([d]);
+      if (a === 'sign') { try { await signDoc(kind, d); } catch (ex) { N.toast(N.humanError(ex), 'error'); } }
+      if (a === 'unsign') {
+        const data = C.clean(d); delete data.signed; if (draft) delete data.frozen;
+        try { await C.update(d.id, data); N.toast('Signature removed.'); C.route(); } catch (ex) { N.toast(N.humanError(ex), 'error'); }
+      }
       if (a === 'copy') { const n = JSON.parse(JSON.stringify(d)), fresh = blank(); E.draft = Object.assign(fresh, { client: Object.assign(fresh.client, n.client), project: n.project, delay: n.delay, deposit: n.deposit, balance_days: n.balance_days, lines: n.lines.map(line) }); C.go('quotes/new'); }
       if (a === 'del') {
         if (isQ && linked) return N.toast('Delete its contract first.', 'error');
@@ -338,7 +452,7 @@
       ].filter(Boolean),
       onSubmit: async (v) => {
         const q = list.find((x) => x.id === v.quote) || list[0], number = nextNumber('contract', 'C', v.date);
-        const snap = C.clean(q); delete snap.frozen; delete snap.status; delete snap.title;
+        const snap = C.clean(q); delete snap.frozen; delete snap.signed; delete snap.status; delete snap.title;
         const row = await C.create('contract', { title: titleFor(number, q.client.name), number, status: 'draft', date: v.date, quote_id: q.id, quote: snap, annex: !!v.annex || q.client.type === 'person' });
         C.updateCounts(); C.go(`contracts/${row.id}`);
       },
@@ -346,7 +460,7 @@
   }
 
   /* ============================================================== settings */
-  const MARKUP = '<b>## Title</b> · <b>- bullet</b> · <b>**bold**</b> · <b>[ ] tick box</b> · <b>&gt; boxed line</b>. Words between braces, such as <b>{total}</b> or <b>{delai}</b>, are filled in automatically: keep them.';
+  const MARKUP = '<b>## Title</b> · <b>- bullet</b> · <b>**bold**</b> · <b>[ ] tick box</b> · <b>&gt; form line</b>. Words between braces, such as <b>{total}</b> or <b>{delai}</b>, are filled in automatically: keep them.';
   function editText(o) {
     return N.modal({
       title: o.title, subtitle: o.subtitle, wide: true, submit: 'Save', noFocus: true,
@@ -377,12 +491,21 @@
       ${miss.length ? `<div class="card doc-note">${icon('alert')}<p>Still to fill in: <b>${esc(listAnd(miss))}</b>.</p></div>` : ''}
       <div class="set-grid">
         ${cards.map(([k, ic, t, body]) => `<section class="card pad"><div class="card-head"><h2 class="card-title">${icon(ic)}${t}</h2><button class="btn btn-sm" type="button" data-act="${k}" aria-label="Edit ${t.toLowerCase()}">Edit</button></div>${body}</section>`).join('')}
+        <section class="card pad"><div class="card-head"><h2 class="card-title">${icon('sign')}My signature</h2><button class="btn btn-sm" type="button" data-sign="edit">${mySign() ? 'Replace' : 'Add'}</button></div>
+          ${mySign() ? `<div class="sign-view"><img src="${esc(mySign().img)}" alt="My signature"></div><button class="btn btn-sm btn-quiet-danger" type="button" data-sign="del">${icon('trash')}Delete</button>` : '<p class="hint">Draw it once: you can then sign each quote and contract in one click.</p>'}
+        </section>
         <section class="card pad"><div class="card-head"><h2 class="card-title">${icon('note')}Texts</h2></div>
           ${texts.map(([k, l]) => `<p class="sum-l"><span>${l}${cfg.texts[k] !== T.texts[k] ? ' <span class="badge">Changed</span>' : ''}</span><button class="btn btn-sm" type="button" data-text="${k}" aria-label="Edit: ${l.toLowerCase()}">Edit</button></p>`).join('')}
         </section>
       </div>`;
     const num = (name, label, min) => ({ name, label, type: 'number', required: true, min: min || 0, step: 'any', inputmode: 'decimal' });
-    view.onclick = (e) => {
+    view.onclick = async (e) => {
+      const sg = e.target.closest('[data-sign]');
+      if (sg) {
+        if (sg.dataset.sign === 'edit') { if (await signaturePad()) C.route(); return; }
+        if (await N.confirm({ title: 'Delete your signature?', text: 'Documents already signed keep it.', submit: 'Delete' })) { try { await saveSign(null); N.toast('Signature deleted.'); C.route(); } catch (ex) { N.toast(N.humanError(ex), 'error'); } }
+        return;
+      }
       const tx = e.target.closest('[data-text]');
       if (tx) { const k = tx.dataset.text; return void editText({ title: texts.find((x) => x[0] === k)[1], subtitle: 'Template used for every new document.', value: cfg.texts[k], original: T.texts[k], save: async (v) => { const it = settingsItem(), now = Object.assign({}, it && it.texts); if (v) now[k] = v; else delete now[k]; const data = Object.assign({ title: 'Quote and contract settings' }, it ? C.clean(it) : {}, { texts: now }); if (it) await C.update(it.id, data); else await C.create('doc_settings', data); } }); }
       const b = e.target.closest('[data-act]');
