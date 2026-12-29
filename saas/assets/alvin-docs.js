@@ -73,7 +73,7 @@
         ${all.length ? `<div class="rows">${all.map((d) => `
           <div class="row">
             <span class="doc-ico">${icon(o.icon)}</span>
-            <button class="row-main" type="button" data-act="open" data-id="${d.id}"><b>${esc(o.client(d).name || 'No name')}</b><small>${esc(d.number)} · ${esc(N.fmtDate(d.date))}${o.quote(d).project ? ' · ' + esc(o.quote(d).project) : ''}</small></button>
+            <button class="row-main" type="button" data-act="open" data-id="${d.id}"><b data-raw>${esc(o.client(d).name || N.L.tr('No name'))}</b><small>${esc(d.number)} · ${esc(N.fmtDate(d.date))}${o.quote(d).project ? ' · ' + esc(o.quote(d).project) : ''}</small></button>
             <span class="doc-amount">${esc(money(Paper.totals(o.quote(d)).total))}</span>
             ${badge(d, o.status)}
           </div>`).join('')}</div>` : o.empty}
@@ -266,7 +266,7 @@
     const draft = d.status === 'draft', cfg = cfgOf(d), miss = missing(cfg, d, kind);
     view.innerHTML = `
       ${crumb(page, d.number)}
-      <div class="page-head"><div><h1 class="page-title">${esc(client.name || 'No name')}</h1><p class="page-sub">${isQ ? 'Quote' : 'Contract'} ${esc(d.number)} · ${esc(money(Paper.totals(q).total))}</p></div>
+      <div class="page-head"><div><h1 class="page-title" data-raw>${esc(client.name || N.L.tr('No name'))}</h1><p class="page-sub">${isQ ? 'Quote' : 'Contract'} ${esc(d.number)} · ${esc(money(Paper.totals(q).total))}</p></div>
         <div class="page-actions">${draft ? `<button class="btn" type="button" data-act="edit">${icon('edit')}${isQ ? 'Edit' : 'Edit the text'}</button>` : ''}<button class="btn btn-primary" type="button" data-act="pdf">${icon('download')}Download PDF</button></div></div>
       ${notice(miss)}
       <div class="cols cols--side doc-view">

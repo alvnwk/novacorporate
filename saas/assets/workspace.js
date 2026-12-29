@@ -57,7 +57,7 @@
   const LEGACY_TYPES = { 'Réunion': 'Meeting', 'Échéance': 'Deadline', 'Évènement': 'Event', 'Formation': 'Training', 'Autre': 'Other' };
   const evType = (c) => LEGACY_TYPES[c] || c || 'Other';
   const evColor = (c) => (EVENT_TYPES.find((t) => t.value === evType(c)) || EVENT_TYPES[4]).color;
-  const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MONTHS_SHORT = N.L.fr ? ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   const S = { me: null, items: [], loadedAt: 0, page: 'overview', ui: {} };
 
@@ -66,9 +66,10 @@
   const rows = (kind) => S.items.filter((i) => i.kind === kind).map(flat);
   const raw = (id) => S.items.find((i) => i.id === id);
   const today = () => N.isoDay();
+  const byText = (a, b) => N.L.tr(a).localeCompare(N.L.tr(b), N.L.lang);
   const uniq = (arr) => [...new Set(arr.filter(Boolean))];
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
-  const matches = (o, q, keys) => !q || keys.some((k) => String(o[k] || '').toLowerCase().includes(q));
+  const matches = (o, q, keys) => !q || keys.some((k) => String(o[k] || '').toLowerCase().includes(q) || (['category', 'method'].includes(k) && String(N.L.tr(o[k]) || '').toLowerCase().includes(q)));
   const signed = (e) => (e.type === 'in' ? 1 : -1) * (Number(e.amount) || 0);
   const monthKey = (s) => String(s || '').slice(0, 7);
   const catsFor = (kind, field, defaults) => uniq([...(defaults || []), ...rows(kind).map((r) => r[field])]);
@@ -230,7 +231,7 @@
   function barChart(months) {
     const max = Math.max(0, ...months.map((m) => Math.max(m.inc, m.out)));
     const step = niceStep(max / 4), n = Math.max(1, Math.ceil(max / step - 1e-9)), top = step * n;
-    const tick = (v) => (v >= 1000 ? `€${fmtNum(v / 1000)}K` : `€${fmtNum(v)}`);
+    const tick = (v) => (N.L.fr ? `${fmtNum(v)}\u00a0€` : v >= 1000 ? `€${fmtNum(v / 1000)}K` : `€${fmtNum(v)}`);
     const bar = (v, cls) => `<i class="${cls}${v > 0 ? '' : ' zero'}" style="height:${((v / top) * 100).toFixed(1)}%"></i>`;
     return `<div class="bars bars--${months.length}" role="group" aria-label="Income and expenses per month">
       <div class="bars-y" aria-hidden="true">${Array.from({ length: n + 1 }, (_, k) => `<span>${tick(step * k)}</span>`).join('')}</div>
@@ -333,7 +334,7 @@
             ${up.length ? `<div class="rows">${up.slice(0, 5).map((e) => `
               <div class="row">
                 ${dateBox(e.date)}
-                <button class="row-main" type="button" data-act="open-ev" data-id="${e.id}"><b>${esc(e.title)}</b><small>${esc(relDay(e.date))} · ${esc(timeRange(e))}${e.place ? ' · ' + esc(e.place) : ''}</small></button>
+                <button class="row-main" type="button" data-act="open-ev" data-id="${e.id}"><b data-raw>${esc(e.title)}</b><small>${esc(relDay(e.date))} · ${esc(timeRange(e))}${e.place ? ' · ' + esc(e.place) : ''}</small></button>
                 <span class="badge" style="--c:${evColor(e.category)}"><i class="dot"></i>${esc(evType(e.category))}</span>
               </div>`).join('')}</div>` : empty('calendar', 'Nothing planned', 'The next calendar events will show up here.', '<a class="btn" href="#calendar">Add an event</a>').replace('class="empty"', 'class="empty empty--sm"')}
           </section>
@@ -342,7 +343,7 @@
             ${recentRaw.length ? `<div class="stack-list">${recentRaw.map((i) => `
               <a class="mini" href="#${PAGES[pageOf[i.kind]] ? PAGES[pageOf[i.kind]].slug : 'overview'}">
                 <span class="mini-top mono">${icon(PAGES[pageOf[i.kind]] ? PAGES[pageOf[i.kind]].icon : 'file')}${esc(kindLabel[i.kind])}<span class="grow"></span><span>${esc(N.ago(i.created_at))}</span></span>
-                <b>${esc(titleOf(i))}</b>
+                <b data-raw>${esc(titleOf(i))}</b>
                 <small>${esc(subOf(i))}${i.created_by ? ' · by ' + esc(by(i.created_by)) : ''}</small>
               </a>`).join('')}</div>` : empty('file', 'Still empty', 'What the team adds will show up here.').replace('class="empty"', 'class="empty empty--sm"')}
           </section>
@@ -385,11 +386,11 @@
     const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return d; });
     const list = eventsOn(wk.day, evs);
     const next = upcoming().find((e) => e.date > wk.day);
-    const item = (e, when) => `<button type="button" data-act="open-ev" data-id="${e.id}"><i class="dot" style="--c:${evColor(e.category)}"></i><span><b>${esc(e.title)}</b><small>${esc(when)}${e.place ? ' · ' + esc(e.place) : ''}</small></span></button>`;
+    const item = (e, when) => `<button type="button" data-act="open-ev" data-id="${e.id}"><i class="dot" style="--c:${evColor(e.category)}"></i><span><b data-raw>${esc(e.title)}</b><small>${esc(when)}${e.place ? ' · ' + esc(e.place) : ''}</small></span></button>`;
     return `
       <div class="week-head">
         <button class="icon-btn" type="button" data-act="week-prev" aria-label="Previous week">${icon('chevron-left')}</button>
-        <h2>${esc(N.parseDay(wk.day).toLocaleDateString(N.LOCALE, { month: 'long', year: 'numeric' }))}</h2>
+        <h2>${esc(N.cap(N.parseDay(wk.day).toLocaleDateString(N.LOCALE, { month: 'long', year: 'numeric' })))}</h2>
         <button class="icon-btn" type="button" data-act="week-next" aria-label="Next week">${icon('chevron-right')}</button>
       </div>
       <div class="week-days">${days.map((d) => {
@@ -421,7 +422,7 @@
   }
 
   /* =================================================================== NOTES */
-  const noteTitle = (n) => (n.title || '').trim() || String(n.content || '').trim().split('\n')[0].slice(0, 80) || 'Untitled note';
+  const noteTitle = (n) => (n.title || '').trim() || String(n.content || '').trim().split('\n')[0].slice(0, 80) || N.L.tr('Untitled note');
   function noteExcerpt(n, max) {
     let text = String(n.content || '').trim();
     if (!(n.title || '').trim()) text = text.split('\n').slice(1).join('\n').trim(); // first line is already the title
@@ -453,7 +454,7 @@
   function pageNotes(view) {
     const ui = (S.ui.notes = S.ui.notes || { q: '', cat: '' });
     const all = rows('note');
-    const cats = uniq(all.map((n) => n.category)).sort((a, b) => a.localeCompare(b, 'en'));
+    const cats = uniq(all.map((n) => n.category)).sort(byText);
     if (ui.cat && !cats.includes(ui.cat)) ui.cat = '';
     view.innerHTML = `
       ${head('Notes', `${plural(all.length, 'note')} · shared with the ${esc(P.name)} team`, addBtn('New note'))}
@@ -463,8 +464,8 @@
       <article class="ncard${n.pinned ? ' is-pinned' : ''}">
         <button class="ncard-pin" type="button" data-act="pin" data-id="${n.id}" aria-pressed="${!!n.pinned}" title="${n.pinned ? 'Unpin' : 'Pin to the top'}" aria-label="${n.pinned ? 'Unpin' : 'Pin to the top'}">${icon('tack')}</button>
         <button class="ncard-body" type="button" data-act="open" data-id="${n.id}">
-          <b>${esc(noteTitle(n))}</b>
-          ${noteExcerpt(n) ? `<p>${esc(noteExcerpt(n, 700))}</p>` : ''}
+          <b data-raw>${esc(noteTitle(n))}</b>
+          ${noteExcerpt(n) ? `<p data-raw>${esc(noteExcerpt(n, 700))}</p>` : ''}
         </button>
         <footer class="ncard-foot">${n.category ? `<span class="badge">${esc(n.category)}</span>` : ''}<span class="grow"></span><span>${esc(N.ago(n._upd || n._at))}${n._by ? ' · ' + esc(by(n._by)) : ''}</span></footer>
       </article>`;
@@ -521,7 +522,7 @@
   function pageLinks(view) {
     const ui = (S.ui.links = S.ui.links || { q: '', cat: '' });
     const all = rows('link');
-    const cats = uniq(all.map((l) => l.category || 'General')).sort((a, b) => a.localeCompare(b, 'en'));
+    const cats = uniq(all.map((l) => l.category || 'General')).sort(byText);
     if (ui.cat && !cats.includes(ui.cat)) ui.cat = '';
     view.innerHTML = `
       ${head('Useful links', plural(all.length, 'link'), addBtn('Add a link'))}
@@ -534,7 +535,7 @@
       const box = view.querySelector('[data-results]');
       if (!all.length) { box.innerHTML = `<div class="card">${empty('link', 'No links yet', 'Gather here the websites, tools and resources the team uses often.', addBtn('Add the first link'))}</div>`; return; }
       if (!list.length) { box.innerHTML = `<div class="card">${empty('search', 'No results', 'Try another keyword.')}</div>`; return; }
-      const groups = uniq(list.map((l) => l.category || 'General')).sort((a, b) => a.localeCompare(b, 'en'));
+      const groups = uniq(list.map((l) => l.category || 'General')).sort(byText);
       box.innerHTML = groups.map((g) => {
         const items = list.filter((l) => (l.category || 'General') === g);
         return `<section class="group"><h2 class="group-title mono">${esc(g)} <span>${items.length}</span></h2><div class="lgrid">${items.map((l) => `
@@ -605,10 +606,10 @@
         <thead><tr><th>Date</th><th>Metric</th><th class="r">Value</th><th>Source</th><th>Comment</th><th></th></tr></thead>
         <tbody>${list.map((s) => `<tr>
           <td class="nowrap">${esc(fmtDate(s.date))}</td>
-          <td class="nowrap"><b style="font-weight:500">${esc(s.metric)}</b></td>
+          <td class="nowrap"><b data-raw style="font-weight:500">${esc(s.metric)}</b></td>
           <td class="r nowrap num">${esc(fmtNum(s.value))} <span class="muted">${esc(s.unit || '')}</span></td>
           <td>${s.source ? `<a class="src" href="${esc(N.safeUrl(s.source))}" target="_blank" rel="noopener noreferrer">${esc(N.domainOf(s.source))}${icon('arrow-up-right')}</a>` : '<span class="muted">—</span>'}</td>
-          <td><span class="comment">${esc(s.comment || '')}</span></td>
+          <td><span class="comment" data-raw>${esc(s.comment || '')}</span></td>
           <td class="r">${actions(s.id)}</td>
         </tr>`).join('')}</tbody></table></div>`;
     };
@@ -661,7 +662,7 @@
       ? `From ${fmtDate(e.date, { weekday: 'long', day: 'numeric', month: 'long' })} to ${fmtDate(e.end_date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`
       : fmtDate(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     const res = await N.modal({
-      title: e.title, kicker: evType(e.category), small: true, noFocus: true,
+      title: e.title, raw: 'title', kicker: evType(e.category), small: true, noFocus: true,
       body: `<div class="ev-detail">
         <div class="ev-line">${icon('calendar')}<span>${esc(when)}</span></div>
         <div class="ev-line">${icon('clock')}<span>${esc(timeRange(e))}</span></div>
@@ -685,7 +686,7 @@
       body: `<div class="rows">${list.map((e) => `
         <div class="row" style="grid-template-columns:auto minmax(0,1fr)">
           <span class="ev-dot" style="--c:${evColor(e.category)}"></span>
-          <button class="row-main" type="button" data-open="${e.id}"><b>${esc(e.title)}</b><small>${esc(timeRange(e))}${e.place ? ' · ' + esc(e.place) : ''}</small></button>
+          <button class="row-main" type="button" data-open="${e.id}"><b data-raw>${esc(e.title)}</b><small>${esc(timeRange(e))}${e.place ? ' · ' + esc(e.place) : ''}</small></button>
         </div>`).join('')}</div>`,
       cancel: 'Close', submit: 'Add an event',
       onSubmit: () => 'add',
@@ -732,7 +733,7 @@
     const ui = (S.ui.cal = S.ui.cal || { y: t.getFullYear(), m: t.getMonth(), mode: 'month', past: false });
     const evs = rows('event');
     const up = upcoming();
-    const monthName = new Date(ui.y, ui.m, 1).toLocaleDateString(N.LOCALE, { month: 'long', year: 'numeric' });
+    const monthName = N.cap(new Date(ui.y, ui.m, 1).toLocaleDateString(N.LOCALE, { month: 'long', year: 'numeric' }));
     view.innerHTML = `
       ${head('Calendar', `${plural(up.length, 'upcoming event')}`, `${evs.length ? `<button class="btn" type="button" data-act="ics" title="File to import into Apple Calendar, Google Calendar, Outlook…">${icon('download')}Export (.ics)</button>` : ''}${addBtn('New event')}`)}
       <div class="cols cols--side">
@@ -755,7 +756,7 @@
           ${up.length ? `<div class="rows">${up.slice(0, 8).map((e) => `
             <div class="row" style="grid-template-columns:auto minmax(0,1fr)">
               ${dateBox(e.date)}
-              <button class="row-main" type="button" data-act="open" data-id="${e.id}"><b>${esc(e.title)}</b><small><i class="dot" style="--c:${evColor(e.category)};margin-right:6px"></i>${esc(relDay(e.date))} · ${esc(timeRange(e))}</small></button>
+              <button class="row-main" type="button" data-act="open" data-id="${e.id}"><b data-raw>${esc(e.title)}</b><small><i class="dot" style="--c:${evColor(e.category)};margin-right:6px"></i>${esc(relDay(e.date))} · ${esc(timeRange(e))}</small></button>
             </div>`).join('')}</div>` : `<div class="empty empty--sm">${icon('calendar')}<b>Nothing planned</b><p>Click a day to add an event.</p></div>`}
         </aside>
       </div>`;
@@ -810,11 +811,11 @@
     const months = uniq(list.map((e) => monthKey(e.date)));
     return months.map((mk) => {
       const [y, m] = mk.split('-').map(Number);
-      return `<h3 class="group-title mono" style="margin-top:18px">${esc(new Date(y, m - 1, 1).toLocaleDateString(N.LOCALE, { month: 'long', year: 'numeric' }))}</h3>
+      return `<h3 class="group-title mono" style="margin-top:18px">${esc(N.cap(new Date(y, m - 1, 1).toLocaleDateString(N.LOCALE, { month: 'long', year: 'numeric' })))}</h3>
         <div class="rows">${list.filter((e) => monthKey(e.date) === mk).map((e) => `
           <div class="row"${(e.end_date || e.date) < t ? ' style="opacity:.55"' : ''}>
             ${dateBox(e.date)}
-            <button class="row-main" type="button" data-act="open" data-id="${e.id}"><b>${esc(e.title)}</b><small>${esc(timeRange(e))}${e.place ? ' · ' + esc(e.place) : ''}${e.end_date ? ' · until ' + esc(fmtDate(e.end_date, { day: 'numeric', month: 'short' })) : ''}</small></button>
+            <button class="row-main" type="button" data-act="open" data-id="${e.id}"><b data-raw>${esc(e.title)}</b><small>${esc(timeRange(e))}${e.place ? ' · ' + esc(e.place) : ''}${e.end_date ? ' · until ' + esc(fmtDate(e.end_date, { day: 'numeric', month: 'short' })) : ''}</small></button>
             <span class="badge" style="--c:${evColor(e.category)}"><i class="dot"></i>${esc(evType(e.category))}</span>
           </div>`).join('')}</div>`;
     }).join('') + `<div style="margin-top:14px">${toggle}</div>`;
@@ -877,7 +878,7 @@
     const key = 'docs-' + kind;
     const ui = (S.ui[key] = S.ui[key] || { q: '', cat: '' });
     const all = rows(kind);
-    const cats = uniq(all.map((d) => d.category || 'Uncategorised')).sort((a, b) => a.localeCompare(b, 'en'));
+    const cats = uniq(all.map((d) => d.category || 'Uncategorised')).sort(byText);
     if (ui.cat && !cats.includes(ui.cat)) ui.cat = '';
     view.innerHTML = `
       ${head(meta.title, plural(all.length, 'document'), addBtn('Add a document'))}
@@ -895,7 +896,7 @@
       box.innerHTML = `<div class="table-wrap"><table class="table">
         <thead><tr><th>Document</th><th>Category</th><th>Date</th><th>Location</th><th>Added</th><th></th></tr></thead>
         <tbody>${list.map((d) => `<tr>
-          <td><div class="cell-main">${fileBadge(d)}<span><b>${esc(d.title)}</b>${d.notes ? `<small>${esc(d.notes)}</small>` : ''}</span></div></td>
+          <td><div class="cell-main">${fileBadge(d)}<span><b data-raw>${esc(d.title)}</b>${d.notes ? `<small>${esc(d.notes)}</small>` : ''}</span></div></td>
           <td>${d.category ? `<span class="badge">${esc(d.category)}</span>` : '<span class="muted">—</span>'}</td>
           <td class="nowrap">${d.date ? esc(fmtDate(d.date)) : '<span class="muted">—</span>'}</td>
           <td class="nowrap muted">${d.file ? `File · ${esc(N.fmtSize(d.file.size))}` : esc(N.domainOf(d.link))}</td>
@@ -958,7 +959,7 @@
     const out = period.filter((e) => e.type === 'out').reduce((s, e) => s + (+e.amount || 0), 0);
     const bal = all.reduce((s, e) => s + signed(e), 0);
     const periodLabel = ui.period === 'all' ? 'since the start' : ui.period === 'year' ? `in ${ui.year}` : 'this month';
-    const cats = uniq(period.map((e) => e.category || 'Uncategorised')).sort((a, b) => a.localeCompare(b, 'en'));
+    const cats = uniq(period.map((e) => e.category || 'Uncategorised')).sort(byText);
     if (ui.cat && !cats.includes(ui.cat)) ui.cat = '';
 
     view.innerHTML = `
@@ -1009,7 +1010,7 @@
         <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Method</th><th class="r">Amount</th><th></th></tr></thead>
         <tbody>${list.map((e) => `<tr>
           <td class="nowrap">${esc(fmtDate(e.date))}</td>
-          <td><div class="cell-main" style="min-width:180px"><span><b>${esc(e.label)}</b>${e.notes ? `<small>${esc(e.notes)}</small>` : ''}</span></div></td>
+          <td><div class="cell-main" style="min-width:180px"><span><b data-raw>${esc(e.label)}</b>${e.notes ? `<small>${esc(e.notes)}</small>` : ''}</span></div></td>
           <td>${e.category ? `<span class="badge">${esc(e.category)}</span>` : '<span class="muted">—</span>'}</td>
           <td class="nowrap muted">${esc(e.method || '')}</td>
           <td class="r"><span class="amount ${e.type === 'in' ? 'in' : ''}">${e.type === 'in' ? '+' : '−'}${esc(fmtMoney(e.amount))}</span></td>
@@ -1070,7 +1071,7 @@
     const ui = (S.ui.dir = S.ui.dir || { tab: 'all', q: '', council: '' });
     const all = rows('member').sort((a, b) => a.name.localeCompare(b.name, 'en'));
     const exec = all.filter((m) => m.exec).sort((a, b) => (a.exec_order || 99) - (b.exec_order || 99) || a.name.localeCompare(b.name, 'en'));
-    const councils = uniq(all.map((m) => m.council)).sort((a, b) => a.localeCompare(b, 'en'));
+    const councils = uniq(all.map((m) => m.council)).sort(byText);
     if (ui.council && !councils.includes(ui.council)) ui.council = '';
     view.innerHTML = `
       ${head('Directory', `${plural(all.length, 'member')} · ${exec.length} on the executive board`, `${all.length ? `<button class="btn" type="button" data-act="csv">${icon('download')}Export</button>` : ''}${addBtn('Add a member')}`)}
@@ -1112,7 +1113,7 @@
       box.innerHTML = `<section class="card pad"><div class="table-wrap"><table class="table">
         <thead><tr><th>Member</th><th>Council / team</th><th>Contact</th><th>University / city</th><th>Since</th><th></th></tr></thead>
         <tbody>${list.map((m) => `<tr>
-          <td><div class="who"><span class="avatar avatar--sm">${esc(N.initials(m.name))}</span><span><b>${esc(m.name)}${m.exec ? `<svg class="exec-star" viewBox="0 0 24 24" aria-label="Executive board"><path d="m12 3.8 2.5 5.1 5.6.8-4 4 1 5.5-5.1-2.7-5 2.7.9-5.5-4-4 5.6-.8Z"/></svg>` : ''}</b><small>${esc(m.role || 'Member')}</small></span></div></td>
+          <td><div class="who"><span class="avatar avatar--sm">${esc(N.initials(m.name))}</span><span><b data-raw>${esc(m.name)}${m.exec ? `<svg class="exec-star" viewBox="0 0 24 24" aria-label="Executive board"><path d="m12 3.8 2.5 5.1 5.6.8-4 4 1 5.5-5.1-2.7-5 2.7.9-5.5-4-4 5.6-.8Z"/></svg>` : ''}</b><small>${esc(m.role || 'Member')}</small></span></div></td>
           <td>${m.council ? `<span class="badge">${esc(m.council)}</span>` : '<span class="muted">—</span>'}</td>
           <td class="nowrap">${m.email ? `<a class="src" href="mailto:${esc(m.email)}">${icon('mail')}${esc(m.email)}</a>` : ''}${m.phone ? `<br><a class="src" href="tel:${esc(m.phone.replace(/\s+/g, ''))}">${icon('phone')}${esc(m.phone)}</a>` : ''}${!m.email && !m.phone ? '<span class="muted">—</span>' : ''}</td>
           <td class="muted">${esc(m.school || '—')}</td>

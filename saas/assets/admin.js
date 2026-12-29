@@ -183,7 +183,7 @@
 
   function editPerson(m) {
     N.formModal({
-      title: 'Edit', kicker: m.email, small: true,
+      title: 'Edit', kicker: m.email, raw: 'kicker', small: true,
       fields: [{ name: 'full_name', label: 'First and last name', span: 2 }],
       values: { full_name: m.full_name },
       onSubmit: async (v) => { const u = await N.api.updateMember(m.email, { full_name: v.full_name }); Object.assign(m, u || { full_name: v.full_name }); },
@@ -192,6 +192,15 @@
 
   function inviteText(m) {
     const spaces = m.is_admin ? N.PROJECT_IDS.map((p) => N.PROJECTS[p].name) : (m.projects || []).map((p) => N.PROJECTS[p] ? N.PROJECTS[p].name : p);
+    if (N.L.fr) return `Bonjour${N.firstName(m) ? ` ${N.firstName(m)}` : ''},
+
+Votre accès à l’espace privé Nova est ouvert${spaces.length ? ` (${spaces.join(', ')})` : ''}.
+
+1. Allez sur ${location.origin}/saas
+2. Cliquez sur « First sign-in? » (première connexion)
+3. Saisissez votre adresse (${m.email}) et choisissez votre mot de passe.
+
+Merci de ne pas partager ce lien.`;
     const hi = N.firstName(m) ? `Hi ${N.firstName(m)},` : 'Hi,';
     return `${hi}
 
@@ -207,9 +216,9 @@ Please do not share this link.`;
   function showInvite(m) {
     const text = inviteText(m);
     N.modal({
-      title: 'Message to send', kicker: label(m),
+      title: 'Message to send', kicker: label(m), raw: 'kicker',
       subtitle: 'Copy this message and send it to the person (email, chat…).',
-      body: `<div class="invite">${esc(text)}</div>`,
+      body: `<div class="invite" data-raw>${esc(text)}</div>`,
       cancel: 'Close', submit: 'Copy the message', noFocus: true,
       onSubmit: async () => {
         try { await navigator.clipboard.writeText(text); }

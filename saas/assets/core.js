@@ -12,7 +12,8 @@
   const LOCAL = ['localhost', '127.0.0.1', '[::1]', '::1'].includes(host) || /\.(localhost|test)$/.test(host);
   const MODE = CFG.supabaseUrl && CFG.supabaseAnonKey ? 'live' : LOCAL ? 'demo' : 'off';
   const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js';
-  const LOCALE = 'en-GB';
+  const L = window.NovaLang;
+  const LOCALE = L.locale;
 
   /* Light / dark mode: remembered per browser, light by default. */
   const THEME_KEY = 'nova-theme';
@@ -24,6 +25,7 @@
     if (m) m.content = t === 'light' ? '#e7e6e8' : '#101112';
   }
   applyTheme(getTheme());
+  L.start();
 
   /* ---------------------------------------------------------------- helpers */
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2));
@@ -56,7 +58,7 @@
     const d = s instanceof Date ? s : parseDay(s);
     return d ? d.toLocaleDateString(LOCALE, opts || { day: 'numeric', month: 'short', year: 'numeric' }) : '';
   }
-  const fmtLong = (d = new Date()) => d.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const fmtLong = (d = new Date()) => cap(d.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
   const EUR = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: 'EUR' });
   const EUR0 = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   const NUM = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 2 });
@@ -692,7 +694,8 @@
   let fieldSeq = 0;
   function fieldHtml(f, v) {
     const id = 'f' + ++fieldSeq;
-    const val = v != null ? v : f.value != null ? f.value : '';
+    let val = v != null ? v : f.value != null ? f.value : '';
+    if (f.list && f.list.includes(val)) val = L.tr(val);
     const span = f.span === 2 ? ' span-2' : '';
     const show = f.showIf ? ` data-show-if="${esc(f.showIf)}"` : '';
     const opt = f.required || ['checkbox', 'segment', 'select'].includes(f.type) || f.optional === false ? '' : '<em>optional</em>';
@@ -726,7 +729,7 @@
       default: {
         const list = f.list && f.list.length ? ` list="${id}-l"` : '';
         input = `<input id="${id}" name="${f.name}" type="${f.type || 'text'}" value="${esc(val)}"${attrs}${list}>` +
-          (list ? `<datalist id="${id}-l">${f.list.map((o) => `<option value="${esc(o)}"></option>`).join('')}</datalist>` : '');
+          (list ? `<datalist id="${id}-l">${f.list.map((o) => `<option value="${esc(L.tr(o))}"></option>`).join('')}</datalist>` : '');
       }
     }
     return `<div class="field${span}"${show}><label for="${id}">${esc(f.label)}${opt}</label>${input}${hint}</div>`;
@@ -741,6 +744,8 @@
       else if (f.type === 'file') out[f.name] = (el.files && el.files[0]) || null;
       else if (f.type === 'number') out[f.name] = el.value === '' ? null : Number(el.value);
       else out[f.name] = String(el.value || '').trim();
+      /* a suggestion chosen in French is stored like the original one */
+      if (f.list && L.fr) { const o = f.list.find((x) => L.tr(x) === out[f.name]); if (o) out[f.name] = o; }
     });
     return out;
   }
@@ -784,7 +789,7 @@
       dlg.innerHTML = `
         <form class="modal-box" novalidate>
           <header class="modal-head">
-            <div>${o.kicker ? `<p class="mono modal-kicker">${esc(o.kicker)}</p>` : ''}<h2>${esc(o.title)}</h2>${o.subtitle ? `<p class="modal-sub">${esc(o.subtitle)}</p>` : ''}</div>
+            <div>${o.kicker ? `<p class="mono modal-kicker"${o.raw === 'kicker' ? ' data-raw' : ''}>${esc(o.kicker)}</p>` : ''}<h2${o.raw === 'title' ? ' data-raw' : ''}>${esc(o.title)}</h2>${o.subtitle ? `<p class="modal-sub">${esc(o.subtitle)}</p>` : ''}</div>
             <button type="button" class="icon-btn" data-close aria-label="Close">${icon('x')}</button>
           </header>
           <div class="modal-body">${o.body || ''}</div>
@@ -884,7 +889,7 @@
 
   function csv(rows, cols) {
     const cell = (v) => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    return '﻿' + [cols.map((c) => cell(c.label)).join(',')].concat(rows.map((r) => cols.map((c) => cell(typeof c.get === 'function' ? c.get(r) : r[c.key])).join(','))).join('\r\n');
+    return '﻿' + [cols.map((c) => cell(L.tr(c.label))).join(',')].concat(rows.map((r) => cols.map((c) => cell(typeof c.get === 'function' ? (c.raw ? c.get(r) : L.tr(c.get(r))) : ['category', 'method'].includes(c.key) ? L.tr(r[c.key]) : r[c.key])).join(','))).join('\r\n');
   }
   function download(name, content, type) {
     const a = document.createElement('a');
@@ -907,7 +912,14 @@
     applyTheme(t);
     refreshThemeButtons();
   }
-  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-action="theme"]')) toggleTheme(); });
+  document.addEventListener('click', async (e) => {
+    if (!e.target.closest) return;
+    if (e.target.closest('[data-action="theme"]')) toggleTheme();
+    if (e.target.closest('[data-action="lang"]')) {
+      if (L.unsaved() && !(await confirmBox({ title: 'Change language?', text: 'What you have typed on this page will be lost.', submit: 'Change language' }))) return;
+      L.set(L.fr ? 'en' : 'fr');
+    }
+  });
   window.addEventListener('storage', (e) => { if (e.key === THEME_KEY) { applyTheme(getTheme()); refreshThemeButtons(); } });
 
   /* ================================================================ top bar */
@@ -928,11 +940,11 @@
         ${tabs}
         <span class="grow"></span>
         ${MODE === 'demo' ? '<span class="badge badge--demo" title="Sample data stored in this browser only">Local demo</span>' : ''}
-        ${themeButton()}
+        ${L.button()}${themeButton()}
         <div class="tb-user">
           <button class="tb-user-btn" type="button" aria-haspopup="true" aria-expanded="false">
             <span class="avatar">${esc(initials(me.full_name, me.email))}</span>
-            <span class="tb-user-txt"><b>${esc(me.full_name || me.email)}</b><small>${me.is_admin ? 'Administrator' : 'Member'}</small></span>
+            <span class="tb-user-txt"><b data-raw>${esc(me.full_name || me.email)}</b><small>${me.is_admin ? 'Administrator' : 'Member'}</small></span>
             ${icon('chevron-down')}
           </button>
           <div class="menu" hidden>
@@ -1038,7 +1050,7 @@
   }
 
   window.Nova = {
-    CFG, PROJECTS, PROJECT_IDS, MODE, LOCALE, api, MARK, newToken, sha256hex, pollStatus,
+    L, CFG, PROJECTS, PROJECT_IDS, MODE, LOCALE, api, MARK, newToken, sha256hex, pollStatus,
     uid, esc, cap, safeUrl, domainOf, isoDay, parseDay, fmtDate, fmtLong, fmtMoney, fmtMoney0, fmtNum, fmtSize, ago, initials, firstName, canAccess, humanError,
     icon, fieldHtml, readForm, modal, formModal, confirm: confirmBox, toast, openFile, openLink, csv, download,
     themeButton, toggleTheme, projMark, topbar, bindTopbar, changePassword, boot, renderOff, renderBlocked, renderError, screen,

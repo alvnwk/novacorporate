@@ -36,7 +36,7 @@
   function shell(inner) {
     app.innerHTML = `
       <div class="ballot">
-        <header class="ballot-head"><span class="pbadge">E.</span><span><b>ESCLD</b><small class="mono">Secure online vote</small></span><span class="grow"></span>${N.themeButton()}</header>
+        <header class="ballot-head"><span class="pbadge">E.</span><span><b>ESCLD</b><small class="mono">Secure online vote</small></span><span class="grow"></span>${N.L.button()}${N.themeButton()}</header>
         ${inner}
         <footer class="ballot-foot">${icon('lock')}<span>This link is personal and secure. Please do not forward it: it can be used only once.</span></footer>
       </div>`;
@@ -44,8 +44,8 @@
   function message(ic, title, html, extra) {
     shell(`<section class="card ballot-msg"><span class="blocked-ico">${icon(ic)}</span><h1>${esc(title)}</h1><p>${html}</p>${extra || ''}</section>`);
   }
-  const answerText = (q, ids) => (ids && ids.length ? ids.map((id) => esc((q.answers.find((a) => a.id === id) || { text: '?' }).text)).join(', ') : '<span class="muted">Blank (abstention)</span>');
-  const summary = (poll, answers) => `<dl class="ballot-summary">${poll.questions.map((q) => `<div><dt>${esc(q.text)}</dt><dd>${answerText(q, answers[q.id])}</dd></div>`).join('')}</dl>`;
+  const answerText = (q, ids) => (ids && ids.length ? `<span data-raw>${ids.map((id) => esc((q.answers.find((a) => a.id === id) || { text: '?' }).text)).join(', ')}</span>` : '<span class="muted">Blank (abstention)</span>');
+  const summary = (poll, answers) => `<dl class="ballot-summary">${poll.questions.map((q) => `<div><dt data-raw>${esc(q.text)}</dt><dd>${answerText(q, answers[q.id])}</dd></div>`).join('')}</dl>`;
 
   async function start() {
     if (N.MODE === 'off') return N.renderOff();
@@ -64,12 +64,12 @@
     clearInterval(S.timer);
     if (voter.voted) {
       return message('check', 'Your vote has been recorded',
-        `Thank you, ${esc(voter.name.split(' ')[0])}. Your vote on <b>${esc(poll.title)}</b> was recorded${voter.voted_at ? ' on ' + esc(fmtWhen(voter.voted_at)) : ''}. It cannot be changed.`,
+        `Thank you, ${esc(voter.name.split(' ')[0])}. Your vote on <b data-raw>${esc(poll.title)}</b> was recorded${voter.voted_at ? ' on ' + esc(fmtWhen(voter.voted_at)) : ''}. It cannot be changed.`,
         poll.anonymous ? `<p class="ballot-kind">${icon('lock')}Anonymous vote: your choices were recorded without your name.</p>` : (mine ? `<h2 class="group-title mono" style="margin-top:18px">Your vote</h2>${summary(poll, mine)}` : ''));
     }
-    if (poll.status === 'closed') return message('lock', 'This vote is closed', `<b>${esc(poll.title)}</b> closed on ${esc(fmtWhen(poll.ends_at))}. It is no longer possible to vote.`);
+    if (poll.status === 'closed') return message('lock', 'This vote is closed', `<b data-raw>${esc(poll.title)}</b> closed on ${esc(fmtWhen(poll.ends_at))}. It is no longer possible to vote.`);
     if (poll.status === 'scheduled') {
-      message('clock', 'Voting has not opened yet', `<b>${esc(poll.title)}</b> opens on <b>${esc(fmtWhen(poll.starts_at))}</b>. Come back with this same link then.`, poll.notice ? `<div class="callout" style="margin-top:16px">${esc(poll.notice)}</div>` : '');
+      message('clock', 'Voting has not opened yet', `<b data-raw>${esc(poll.title)}</b> opens on <b>${esc(fmtWhen(poll.starts_at))}</b>. Come back with this same link then.`, poll.notice ? `<div class="callout" data-raw style="margin-top:16px">${esc(poll.notice)}</div>` : '');
       S.timer = setInterval(() => { if (Date.now() >= new Date(poll.starts_at).getTime()) location.reload(); }, 20000);
       return;
     }
@@ -81,20 +81,20 @@
     shell(`
       <section class="card ballot-intro">
         <p class="mono muted">Online vote</p>
-        <h1>${esc(poll.title)}</h1>
-        <p class="ballot-meta">Voting as <b>${esc(voter.name)}</b>${voter.weight > 1 ? ` · your vote counts <b>${voter.weight}</b> times` : ''}</p>
-        <p class="ballot-meta">${icon('clock')}Closes ${esc(fmtWhen(poll.ends_at))} · <span data-left>${esc(left(poll.ends_at))}</span></p>
+        <h1 data-raw>${esc(poll.title)}</h1>
+        <p class="ballot-meta">Voting as <b data-raw>${esc(voter.name)}</b>${voter.weight > 1 ? ` · your vote counts <b>${voter.weight}</b> times` : ''}</p>
+        <p class="ballot-meta">${icon('clock')}<span>Closes ${esc(fmtWhen(poll.ends_at))} · <span data-left>${esc(left(poll.ends_at))}</span></span></p>
         <p class="ballot-kind">${poll.anonymous ? `${icon('lock')}Anonymous vote: your choices are recorded without your name.` : `${icon('eye')}Named vote: the organisers will see your choices.`}</p>
-        ${poll.notice ? `<div class="callout">${esc(poll.notice)}</div>` : ''}
+        ${poll.notice ? `<div class="callout" data-raw>${esc(poll.notice)}</div>` : ''}
       </section>
       <form class="ballot-form" novalidate>
         ${poll.questions.map((q, i) => `
           <fieldset class="card q-card" data-q="${esc(q.id)}">
             <legend><span class="mono muted">Question ${i + 1}${n > 1 ? ' of ' + n : ''}</span></legend>
-            <h2>${esc(q.text)}</h2>
+            <h2 data-raw>${esc(q.text)}</h2>
             <p class="q-rule">${q.max > 1 ? `Choose up to ${q.max} answers` : 'Choose one answer'}${q.allow_blank ? ' · or leave it blank to abstain' : ''}</p>
             <div class="opts">${q.answers.map((a) => `
-              <label class="opt"><input type="${q.max > 1 ? 'checkbox' : 'radio'}" name="${esc(q.id)}" value="${esc(a.id)}"><span class="opt-mark">${icon('check')}</span><span class="opt-txt">${esc(a.text)}</span></label>`).join('')}
+              <label class="opt"><input type="${q.max > 1 ? 'checkbox' : 'radio'}" name="${esc(q.id)}" value="${esc(a.id)}"><span class="opt-mark">${icon('check')}</span><span class="opt-txt" data-raw>${esc(a.text)}</span></label>`).join('')}
             </div>
             ${q.allow_blank && q.max === 1 ? `<button class="btn btn-quiet btn-sm" type="button" data-clear="${esc(q.id)}">Clear my choice</button>` : ''}
           </fieldset>`).join('')}
@@ -123,7 +123,7 @@
       poll.questions.forEach((q, i) => { answers[q.id] = picked(q); if (!answers[q.id].length && !q.allow_blank) missingQ.push(i + 1); });
       if (missingQ.length) { err.textContent = `Please answer question${missingQ.length > 1 ? 's' : ''} ${missingQ.join(', ')}.`; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       const res = await N.modal({
-        title: 'Confirm your vote', kicker: poll.title, noFocus: true,
+        title: 'Confirm your vote', kicker: poll.title, raw: 'kicker', noFocus: true,
         body: `<p class="modal-text" style="margin-bottom:14px">Check your choices. <b>Once confirmed, your vote cannot be changed.</b></p>${summary(poll, answers)}`,
         cancel: 'Back to the ballot', submit: 'Confirm my vote',
         onSubmit: async () => { try { await N.api.cast(token, answers); } catch (ex) { throw new Error(errText(ex)); } return 'done'; },

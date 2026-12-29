@@ -42,7 +42,7 @@
   /* Turns a log entry into a readable sentence. */
   function describe(l) {
     const d = l.details || {};
-    const who = `<b>${esc(nameOf(l.actor))}</b>`;
+    const who = `<b data-raw>${esc(nameOf(l.actor))}</b>`;
     const what = `${KIND[l.kind] || 'an item'}${l.target ? ` “${esc(l.target)}”` : ''}`;
     const money = l.kind === 'entry' && d.amount != null ? `${d.type === 'in' ? '+' : '−'}${N.fmtMoney(d.amount)}` : '';
     switch (l.action) {
@@ -53,10 +53,10 @@
       case 'open_file': return { ic: 'eye', html: `${who} opened ${what}` };
       case 'poll_close': return { ic: 'lock', html: `${who} closed ${what} before its planned end` };
       case 'access_add': return {
-        ic: 'user-plus', html: `${who} granted access to <b>${esc(personOf(l))}</b>`,
+        ic: 'user-plus', html: `${who} granted access to <b data-raw>${esc(personOf(l))}</b>`,
         extra: [d.projects && d.projects.length ? 'Workspaces: ' + list(d.projects) : '', d.is_admin ? 'administrator' : ''].filter(Boolean).join(' · '),
       };
-      case 'access_remove': return { ic: 'trash', tone: 'danger', html: `${who} removed <b>${esc(personOf(l))}</b> from the access list` };
+      case 'access_remove': return { ic: 'trash', tone: 'danger', html: `${who} removed <b data-raw>${esc(personOf(l))}</b> from the access list` };
       case 'access_change': {
         const parts = [];
         const before = d.projects_before || [], after = d.projects_after || [];
@@ -65,12 +65,12 @@
         if (d.admin_before !== d.admin_after) parts.push(d.admin_after ? 'made administrator' : 'administrator rights removed');
         if (d.active_before !== d.active_after) parts.push(d.active_after ? 'access reopened' : 'all access closed');
         if ((d.name_before || '') !== (d.name || '')) parts.push('name changed');
-        return { ic: 'shield', tone: d.active_after === false && d.active_before ? 'danger' : '', html: `${who} changed the access of <b>${esc(personOf(l))}</b>`, extra: parts.join(' · ') };
+        return { ic: 'shield', tone: d.active_after === false && d.active_before ? 'danger' : '', html: `${who} changed the access of <b data-raw>${esc(personOf(l))}</b>`, extra: parts.join(' · ') };
       }
       default: return { ic: 'list', html: `${who} — ${esc(l.action)}` };
     }
   }
-  const plain = (html) => { const t = document.createElement('div'); t.innerHTML = html; return t.textContent; };
+  const plain = (html) => { const t = document.createElement('div'); t.innerHTML = html; N.L.apply(t); return t.textContent; };
 
   function dayLabel(iso) {
     const d = new Date(iso); d.setHours(0, 0, 0, 0);

@@ -48,7 +48,9 @@
     const first = (v.name || '').split(' ')[0];
     const when = N.pollStatus(p) === 'scheduled' ? `Voting opens on ${fmtWhen(p.starts_at)} and closes on ${fmtWhen(p.ends_at)}.` : `Voting closes on ${fmtWhen(p.ends_at)}.`;
     const body = `Hello ${first},\n\nYou are invited to take part in the following ESCLD vote: "${p.title}".\n${when}\n\nYour personal voting link:\n${link}\n\nThis link is personal: please do not forward it. It can be used only once.\n\nESCLD`;
-    return `mailto:${v.email || ''}?subject=${encodeURIComponent('ESCLD vote: ' + p.title)}&body=${encodeURIComponent(body)}`;
+    const whenFr = N.pollStatus(p) === 'scheduled' ? `Le vote commence le ${fmtWhen(p.starts_at)} et se termine le ${fmtWhen(p.ends_at)}.` : `Le vote se termine le ${fmtWhen(p.ends_at)}.`;
+    const bodyFr = `Bonjour ${first},\n\nVous êtes invité(e) à participer au vote suivant de l’ESCLD : « ${p.title} ».\n${whenFr}\n\nVotre lien de vote personnel :\n${link}\n\nCe lien est personnel : ne le transférez pas. Il ne peut servir qu’une seule fois.\n\nESCLD`;
+    return `mailto:${v.email || ''}?subject=${encodeURIComponent(N.L.pick('ESCLD vote: ', 'Vote ESCLD : ') + p.title)}&body=${encodeURIComponent(N.L.pick(body, bodyFr))}`;
   }
   async function copy(text) {
     try { await navigator.clipboard.writeText(text); }
@@ -95,7 +97,7 @@
       return `
         <a class="card vcard" href="#votes/${p.id}">
           <span class="vcard-top">${statusBadge(p)}${kindBadge(p)}<span class="grow"></span><span class="muted">${C.plural(p.questions.length, 'question')}</span></span>
-          <b class="vcard-title">${esc(p.title)}</b>
+          <b class="vcard-title" data-raw>${esc(p.title)}</b>
           <span class="muted vcard-when">${esc(whenLine(p))}</span>
           <span class="bar" aria-hidden="true"><i style="width:${t.pct}%"></i></span>
           <span class="vcard-foot"><b>${t.voted}</b> / ${t.n} voted${t.w !== t.n ? ` · ${t.wd} / ${t.w} votes` : ''}</span>
@@ -226,7 +228,7 @@
               ${d.voters.length ? `<div class="table-wrap"><table class="table">
                 <thead><tr><th>Name</th><th style="width:96px">Votes</th><th></th></tr></thead>
                 <tbody>${d.voters.map((v, i) => `<tr>
-                  <td><b style="font-weight:500">${esc(v.name)}</b><br><small class="muted">${esc(v.email || 'no email: you will copy the link')}</small></td>
+                  <td><b data-raw style="font-weight:500">${esc(v.name)}</b><br><small class="muted">${esc(v.email || 'no email: you will copy the link')}</small></td>
                   <td><div class="field"><input type="number" min="1" max="100" data-v="${i}" data-f="weight" value="${v.weight}" aria-label="Votes for ${esc(v.name)}"></div></td>
                   <td class="r"><button class="icon-btn danger" type="button" data-act="del-v" data-v="${i}" aria-label="Remove ${esc(v.name)}">${icon('x')}</button></td>
                 </tr>`).join('')}</tbody></table></div>` : '<div class="empty empty--sm" style="padding:24px 8px">' + icon('users') + '<b>No voters yet</b><p>Tick people in the directory or add someone.</p></div>'}
@@ -282,7 +284,7 @@
       if (a === 'del-q') { d.questions.splice(qi, 1); rerender(); }
       if (a === 'add-a') { d.questions[qi].answers.push({ key: ++seq, text: '' }); rerender(); const ins = view.querySelectorAll(`[data-q="${qi}"][data-f="answer"]`); if (ins.length) ins[ins.length - 1].focus(); }
       if (a === 'del-a') { const q = d.questions[qi]; q.answers.splice(Number(b.dataset.a), 1); q.max = Math.min(q.max, q.answers.length); rerender(); }
-      if (a === 'yesno') { const q = d.questions[qi]; q.answers = [{ key: ++seq, text: 'Yes' }, { key: ++seq, text: 'No' }]; q.max = 1; rerender(); }
+      if (a === 'yesno') { const q = d.questions[qi]; q.answers = [{ key: ++seq, text: N.L.tr('Yes') }, { key: ++seq, text: N.L.tr('No') }]; q.max = 1; rerender(); }
       if (a === 'pick-all') { addMembers(members); rerender(); }
       if (a === 'pick-exec') { addMembers(members.filter((m) => m.exec)); rerender(); }
       if (a === 'pick-none') { d.voters = d.voters.filter((v) => !v.memberId); rerender(); }
@@ -362,7 +364,7 @@
       return { q, counts, blank, cast };
     });
   }
-  const answerText = (q, ids) => (ids && ids.length ? ids.map((id) => (q.answers.find((a) => a.id === id) || { text: '?' }).text).join(', ') : 'Blank');
+  const answerText = (q, ids) => (ids && ids.length ? ids.map((id) => (q.answers.find((a) => a.id === id) || { text: '?' }).text).join(', ') : N.L.tr('Blank'));
 
   function resultsHtml(p, ballots) {
     const t = turnout(p.id);
@@ -375,10 +377,10 @@
       return `
         <div class="res-q">
           <p class="mono muted">Question ${i + 1}${q.max > 1 ? ` · up to ${q.max} answers` : ''}</p>
-          <h3>${esc(q.text)}</h3>
+          <h3 data-raw>${esc(q.text)}</h3>
           ${rowsSorted.map((r) => `
             <div class="res-row${r.n === top ? ' is-top' : ''}">
-              <span class="res-label">${esc(r.a.text)}${r.n === top ? ` <span class="badge badge--hl">${tie ? 'Tie' : 'Most votes'}</span>` : ''}</span>
+              <span class="res-label"><span data-raw>${esc(r.a.text)}</span>${r.n === top ? ` <span class="badge badge--hl">${tie ? 'Tie' : 'Most votes'}</span>` : ''}</span>
               <span class="bar"><i style="width:${pc(r.n)}%"></i></span>
               <span class="res-num"><b>${r.n}</b> <small>${pc(r.n)}%</small></span>
             </div>`).join('')}
@@ -392,10 +394,10 @@
       individual = `
         <h3 class="group-title mono" style="margin-top:26px">Individual votes</h3>
         <div class="table-wrap"><table class="table">
-          <thead><tr><th>Voter</th><th>Votes</th>${p.questions.map((q, i) => `<th title="${esc(q.text)}">Q${i + 1}</th>`).join('')}<th>Voted</th></tr></thead>
+          <thead><tr><th>Voter</th><th>Votes</th>${p.questions.map((q, i) => `<th data-raw title="${esc(q.text)}">Q${i + 1}</th>`).join('')}<th>Voted</th></tr></thead>
           <tbody>${votersOf(p.id).map((v) => { const b = byVoter[v.id]; return `<tr${b ? '' : ' class="is-off"'}>
-            <td><b style="font-weight:500">${esc(v.name)}</b></td><td>${v.weight}</td>
-            ${p.questions.map((q) => `<td>${b ? esc(answerText(q, b.answers[q.id])) : '<span class="muted">—</span>'}</td>`).join('')}
+            <td><b data-raw style="font-weight:500">${esc(v.name)}</b></td><td>${v.weight}</td>
+            ${p.questions.map((q) => `<td data-raw>${b ? esc(answerText(q, b.answers[q.id])) : '<span class="muted">—</span>'}</td>`).join('')}
             <td class="nowrap muted">${b && b.cast_at ? esc(fmtWhen(b.cast_at)) : b ? 'Yes' : 'Did not vote'}</td></tr>`; }).join('')}</tbody>
         </table></div>`;
     }
@@ -425,7 +427,7 @@
     view.innerHTML = `
       <p class="crumb mono">ESCLD <span>/</span> <a href="#votes">Votes</a> <span>/</span> ${esc(p.title)}</p>
       <div class="page-head">
-        <div><h1 class="page-title">${esc(p.title)}</h1><p class="page-sub vote-sub">${statusBadge(p)}${kindBadge(p)}<span>${esc(whenLine(p))}</span></p></div>
+        <div><h1 class="page-title" data-raw>${esc(p.title)}</h1><p class="page-sub vote-sub">${statusBadge(p)}${kindBadge(p)}<span>${esc(whenLine(p))}</span></p></div>
         <div class="page-actions">${actionsHtml}</div>
       </div>
       <div class="stack">
@@ -454,7 +456,7 @@
             ${st !== 'closed' ? `
               <div class="locked">${icon('lock')}<div><b>Results are sealed until the vote closes</b><p>${st === 'open' ? `They will be available on ${esc(fmtWhen(p.ends_at))}, or as soon as you close the vote.` : 'The vote has not started yet.'} Nobody, administrators included, can read the ballots before then.</p></div></div>
               <h3 class="group-title mono" style="margin-top:20px">Questions</h3>
-              ${p.questions.map((q, i) => `<div class="qpreview"><b>${i + 1}. ${esc(q.text)}</b><small class="muted">${q.max > 1 ? `Up to ${q.max} answers` : 'One answer'}${q.allow_blank ? ' · blank allowed' : ''}</small><ul>${q.answers.map((a) => `<li>${esc(a.text)}</li>`).join('')}</ul></div>`).join('')}`
+              ${p.questions.map((q, i) => `<div class="qpreview"><b data-raw>${i + 1}. ${esc(q.text)}</b><small class="muted">${q.max > 1 ? `Up to ${q.max} answers` : 'One answer'}${q.allow_blank ? ' · blank allowed' : ''}</small><ul>${q.answers.map((a) => `<li data-raw>${esc(a.text)}</li>`).join('')}</ul></div>`).join('')}`
               : ballots ? resultsHtml(p, ballots) : '<div class="empty empty--sm"><span class="spinner"></span></div>'}
           </section>
 
@@ -530,7 +532,7 @@
 
   function editEnd(view, p) {
     N.formModal({
-      title: 'Change the closing time', kicker: p.title, small: true,
+      title: 'Change the closing time', kicker: p.title, raw: 'kicker', small: true,
       values: { end: toLocalInput(new Date(p.ends_at)) },
       fields: [{ name: 'end', label: 'Closing date and time', type: 'datetime-local', required: true, span: 2, hint: `Currently: ${fmtWhen(p.ends_at)}` }],
       onSubmit: async (v) => {
@@ -572,7 +574,7 @@
 
   function showLink(p, v, link) {
     N.modal({
-      title: `Link for ${v.name}`, kicker: p.title, small: true, noFocus: true,
+      title: `Link for ${v.name}`, kicker: p.title, raw: 'kicker', small: true, noFocus: true,
       body: `<p class="modal-text" style="margin-bottom:12px">Send this personal link to ${esc(v.name)}. It is shown only now and works once.</p>
              <code class="link-code link-code--block">${esc(link)}</code>
              ${v.email ? `<p style="margin-top:12px"><a class="btn btn-sm" href="${esc(mailto(v, link, p))}">${icon('mail')}Open an email to ${esc(v.email)}</a></p>` : ''}`,
@@ -608,7 +610,7 @@
 
   function addVoter(view, p) {
     N.formModal({
-      title: 'Add a voter', kicker: p.title, small: true,
+      title: 'Add a voter', kicker: p.title, raw: 'kicker', small: true,
       fields: [
         { name: 'name', label: 'First and last name', required: true, span: 2 },
         { name: 'email', label: 'Email', type: 'email', span: 2 },
@@ -627,14 +629,14 @@
     const rowsOut = [];
     tally(p, V.ballots[p.id] || []).forEach(({ q, counts, blank, cast }, i) => {
       q.answers.forEach((a) => rowsOut.push({ q: `Q${i + 1}. ${q.text}`, a: a.text, n: counts[a.id], pct: cast ? ((counts[a.id] / cast) * 100).toFixed(1) : '0.0' }));
-      rowsOut.push({ q: `Q${i + 1}. ${q.text}`, a: 'Blank / abstention', n: blank, pct: cast ? ((blank / cast) * 100).toFixed(1) : '0.0' });
+      rowsOut.push({ q: `Q${i + 1}. ${q.text}`, a: N.L.tr('Blank / abstention'), n: blank, pct: cast ? ((blank / cast) * 100).toFixed(1) : '0.0' });
     });
     N.download(`vote-results-${N.isoDay()}.csv`, N.csv(rowsOut, [{ label: 'Question', key: 'q' }, { label: 'Answer', key: 'a' }, { label: 'Votes', key: 'n' }, { label: 'Percent', key: 'pct' }]), 'text/csv;charset=utf-8');
   }
   function exportVotes(p) {
     const byVoter = {}; (V.ballots[p.id] || []).forEach((b) => { if (b.voter_id) byVoter[b.voter_id] = b; });
     const cols = [{ label: 'Voter', key: 'name' }, { label: 'Email', key: 'email' }, { label: 'Votes', key: 'weight' }]
-      .concat(p.questions.map((q, i) => ({ label: `Q${i + 1}. ${q.text}`, get: (v) => (byVoter[v.id] ? answerText(q, byVoter[v.id].answers[q.id]) : 'Did not vote') })))
+      .concat(p.questions.map((q, i) => ({ label: `Q${i + 1}. ${q.text}`, get: (v) => (byVoter[v.id] ? answerText(q, byVoter[v.id].answers[q.id]) : N.L.tr('Did not vote')), raw: true })))
       .concat([{ label: 'Voted at', get: (v) => (byVoter[v.id] && byVoter[v.id].cast_at ? fmtWhen(byVoter[v.id].cast_at) : '') }]);
     N.download(`vote-individual-${N.isoDay()}.csv`, N.csv(votersOf(p.id), cols), 'text/csv;charset=utf-8');
   }

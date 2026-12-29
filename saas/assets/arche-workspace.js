@@ -15,6 +15,7 @@
   'use strict';
   const N = window.Nova;
   const { esc, icon } = N;
+  const LI = N.L.fr ? 0 : 1;  // the site data gives each text as [French, English]
   const SITE = 'https://archepedia.eu';
   const REPO = 'https://github.com/alvnwk/archepedia';
   const MAX_AGE = 7, SOON = 5;  // days: a profile is overdue after 7, due soon from 5
@@ -62,7 +63,7 @@
     const today = parisDay(), month = today.slice(0, 7);
     const seen = new Set(), all = [];
     [].concat(a.upcoming || [], a.to_complete || []).forEach((x) => {
-      const key = `${x.k}|${x.h[1]}|${x.end || x.month}`;
+      const key = `${x.k}|${x.h[LI]}|${x.end || x.month}`;
       if (!seen.has(key)) { seen.add(key); all.push(x); }
     });
     const isPast = (x) => (x.end ? x.end < today : x.month < month);
@@ -83,7 +84,7 @@
     if (!x.date) return `<span class="datebox"><b>${esc(x.month.slice(5))}</b><span>month</span></span>`;
     const d = N.parseDay(x.date);
     const today = x.date <= parisDay() && (x.end || x.date) >= parisDay();
-    return `<span class="datebox${today ? ' datebox--today' : ''}"><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString('en-GB', { month: 'short' }))}</span></span>`;
+    return `<span class="datebox${today ? ' datebox--today' : ''}"><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString(N.LOCALE, { month: 'short' }))}</span></span>`;
   }
   function when(x) {
     if (!x.date) return 'This month';
@@ -99,7 +100,7 @@
     return `
       <div class="arow">
         ${dbox(x)}
-        <div class="row-main"><b>${esc(x.name[1])} · ${esc(x.h[1])}</b><small>${esc(x.d[1])} · ${esc(when(x))}</small></div>
+        <div class="row-main"><b>${esc(x.name[LI])} · ${esc(x.h[LI])}</b><small>${esc(x.d[LI])} · ${esc(when(x))}</small></div>
         <div class="arow-tags">${tags}</div>
         <div class="arow-acts">${siteBtns(x, '#agenda')}${postBtn(i, kind)}</div>
       </div>`;
@@ -153,8 +154,8 @@
       const banners = (A.alerts && A.alerts.banners) || [];
       const team = C.rows('event').filter((e) => (e.end_date || e.date) >= C.today()).sort((a, b) => (a.date + (a.start || '')).localeCompare(b.date + (b.start || ''))).slice(0, 4);
       const todo = []
-        .concat(past.slice(0, 6).map((x) => ({ ic: 'note', t: `${x.name[1]} · ${x.h[1]}`, s: `Add the result to the profile · ${x.d[1]}`, href: abs(x.fr) + '#agenda' })))
-        .concat(late.slice(0, 6).map((p) => ({ ic: 'clock', t: `Re-check ${p.name[1]}`, s: `Checked ${p.label[1]} · ${p.age} days ago`, href: abs(p.fr) })));
+        .concat(past.slice(0, 6).map((x) => ({ ic: 'note', t: `${x.name[LI]} · ${x.h[LI]}`, s: `Add the result to the profile · ${x.d[LI]}`, href: abs(x.fr) + '#agenda' })))
+        .concat(late.slice(0, 6).map((p) => ({ ic: 'clock', t: `Re-check ${p.name[LI]}`, s: `Checked ${p.label[LI]} · ${p.age} days ago`, href: abs(p.fr) })));
 
       view.innerHTML = `
         ${C.head('Overview', esc(N.fmtLong()) + (A.last ? ` · site updated ${esc(N.ago(new Date(A.last).toISOString()))}` : ''), refreshBtn + siteBtn)}
@@ -211,7 +212,7 @@
     }
     return null;
   }
-  const paris = (d, o) => d.toLocaleString('en-GB', Object.assign({ timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }, o || {}));
+  const paris = (d, o) => d.toLocaleString(N.LOCALE, Object.assign({ timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }, o || {}));
 
   function pageAlerts(view, ctx) {
     C = ctx;
@@ -234,7 +235,7 @@
         body = banners.length ? `<div class="alist">${banners.map((b, i) => `
           <div class="arow arow--banner">
             <span class="aflag" aria-hidden="true">${icon('alert')}</span>
-            <div class="row-main"><b>${esc(b.name[1])}</b><small class="wrap">${esc(b.text[1])}</small><small>Checked ${esc(b.label[1])}</small></div>
+            <div class="row-main"><b>${esc(b.name[LI])}</b><small class="wrap">${esc(b.text[LI])}</small><small>Checked ${esc(b.label[LI])}</small></div>
             <div class="arow-tags"></div>
             <div class="arow-acts">${siteBtns(b)}${postBtn(i, 'banner')}</div>
           </div>`).join('')}</div>` : small(C.empty('check', 'No red banner', 'No profile carries an alert banner.'));
@@ -245,7 +246,7 @@
         const sunday = ps.filter((p) => p.age + Math.max(0, (7 - new Date().getDay()) % 7) >= SOON);
         const runs = [
           { ic: 'globe', t: 'World political news', when: 'Every 30 minutes', next: nextRun(new Date().getUTCMinutes() < 7 ? 7 : new Date().getUTCMinutes() < 37 ? 37 : 7, new Date().getUTCMinutes() < 37 ? new Date().getUTCHours() : new Date().getUTCHours() + 1), what: 'Elections, governments and agreements from Wikipedia’s current events, with a link to the matching Archè profile when there is one.' },
-          { ic: 'calendar', t: 'Daily agenda', when: 'Every day, 7:03 (Paris, winter time)', next: nextRun(3, 6), what: 'The deadlines of the day and of tomorrow, then the deadlines that ended yesterday and still need their result.', preview: ups.length ? `Today and tomorrow: ${ups.map((x) => `${x.name[1]} (${x.h[1]})`).slice(0, 4).join(', ')}${ups.length > 4 ? '…' : ''}` : 'Nothing today or tomorrow for now.' },
+          { ic: 'calendar', t: 'Daily agenda', when: 'Every day, 7:03 (Paris, winter time)', next: nextRun(3, 6), what: 'The deadlines of the day and of tomorrow, then the deadlines that ended yesterday and still need their result.', preview: ups.length ? `Today and tomorrow: ${ups.map((x) => `${x.name[LI]} (${x.h[LI]})`).slice(0, 4).join(', ')}${ups.length > 4 ? '…' : ''}` : 'Nothing today or tomorrow for now.' },
           { ic: 'clock', t: 'Sunday check', when: 'Sundays, 8:41 (Paris, winter time)', next: nextRun(41, 7, 0), what: `The profiles to check that day (checked ${SOON} to ${MAX_AGE} days earlier) and those already overdue.`, preview: A.pagesErr ? '' : `Next Sunday: ${plural(sunday.length, 'profile')} to check.` },
           { ic: 'edit', t: 'Readers’ suggestions', when: 'As soon as one is sent', next: null, what: 'Sent by Supabase when a reader uses “Suggest an edit” on a profile. Opens the Suggestions page here.' },
         ];
@@ -407,8 +408,8 @@
         : p.st === 'soon' ? `<span class="badge">Due in ${plural(Math.max(0, MAX_AGE - p.age), 'day')}</span>` : '<span class="badge">Up to date</span>';
       return `
         <div class="recheck-item">
-          <div class="recheck-name"><b>${esc(p.name[1])}${p.about ? ' · About' : ''}</b><small>${esc(p.group[1] || '')}</small></div>
-          <div class="recheck-date"><span>Checked ${esc(p.label[1])}</span><small class="mono">${p.age <= 0 ? 'today' : p.age === 1 ? 'yesterday' : plural(p.age, 'day') + ' ago'}</small></div>
+          <div class="recheck-name"><b>${esc(p.name[LI])}${p.about ? ' · About' : ''}</b><small>${esc(p.group[LI] || '')}</small></div>
+          <div class="recheck-date"><span>Checked ${esc(p.label[LI])}</span><small class="mono">${p.age <= 0 ? 'today' : p.age === 1 ? 'yesterday' : plural(p.age, 'day') + ' ago'}</small></div>
           ${badge}
           <div class="recheck-links">
             <a class="btn btn-sm" href="${esc(abs(p.fr))}" target="_blank" rel="noopener">FR</a>
@@ -420,7 +421,7 @@
     const list = () => {
       const box = view.querySelector('#rc-list');
       if (A.pagesErr) { box.innerHTML = errBox('the check dates (verification.json)'); return; }
-      const rows = checks().filter((p) => !RC.q || `${p.name[0]} ${p.name[1]} ${p.group[1] || ''}`.toLowerCase().includes(RC.q));
+      const rows = checks().filter((p) => !RC.q || `${p.name[0]} ${p.name[LI]} ${p.group[LI] || ''}`.toLowerCase().includes(RC.q));
       const block = (st, title, none) => {
         const xs = rows.filter((p) => p.st === st);
         return `<h3 class="recheck-h">${title} <span class="mono" style="opacity:.6">${xs.length}</span></h3>` + (xs.length ? `<div class="recheck">${xs.map(item).join('')}</div>` : `<p class="sugg-meta">${none}</p>`);
