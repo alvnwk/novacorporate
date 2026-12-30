@@ -72,6 +72,7 @@
     window.addEventListener('pointercancel', rest);
     window.addEventListener('dragstart', rest);
     window.addEventListener('pagehide', rest);
+    window.addEventListener('pageswap', rest); // no ghost of our cursor in the page transition
   }
 
   /* ----------------------------------------------------------- details */

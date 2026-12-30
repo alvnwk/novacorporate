@@ -176,6 +176,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .ventures{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.vids{grid-template-columns:minmax(0,1fr)}.ventures{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.ventures{grid-template-columns:minmax(0,1fr)}}
+/* passing from one page to the next: same as nova.css */
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:page-out .38s ease both;mix-blend-mode:normal;z-index:2}
+::view-transition-new(root){animation:none;mix-blend-mode:normal;z-index:1}
+::view-transition{pointer-events:none}
+.hd-brand{view-transition-name:nova-brand}.hd-nav{view-transition-name:nova-nav}
+::view-transition-group(nova-brand),::view-transition-group(nova-nav){animation-duration:.42s;animation-timing-function:var(--ease)}
+header.hero .wrap{animation:page-in .7s ease-out .24s backwards}
+}
+@keyframes page-out{to{opacity:0}}
+@keyframes page-in{from{opacity:0}}
 </style>
 </head>
 <body>

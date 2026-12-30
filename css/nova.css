@@ -693,3 +693,35 @@ html[lang="fr"] .lens-text { line-height: 0.98; }
 /* ---------------------------------- Creation button under Approach: usual size, plain cream */
 .make-cta { display: flex; justify-content: center; margin-top: clamp(32px, 6vh, 64px); }
 .make-cta .btn--solid { background: #f4f3ef; border-color: #f4f3ef; color: #0e0e0e; box-shadow: none; }
+
+/* ==========================================================================
+   PASSING FROM ONE PAGE TO THE NEXT (2026-12)
+   The page you leave dissolves into the ground colour of the next one, the
+   menu stays where it is, and the new content comes up gently. Done by the
+   browser itself: links, Back and Forward keep working as usual. A browser
+   that does not know @view-transition simply shows the soft arrival.
+   Off for visitors who ask for reduced motion.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  /* the old page fades out on top of the new one, already in place below */
+  ::view-transition-old(root) { animation: page-out 0.38s ease both; mix-blend-mode: normal; z-index: 2; }
+  ::view-transition-new(root) { animation: none; mix-blend-mode: normal; z-index: 1; }
+  ::view-transition { pointer-events: none; }
+
+  /* the menu does not blink. Left out while the eye or the white passage covers it */
+  .is-site:not(.pi-on) .hd-brand { view-transition-name: nova-brand; }
+  .is-site:not(.pi-on) .hd-nav { view-transition-name: nova-nav; }
+  ::view-transition-group(nova-brand), ::view-transition-group(nova-nav) { animation-duration: 0.42s; animation-timing-function: var(--ease); }
+
+  /* the new page arrives once the old one is almost gone, so two titles never
+     overlap (.no-intro: never over the eye) */
+  .no-intro main { animation: page-in 0.7s ease-out 0.24s backwards; }
+  /* venture pages: their colour is there at once, only what sits on it comes up */
+  .no-intro main:has(> .p-hero) { animation: none; }
+  .no-intro .p-hero > * { animation: page-in 0.7s ease-out 0.24s backwards, page-rise 1s var(--ease) 0.24s backwards; }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; } }
+@keyframes page-rise { from { transform: translateY(16px); } }
