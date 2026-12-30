@@ -205,14 +205,16 @@ img { max-width: 100%; display: block; }
 
 /* ================================================================ STATS */
 .stats {
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: 1.7fr 1fr 1fr;
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   margin: 0 var(--pad);
 }
 .stat { padding: 46px 0 40px; }
 .stat + .stat { padding-left: clamp(16px, 3vw, 48px); border-left: 1px solid var(--line); }
 .stat-n { display: flex; font-size: clamp(64px, 9vw, 150px); font-weight: 500; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; height: 0.9em; overflow: hidden; }
-.digit { display: inline-block; height: 0.9em; overflow: hidden; }
+.stat-n .sep { white-space: pre; }
+/* the padding keeps the tight letter-spacing from trimming the right edge of each figure */
+.digit { display: inline-block; height: 0.9em; overflow: hidden; padding-right: 0.06em; margin-right: -0.06em; }
 .digit > span { display: flex; flex-direction: column; transition: transform 1.8s var(--ease); }
 .digit > span > i { font-style: normal; height: 0.9em; line-height: 0.9; }
 .stat p:not(.stat-n) { margin-top: 18px; color: var(--soft); font-size: 15px; }
@@ -672,7 +674,10 @@ main section[id], .panel[id] { scroll-margin-top: 84px; }
 @media (max-width: 760px) { .hd-brand span { display: none; } .hd-brand { padding: 0 13px; } }
 
 /* French: accented capitals (É, Ç) need a little more room between lines */
-html[lang="fr"] .lens-text { line-height: 0.98; }
+html[lang="fr"] .lens-text { line-height: 1.18; font-size: clamp(38px, min(10.6vw, 15.2vh), 184px); }
+html[lang="fr"] .hero .eyebrow { margin-bottom: 18px; }
+html[lang="fr"] .hero-sub { margin-top: 28px; }
+.legal-facts + p { margin-top: 34px; }
 .p-video a { position: relative; cursor: pointer; }
 .p-video img { transition: filter 0.4s var(--ease), transform 0.8s var(--ease); }
 .p-video a:hover img { filter: brightness(0.82); transform: scale(1.015); }

@@ -143,6 +143,7 @@
     el.setAttribute('aria-label', target);
     el.textContent = '';
     target.split('').forEach(function (ch) {
+      if (!/\d/.test(ch)) { var sep = document.createElement('span'); sep.className = 'sep'; sep.setAttribute('aria-hidden', 'true'); sep.textContent = ch; el.appendChild(sep); return; }
       var d = document.createElement('span'); d.className = 'digit'; d.setAttribute('aria-hidden', 'true');
       var col = document.createElement('span');
       for (var i = 0; i < 20; i++) { var n = document.createElement('i'); n.textContent = i % 10; col.appendChild(n); }

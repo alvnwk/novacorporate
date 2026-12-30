@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found — Nova Corporate</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e0e0e">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/nova-logo.png">
+  <!-- served by GitHub Pages for any address that does not exist: every link here starts with / -->
+  <script>
+    (function () {
+      var html = document.documentElement, lang = null;
+      try { lang = localStorage.getItem('nova-lang'); } catch (e) {}
+      if (/^\/fr(\/|$)/.test(location.pathname)) lang = 'fr';
+      if (!lang) lang = /^fr\b/i.test(navigator.language || '') ? 'fr' : 'en';
+      if (lang === 'fr') { html.lang = 'fr'; document.title = 'Page introuvable — Nova Corporate'; }
+      html.classList.add('js', 'is-site', 'no-intro');
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/nova.css?v=20261230d">
+  <style>
+    html[lang="en"] [data-l="fr"], html[lang="fr"] [data-l="en"] { display: none; }
+    .lost { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 120px var(--pad) 90px; }
+    .lost h1 { font-size: clamp(44px, 9vw, 160px); font-weight: 700; line-height: 0.98; letter-spacing: -0.05em; max-width: 11ch; margin-top: 22px; text-wrap: balance; }
+    .lost-text { margin-top: 30px; color: var(--soft); max-width: 40ch; font-size: clamp(15px, 1.2vw, 18px); }
+    .lost .hero-cta { justify-content: flex-start; }
+  </style>
+</head>
+<body class="page-lost">
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+  <div id="site" class="site">
+    <header class="hd">
+      <a class="hd-brand" href="/" aria-label="Nova Corporate">
+        <svg viewBox="-196 0 392 281" aria-hidden="true"><path d="M0 0 196 196 111 281 0 170-111 281-196 196Z"/></svg>
+        <span>Nova Corporate</span>
+      </a>
+    </header>
+    <main id="content">
+      <section class="lost" data-l="fr">
+        <p class="eyebrow">Erreur 404</p>
+        <h1>Cette page n'existe pas.</h1>
+        <p class="lost-text">L'adresse contient peut-être une erreur, ou la page a changé de place.</p>
+        <div class="hero-cta">
+          <a class="btn btn--solid" href="/fr/"><span>Retour à l'accueil</span></a>
+          <a class="btn" href="/fr/ventures.html"><span>Voir les projets</span></a>
+        </div>
+      </section>
+      <section class="lost" data-l="en">
+        <p class="eyebrow">Error 404</p>
+        <h1>This page does not exist.</h1>
+        <p class="lost-text">The address may contain a mistake, or the page may have moved.</p>
+        <div class="hero-cta">
+          <a class="btn btn--solid" href="/?lang=en"><span>Back to the home page</span></a>
+          <a class="btn" href="/ventures.html?lang=en"><span>See the ventures</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/site.js?v=20261230d"></script>
+  <script src="/js/stats.js?v=20261205b" defer></script>
+</body>
+</html>
