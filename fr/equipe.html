@@ -74,13 +74,31 @@
     .crew { padding: clamp(40px, 6vw, 72px) var(--pad) 0; }
     .crew:last-of-type { padding-bottom: clamp(48px, 7vw, 88px); }
     .crew h2 { font-size: clamp(28px, 3.4vw, 48px); font-weight: 700; letter-spacing: -0.045em; line-height: 1; margin-bottom: 20px; }
-    .testers { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-    .testers a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; border: 1px dashed var(--p-line); border-radius: 16px; font-size: clamp(18px, 2vw, 24px); font-weight: 700; transition: border-color 0.3s; }
-    .testers a:hover { border-color: currentColor; }
     /* a real beta tester: <li class="tester"><img src="…" alt="">First name</li> */
     .tester { display: flex; align-items: center; gap: 16px; padding: 12px; border: 1px solid var(--p-line); border-radius: 16px; font-size: 20px; font-weight: 700; }
     .tester img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
     #beta { scroll-margin-top: 90px; }
+    /* contributors and beta testers: what it is, and an example of the card they get on this page */
+    .contrib { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 48px); align-items: center; margin-bottom: clamp(24px, 3vw, 40px); }
+    .contrib-text p { max-width: 46ch; color: var(--soft); }
+    .contrib-text p + p { margin-top: 12px; }
+    .contrib-text b { font-weight: 600; color: var(--fg); }
+    .contrib figure { margin: 0; }
+    .contrib figcaption { margin-top: 10px; font-size: 13px; color: var(--soft); }
+    .p-init { color: #f4f3ef; font-size: 68px; font-weight: 700; letter-spacing: -0.07em; }
+    .contrib .p-link:hover { opacity: 1; }
+    /* the choice: two lines, one of them picked */
+    .roles { grid-column: 1 / -1; border: 0; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
+    .b-form .roles label { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 26px; border: 1px dashed var(--p-line); border-radius: 16px; font-size: clamp(18px, 2vw, 24px); font-weight: 700; color: var(--fg); cursor: pointer; transition: border-color 0.3s, background 0.3s, color 0.3s; }
+    .b-form .roles label:hover { border-color: currentColor; }
+    .b-form .roles label:has(:checked) { background: #f4f3ef; border: 1px solid #f4f3ef; color: #0e0e0e; }
+    .b-form .roles label:has(:focus-visible) { outline: 2px solid #f4f3ef; outline-offset: 3px; }
+    .b-form .roles input { appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; padding: 0; margin: 0; border: 1.5px solid currentColor; border-radius: 50%; cursor: pointer; outline: none; }
+    .b-form .roles input:checked { background: radial-gradient(circle, currentColor 0 5px, transparent 5.6px); }
+    .b-form select { width: 100%; font: inherit; font-size: 16px; color: inherit; border: 1px solid var(--p-line); border-radius: 12px; padding: 13px 42px 13px 14px; appearance: none; -webkit-appearance: none; background: no-repeat right 16px center / 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23f1f0ec' stroke-width='1.6'/%3E%3C/svg%3E"); }
+    .b-form select:focus { border-color: currentColor; }
+    .b-form option { color: #0e0e0e; }
+    @media (max-width: 1000px) { .contrib { grid-template-columns: 1fr; } }
     .b-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .b-form label { display: grid; gap: 6px; font-size: 13px; color: var(--soft); }
     .b-form input, .b-form textarea { width: 100%; font: inherit; font-size: 16px; color: inherit; background: transparent; border: 1px solid var(--p-line); border-radius: 12px; padding: 13px 14px; }
@@ -88,7 +106,29 @@
     .b-form input:focus, .b-form textarea:focus { border-color: currentColor; }
     .b-wide { grid-column: 1 / -1; }
     .b-form button { justify-self: start; font: inherit; font-weight: 700; color: #0e0e0e; background: #f4f3ef; border: 0; border-radius: 999px; padding: 14px 28px; cursor: pointer; }
-    .b-form button:disabled { opacity: 0.5; }
+    /* the send button is a sheet of paper: it folds into a plane, waits in the air and flies off (js/beta.js) */
+    .b-form .b-send { position: relative; min-width: 148px; box-shadow: inset 0 0 0 1px transparent; transition: transform 0.3s var(--ease), border-radius 0.16s ease-out, background 0.4s ease, box-shadow 0.4s ease; }
+    .b-send span { transition: opacity 0.14s ease; }
+    .b-send .s-done { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 9px; color: #f4f3ef; opacity: 0; }
+    .b-send .s-done svg { width: 14px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .b-send .s-done path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .b-send:active { transform: scale(0.97); }
+    .b-form .b-send[data-mode]:not([data-mode=""]) { cursor: default; transform: none; }
+    .b-form .b-send[data-mode="wait"] { opacity: 0.5; }
+    .b-form .b-send[data-mode="sheet"] { border-radius: 1px; transition: border-radius 0.16s ease-out, transform 0.12s ease-out; }
+    .b-form .b-send:is([data-mode="gone"], [data-mode="empty"], [data-mode="sent"]) { background: transparent; }
+    .b-form .b-send[data-mode="gone"] { transition: none; }
+    .b-form .b-send:is([data-mode="empty"], [data-mode="sent"]) { box-shadow: inset 0 0 0 1px rgba(244, 243, 239, 0.35); }
+    .b-send:is([data-mode="sheet"], [data-mode="gone"], [data-mode="empty"], [data-mode="sent"]) .s-label { opacity: 0; }
+    .b-send[data-mode="sent"] .s-done { opacity: 1; transition: opacity 0.3s ease; }
+    .b-send[data-mode="sent"] .s-done path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.4s ease-out 0.15s; }
+    .b-air { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
+    .b-status { min-height: 1.6em; }
+    .b-status:not(:empty) { animation: s-in 0.3s var(--ease); }
+    @keyframes s-in { from { opacity: 0; transform: translateY(6px); } }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .b-form .b-send:hover:not(:active) { transform: translateY(-3px) rotate(-2.5deg); }
+    }
     .b-note { font-size: 13px; color: var(--soft); }
     .b-hp { position: absolute; left: -9999px; }
     @media (max-width: 760px) { .b-form { grid-template-columns: 1fr; } }
@@ -172,22 +212,42 @@
         </div>
       </section>
 
-      <section class="crew" aria-labelledby="testers-title">
+      <section class="crew" id="beta" aria-labelledby="testers-title">
         <h2 id="testers-title" class="rv">Ceux qui font vivre Nova</h2>
-        <ul class="testers rv" role="list">
-          <li><a href="#beta"><span>Pourquoi pas vous ?</span><span aria-hidden="true">+</span></a></li>
-        </ul>
-      </section>
-
-      <section class="crew" id="beta" aria-labelledby="beta-title">
-        <h2 id="beta-title" class="rv">Devenir bêta-testeur</h2>
+        <div class="contrib rv">
+          <div class="contrib-text">
+            <p><b>Contributeur</b> : vous donnez un coup de main sur un projet, une heure de temps en temps ou plus.</p>
+            <p><b>Bêta-testeur</b> : vous essayez les nouveautés avant tout le monde et vous dites ce qui ne va pas.</p>
+            <p>Dans les deux cas, c’est bénévole, sans horaires ni engagement, et votre nom est affiché sur cette page, avec votre accord.</p>
+          </div>
+          <figure>
+            <div class="p-card">
+              <div class="p-logo p-init" aria-hidden="true">VN</div>
+              <div>
+                <div class="p-name p-name--long">Votre nom</div>
+                <p id="example-role">Contributeur d’Archè : relecture des fiches pays et vérification des sources.</p>
+                <span class="p-link"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.2" ry="9.6"/><path d="M2.4 12h19.2"/></svg><span>Votre site ou votre profil</span></span>
+              </div>
+            </div>
+            <figcaption>Exemple de carte affichée sur cette page.</figcaption>
+          </figure>
+        </div>
         <form class="b-form rv" id="beta-form" data-ok="Merci, votre candidature a bien été envoyée." data-error="L'envoi a échoué. Écrivez-nous à contact@novacorporate.eu.">
+          <fieldset class="roles">
+            <legend class="sr-only">Vous souhaitez</legend>
+            <label><span>Devenir contributeur</span><input type="radio" name="role" value="Contributeur" data-example="Contributeur d’Archè : relecture des fiches pays et vérification des sources." checked></label>
+            <label><span>Devenir bêta-testeur</span><input type="radio" name="role" value="Bêta-testeur" data-example="Bêta-testeur de Kyméa : essais de l’application avant sa sortie."></label>
+          </fieldset>
           <label>Prénom et nom<input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
           <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
-          <label class="b-wide">Pourquoi vous ? (facultatif)<textarea name="message" rows="4" maxlength="1000"></textarea></label>
+          <label class="b-wide">Projet<select name="project"><option>Je ne sais pas encore</option><option>ESCLD</option><option>Archè</option><option>Auralys</option><option>Kyméa</option><option>The Final Shard</option></select></label>
+          <label class="b-wide">Ce que vous aimeriez faire (facultatif)<textarea name="message" rows="4" maxlength="850"></textarea></label>
           <input class="b-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="b-note b-wide">Vos informations servent uniquement à répondre à votre candidature. Voir les <a href="mentions-legales.html#data"><u>mentions légales</u></a>.</p>
-          <button type="submit" class="b-wide">Envoyer</button>
+          <button type="submit" class="b-wide b-send" data-goatcounter-click="join-form">
+            <span class="s-label">Envoyer</span>
+            <span class="s-done" aria-hidden="true"><svg viewBox="0 0 13 11"><path pathLength="1" d="M1 5.8 4.6 9.4 11.8 1.2"/></svg>Envoyé</span>
+          </button>
           <p class="b-status b-wide" role="status"></p>
         </form>
       </section>
@@ -230,7 +290,7 @@
       </div>
     </footer>
   </div>
-  <script src="../js/beta.js" defer></script>
+  <script src="../js/beta.js?v=20261230h" defer></script>
   <script src="../js/site.js?v=20261230d"></script>
   <script src="../js/stats.js?v=20261205b" defer></script>
 </body>
