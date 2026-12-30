@@ -26,6 +26,9 @@
   var themeWas = themeMeta && themeMeta.getAttribute('content');
   function setTheme(c) { if (themeMeta) themeMeta.setAttribute('content', c || themeWas); }
 
+  // js/music.js listens: the music goes down before the voice, up after it
+  function tell(is, ms) { document.dispatchEvent(new CustomEvent('nova:voice', { detail: { is: is, in: ms || 0 } })); }
+
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function stopAll() {
     timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
@@ -138,6 +141,7 @@
     pi.offsetWidth; // start the fade from transparent
     pi.classList.add('is-white');
     later(speak, reduce ? 150 : 1200);
+    tell('soon', reduce ? 150 : 1200);
   }
 
   function speak() {
@@ -165,6 +169,7 @@
   function finish() {
     if (finished) return;
     finished = true;
+    tell('over');
     cancelAnimationFrame(raf);
     later(function () {
       lines.forEach(function (el) { el.classList.remove('is-on'); });
@@ -185,12 +190,14 @@
     if (!pole) return;
     stopAll();
     pi.classList.add('is-go');
+    tell('leave', 700);
     var href = pole.href;
     setTimeout(function () { location.href = href; }, reduce ? 0 : 750);
   }
 
   function close(now) {
     stopAll();
+    tell('over');
     speaking = false;
     audio.pause();
     pi.classList.remove('is-white', 'is-logo', 'is-go');

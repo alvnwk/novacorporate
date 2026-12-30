@@ -725,3 +725,24 @@ html[lang="fr"] .lens-text { line-height: 0.98; }
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; } }
 @keyframes page-rise { from { transform: translateY(16px); } }
+
+/* ---------------------------------- music button, next to EN / FR (js/music.js)
+   Same icon as on anowakowski.eu: a speaker, crossed out while the music is off. */
+.hd-nav .hd-music { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 100%; padding: 0; border: 0; border-radius: 999px; background: none; color: #f1f0ec; cursor: pointer; transition: color 0.3s, background 0.3s; }
+.hd-nav .hd-music:hover { color: #fff; background: rgba(255, 255, 255, 0.09); }
+.hd-music svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mu-on, .music-on .mu-off { display: none; }
+.music-on .mu-on { display: inline; }
+@media (max-width: 480px) { .hd-nav .hd-music { width: 26px; } }
+/* room for it on a phone: the menu closes up a little */
+@media (max-width: 420px) {
+  .hd { gap: 6px; }
+  .hd-brand { padding: 0 11px; }
+  .hd-nav a { padding: 0 5px; letter-spacing: 0; }
+}
+@media (max-width: 374px) {
+  .hd { padding-left: 10px; padding-right: 10px; }
+  .hd-nav a { padding: 0 3.5px; }
+  .hd-nav .hd-music { width: 22px; }
+}
+@media (max-width: 340px) { .hd-brand { padding: 0 8px; } .hd-brand svg { width: 18px; } .hd-nav a { padding: 0 2.5px; } }
