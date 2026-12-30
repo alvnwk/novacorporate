@@ -190,9 +190,11 @@
     if (!pole) return;
     stopAll();
     pi.classList.add('is-go');
-    tell('leave', 700);
     var href = pole.href;
-    setTimeout(function () { location.href = href; }, reduce ? 0 : 750);
+    setTimeout(function () {
+      if (window.NovaPages && window.NovaPages.go(href)) return; // music on: change page without cutting it
+      location.href = href;
+    }, reduce ? 0 : 750);
   }
 
   function close(now) {

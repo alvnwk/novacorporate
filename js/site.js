@@ -84,6 +84,7 @@
       // ?intro always plays the intro, even after the first visit
       var url = new URL(a.getAttribute('href'), location.href);
       url.search = '?intro'; url.hash = '';
+      if (window.NovaPages && window.NovaPages.go(url.href)) return; // music on: change page without cutting it
       location.href = url.href;
     });
   });
