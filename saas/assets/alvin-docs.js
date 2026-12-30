@@ -36,7 +36,9 @@
   }
   function config() {
     const s = upgrade(settingsItem() || {});
-    return { biz: Object.assign({}, T.biz, s.biz), terms: Object.assign({}, T.terms, s.terms), prices: Object.assign({}, T.prices, s.prices), texts: Object.assign({}, T.texts, s.texts) };
+    const texts = Object.assign({}, T.texts, s.texts);
+    Object.keys(T.texts).forEach((k) => { if (String(texts[k]).replace(/\r/g, '') === T.texts[k].replace(T.INDY_LINE, '')) texts[k] = T.texts[k]; });
+    return { biz: Object.assign({}, T.biz, s.biz), terms: Object.assign({}, T.terms, s.terms), prices: Object.assign({}, T.prices, s.prices), texts };
   }
   async function saveSettings(patch) {
     const it = settingsItem(), data = Object.assign({ title: 'Quote and contract settings' }, it ? upgrade(C.clean(it)) : {}, { rev: REV });

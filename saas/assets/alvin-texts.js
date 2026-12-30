@@ -70,7 +70,7 @@ window.NovaAlvin = {
   texts: {
     quote: `## Conditions
 Le délai court à compter de la réception {acompte_et}de tous les contenus (textes, photos, logo). Le devis est gratuit. Une série de retouches est la liste de toutes les modifications, envoyée en une fois ; un changement complet de design ou de contenu fait l’objet d’un nouveau devis.
-Paiement par virement. Entre professionnels, tout retard entraîne des pénalités égales à trois fois le taux d’intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement. Pas d’escompte en cas de paiement anticipé.
+Les factures sont générées par Indy. Paiement par virement. Entre professionnels, tout retard entraîne des pénalités égales à trois fois le taux d’intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement. Pas d’escompte en cas de paiement anticipé.
 Un contrat signé par les deux parties complète ce devis avant le début du travail.`,
 
     contract: `## 1. Objet
@@ -92,7 +92,7 @@ Une série de retouches est la liste de toutes les modifications souhaitées, en
 ## 6. Prix et paiement
 Le prix total est de **{total}**. {tva}
 {echeancier}
-Le paiement se fait par virement. Si le client est un professionnel, tout retard entraîne de plein droit des pénalités égales à trois fois le taux d’intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement.
+Les factures sont générées par Indy. Le paiement se fait par virement. Si le client est un professionnel, tout retard entraîne de plein droit des pénalités égales à trois fois le taux d’intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement.
 
 ## 7. Nom de domaine et hébergement
 Le nom de domaine et l’hébergement sont souscrits au nom du client et payés par lui, y compris leur renouvellement. Le prestataire peut conseiller un hébergeur, mais ne répond pas des pannes, des tarifs ou des décisions de celui-ci.
@@ -154,3 +154,6 @@ Si une réclamation écrite n’aboutit pas, le consommateur peut saisir gratuit
 > Date et signature (en cas d’envoi sur papier) :`,
   },
 };
+
+/* Texts saved before the Indy mention follow the new ones, unless they were edited. */
+window.NovaAlvin.INDY_LINE = 'Les factures sont générées par Indy. ';
