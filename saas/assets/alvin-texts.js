@@ -21,6 +21,9 @@ window.NovaAlvin = {
   /* Earlier starting values: settings saved with them follow the new ones. */
   previous: { prices: { retouche: 40 }, biz: { vat: 'TVA non applicable, article L. 233-3 du CIBS (ancien article 293 B du CGI).' } },
 
+  /* Students and declared non-profit organisations, as announced on anowakowski.eu. */
+  discount: { key: 'discount', rate: 20, excluded: ['simple'], name: 'Student or non-profit discount (−20%)', label: 'Réduction étudiants et associations (−20 %)', desc: 'Sur l’offre choisie, sur présentation d’une carte étudiante, ou pour une association à but non lucratif bien déclarée auprès du greffe.' },
+
   /* includes: options already part of the offer, so that they are never charged twice. */
   offers: [
     { key: 'simple', name: 'Simple site', note: '2 pages, 1 language, 1 round of changes', includes: [], project: 'Site simple', label: 'Site simple', desc: 'Deux pages maximum, hors mentions légales. Design épuré, adapté à l’image du client, lisible sur téléphone et sur ordinateur, lien de contact. Une langue et une série de retouches comprises.' },

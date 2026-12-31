@@ -142,6 +142,17 @@
   const isAnim = (l) => T.animations.some((a) => a.key === l.key);
   const includes = (offerKey, key) => { const o = T.offers.find((x) => x.key === offerKey); return !!o && o.includes.includes(key); };
 
+  /* The discount line follows the price of the offer; it leaves with an offer that has no discount. */
+  const discountable = (offer) => !!offer && !T.discount.excluded.includes(offer.key);
+  function syncDiscount(d) {
+    const l = d.lines.find((x) => x.key === T.discount.key);
+    if (!l) return;
+    const o = d.lines.find(isOffer);
+    if (!discountable(o)) { d.lines = d.lines.filter((x) => x !== l); return; }
+    l.qty = 1;
+    l.price = -Math.round((Number(o.price) || 0) * (Number(o.qty) || 0) * T.discount.rate) / 100;
+  }
+
   function renderEditor(view, id) {
     if (!E.draft || (E.draft.id || null) !== (id || null)) {
       if (id) {
@@ -153,6 +164,8 @@
       E.anims = E.draft.lines.some(isAnim);
     }
     const d = E.draft, c = d.client, cfg = config(), pro = c.type !== 'person';
+    syncDiscount(d);
+    const reduced = d.lines.some((l) => l.key === T.discount.key), canReduce = discountable(d.lines.find(isOffer));
     const offer = d.lines.find(isOffer), anims = d.lines.filter(isAnim).length, animIn = !!offer && includes(offer.key, 'animations'), known = {};
     const from = N.fmtMoney0(Math.min(...T.sizes.map((z) => Number(cfg.prices[z.key]))));
     quotes().forEach((q) => { if (q.client && q.client.name && !(q.client.name in known)) known[q.client.name] = q.client; });
@@ -183,7 +196,7 @@
               <label class="offer"><input type="radio" name="q-offer" data-offer value=""${offer ? '' : ' checked'}><span><b>Custom</b><small>Write your own lines</small><em>—</em></span></label>
             </div>
             <h3 class="group-title mono" style="margin:20px 0 6px">Options</h3>
-            <div class="opt-grid">${T.options.map((o) => { const on = d.lines.some((l) => l.key === o.key), inc = !on && offer && includes(offer.key, o.key); return `<label class="check${inc ? ' is-inc' : ''}"><input type="checkbox" data-opt="${o.key}"${on || inc ? ' checked' : ''}${inc ? ' disabled' : ''}><span class="check-box">${icon('check')}</span><span>${esc(o.name)}<small class="hint">${inc ? (o.key === 'online' ? 'Included if the client takes a host and gives you access' : 'Included in this offer') : `${esc(N.fmtMoney(cfg.prices[o.key]))}${o.many ? ' each' : ''}`}</small></span></label>`; }).join('')}</div>
+            <div class="opt-grid">${T.options.map((o) => { const on = d.lines.some((l) => l.key === o.key), inc = !on && offer && includes(offer.key, o.key); return `<label class="check${inc ? ' is-inc' : ''}"><input type="checkbox" data-opt="${o.key}"${on || inc ? ' checked' : ''}${inc ? ' disabled' : ''}><span class="check-box">${icon('check')}</span><span>${esc(o.name)}<small class="hint">${inc ? (o.key === 'online' ? 'Included if the client takes a host and gives you access' : 'Included in this offer') : `${esc(N.fmtMoney(cfg.prices[o.key]))}${o.many ? ' each' : ''}`}</small></span></label>`; }).join('')}<label class="check"><input type="checkbox" data-discount${reduced ? ' checked' : ''}${canReduce ? '' : ' disabled'}><span class="check-box">${icon('check')}</span><span>${esc(T.discount.name)}<small class="hint">${canReduce ? 'On the offer. Student card, or declared non-profit' : 'Not on this offer'}</small></span></label></div>
             <div class="anim-head"><h3 class="group-title mono">Animations</h3><a class="btn btn-sm" href="${T.animationsUrl}" target="_blank" rel="noopener noreferrer">See the animations</a></div>
             ${animIn && !anims ? '<p class="hint">Included in this offer</p>' : `
             <details class="anims" data-anims${E.anims ? ' open' : ''}><summary><span>Choose animations</span><span class="hint">${anims ? `${anims} chosen` : `from ${from} each`}</span></summary>
@@ -225,7 +238,7 @@
         </aside>
       </div>`;
 
-    const sum = () => { const t = Paper.totals(d); view.querySelector('[data-sum]').innerHTML = `<p class="kpi-label">Total</p><p class="kpi-value">${esc(money(t.total))}</p><p class="sum-l"><span>Deposit</span><b>${esc(money(t.deposit))}</b></p><p class="sum-l"><span>Balance</span><b>${esc(money(t.balance))}</b></p>`; };
+    const sum = () => { syncDiscount(d); const dl = d.lines.find((l) => l.key === T.discount.key), field = dl && view.querySelector(`#p-${dl.k}`); if (field && field !== document.activeElement) field.value = dl.price; const t = Paper.totals(d); view.querySelector('[data-sum]').innerHTML = `<p class="kpi-label">Total</p><p class="kpi-value">${esc(money(t.total))}</p><p class="sum-l"><span>Deposit</span><b>${esc(money(t.deposit))}</b></p><p class="sum-l"><span>Balance</span><b>${esc(money(t.balance))}</b></p>`; };
     const again = (focus) => { const y = window.scrollY; renderEditor(view, id); window.scrollTo(0, y); const el = focus && view.querySelector(focus); if (el) el.focus({ preventScroll: true }); };
     sum();
 
@@ -249,6 +262,10 @@
         if (o) { d.lines.unshift(line(Object.assign({}, o, { price: cfg.prices[o.key] }))); if (!d.project || (old && d.project === old.project)) d.project = o.project; }
         if (o) d.lines = d.lines.filter((l) => !o.includes.includes(l.key) && !(o.includes.includes('animations') && isAnim(l)));
         again(`[data-offer][value="${t.value}"]`);
+      }
+      if (t.dataset.discount != null) {
+        if (t.checked) d.lines.push(line(T.discount)); else d.lines = d.lines.filter((l) => l.key !== T.discount.key);
+        again('[data-discount]');
       }
       if (t.dataset.opt) {
         const o = T.options.find((x) => x.key === t.dataset.opt);
